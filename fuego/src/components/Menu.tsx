@@ -63,9 +63,10 @@ export default function Menu() {
     <section id="carte" className="w-full scroll-mt-10 bg-charbon text-cream">
       <div className="mx-auto max-w-site [container-type:inline-size]">
         <div className="relative px-5 pb-24 pt-20 md:px-10 lg:h-[calc(100cqw*2660/1512+120px)] lg:p-0">
-          {/* Titre : à partir de 1024 px, il reste bloqué à l'écran pendant toute la section (sticky) et les cartes montent
-              par-dessus. Le cadre absolu court de sa position Figma (y 96) jusqu'au bas de la dernière carte. */}
-          <div className="lg:absolute lg:bottom-[calc(100cqw*186/1512)] lg:left-[calc(100cqw*60/1512)] lg:top-[calc(100cqw*96/1512)] lg:w-[calc(100cqw*614/1512)]">
+          {/* Titre : à partir de 1024 px, il reste bloqué à l'écran pendant toute la section (sticky) et passe AU-DESSUS des
+              cartes qui montent (transparent aux clics, les cartes restent cliquables). Le cadre absolu court de sa position
+              Figma (y 96) jusqu'au bas de la dernière carte. */}
+          <div className="pointer-events-none relative z-20 lg:absolute lg:bottom-[calc(100cqw*186/1512)] lg:left-[calc(100cqw*60/1512)] lg:top-[calc(100cqw*96/1512)] lg:w-[calc(100cqw*614/1512)]">
             <div className="flex flex-col gap-4 lg:sticky lg:top-[120px]">
               <p className="label">Menu</p>
               <h2 data-split className="title-xl">

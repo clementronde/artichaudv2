@@ -158,9 +158,10 @@ export default function ScrollAnimations() {
           { y: 0, duration: 1, ease: "power2.out", modifiers: { y: (v: string) => `${Math.round(parseFloat(v))}px` } },
           0,
         );
-        if (frame) tl.fromTo(frame, { clipPath: hidden }, { clipPath: shown, duration: 0.5 }, 0.02);
-        if (fill) tl.fromTo(fill, { clipPath: hidden, autoAlpha: 1 }, { clipPath: shown, duration: 0.5 }, 0.14).set(fill, { autoAlpha: 0 }, 0.97);
-        if (img) tl.fromTo(img, { clipPath: hidden }, { clipPath: shown, duration: 0.6 }, 0.3);
+        // L'aplat crème monte d'abord ; la photo le suit, et le cadre blanc suit EXACTEMENT la photo (même masque, même moment)
+        if (fill) tl.fromTo(fill, { clipPath: hidden, autoAlpha: 1 }, { clipPath: shown, duration: 0.5 }, 0.02).set(fill, { autoAlpha: 0 }, 0.97);
+        if (img) tl.fromTo(img, { clipPath: hidden }, { clipPath: shown, duration: 0.6 }, 0.2);
+        if (frame) tl.fromTo(frame, { clipPath: hidden }, { clipPath: shown, duration: 0.6 }, 0.2);
       });
 
       // Cartes d'avis : elles montent en éventail, l'une après l'autre
@@ -211,9 +212,7 @@ export default function ScrollAnimations() {
           const len = Math.ceil(st.getTotalLength());
           gsap.set(st, { strokeDasharray: len, strokeDashoffset: len });
         });
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: svg.closest("section") ?? svg, start: "top 95%", end: "top 5%", scrub: 1.2 },
-        });
+        const tl = gsap.timeline({ paused: true });
         tl.set(logo, { attr: { mask: `url(#${logo.dataset.paint})` }, fillOpacity: 0.2 }, 0);
         strokes.forEach((st) =>
           tl.to(st, { strokeDashoffset: 0, duration: Number(st.dataset.duration), ease: st.dataset.ease }, Number(st.dataset.at)),
@@ -221,6 +220,24 @@ export default function ScrollAnimations() {
         // Séchage une fois TOUS les traits peints (pas seulement le dernier ajouté)
         const painted = tl.duration();
         tl.to(logo, { fillOpacity: 0.04, duration: 0.7, ease: "power2.inOut" }, painted + 0.1).set(logo, { attr: { mask: "none" } });
+        // Le pinceau avance avec le scroll mais ne recule jamais : en remontant, la peinture reste. Une fois fini, on arrête.
+        const trigger = ScrollTrigger.create({
+          trigger: svg.closest("section") ?? svg,
+          start: "top 95%",
+          end: "top 5%",
+          onUpdate: (self) => {
+            // Tous les traits peints : le séchage se termine de lui-même
+            const target = self.progress >= painted / tl.duration() ? 1 : self.progress;
+            if (target <= tl.progress()) return;
+            gsap.to(tl, {
+              progress: target,
+              duration: 1.2,
+              ease: "power2.out",
+              overwrite: true,
+              onComplete: () => void (tl.progress() >= 1 && trigger.kill()),
+            });
+          },
+        });
       });
 
       // Carte du footer : elle monte à mesure qu'on arrive en bas de page

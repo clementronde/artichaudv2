@@ -182,3 +182,6 @@ Titres : `clamp(40px, 33.404px + 1.759vw, 60px)` (60 px atteint à 1512).
    à de la peinture. Remplacé par la technique de référence pour la calligraphie : le logo plein est révélé par un masque de
    traits épais qui suivent la ligne médiane du geste (calculée automatiquement depuis la forme), au bord irrégulier de pinceau
    sec ; peinture « humide » à 20 % qui sèche jusqu'aux 4 % de la maquette, puis masque retiré.
+10. Menu : le cadre blanc suit exactement le dévoilement de la photo (même masque, même moment ; seul l'aplat crème la
+    précède) ; le titre bloqué passe au-dessus des cartes (transparent aux clics). Actualités : le pinceau passe derrière les
+    images (et derrière la photo des horaires et le footer), et une fois peint il ne se rejoue plus en remontant.
