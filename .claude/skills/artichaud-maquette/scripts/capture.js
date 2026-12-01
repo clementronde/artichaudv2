@@ -38,7 +38,14 @@ const dpr = opt("--dpr", 1);
   await page.goto(url, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   // Images en chargement différé : sinon elles manquent sur une capture pleine page
-  await page.evaluate(() => document.querySelectorAll("img").forEach((i) => (i.loading = "eager")));
+  // WordPress ajoute sizes="auto" aux images différées : la capture pleine page les recharge et les rend vides.
+  await page.evaluate(() =>
+    document.querySelectorAll("img").forEach((i) => {
+      i.loading = "eager";
+      const sizes = i.getAttribute("sizes");
+      if (sizes && sizes.startsWith("auto")) i.setAttribute("sizes", sizes.replace(/^auto,?\s*/, "") || "100vw");
+    }),
+  );
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 600) {
       window.scrollTo(0, y);

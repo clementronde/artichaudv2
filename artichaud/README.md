@@ -1,13 +1,13 @@
 ---
 tags: [accueil, motion, integration, vault]
-maj: 2026-11-28
+maj: 2026-12-01
 ---
 
 # Vault Motion — Artichaud
 
 Base de références pour un exercice précis : **transformer une maquette ou un site en vidéo animée** (réseaux sociaux, showreel du studio). On y range des exemples de vidéos, des sites dont le motion design est remarquable, les outils pour produire ces vidéos, et la méthode qu'on applique.
 
-Il sert aussi au second métier du studio : **intégrer au pixel près une maquette Figma en site vitrine** (audit, animations, SEO, comparaison chiffrée avec Figma), avec la commande `/artichaud-maquette`.
+Il sert aussi au second métier du studio : **intégrer au pixel près une maquette Figma en site** sur WordPress, Shopify, Webflow, Wix ou Next.js (audit, animations, SEO, comparaison chiffrée avec Figma), avec la commande `/artichaud-maquette`.
 
 S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comme coffre » → `artichaud/`), mais tout est en Markdown simple, lisible partout.
 
@@ -26,6 +26,8 @@ S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comm
 | Savoir ce qu'on a appris (pièges, solutions) | [[Compétences — vidéo de maquette]] |
 | Produire une nouvelle vidéo de site (commande `/video-maquette`) | [[Skill video-maquette]] |
 | Intégrer une maquette Figma au pixel près (commande `/artichaud-maquette`) | [[Skill artichaud-maquette]] |
+| Choisir la plateforme d'un site (WordPress, Shopify, Webflow, Wix, Next.js) | [[Choisir la plateforme]] |
+| Intégrer sur WordPress, Shopify, Webflow ou Wix (bonnes pratiques sourcées) | [[Intégration WordPress]], [[Intégration Shopify]], [[Intégration Webflow et Wix]] |
 | Auditer une maquette avant de coder (polices, grille, couleurs…) | [[Audit de maquette]] |
 | Choisir les animations d'un site client | [[Animations de site vitrine]] |
 | Faire la critique SEO d'un site vitrine | [[Critique SEO d'un site vitrine]] |
@@ -38,7 +40,7 @@ S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comm
 ```
 artichaud/
 ├── README.md                  ← cette page
-├── 01-Methode/                ← principes, formats, checklist, audit, animations, SEO
+├── 01-Methode/                ← principes, formats, checklist, audit, animations, SEO, plateformes
 ├── 02-Outils/                 ← Remotion, HyperFrames, capture, comparaison Figma, aperçu…
 ├── 03-References-sites/       ← galeries, studios, sites remarquables
 ├── 04-References-videos/      ← exemples de vidéos de maquette / showreels

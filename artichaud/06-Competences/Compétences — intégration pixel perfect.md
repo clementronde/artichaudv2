@@ -1,7 +1,7 @@
 ---
 tags: [competences, methode, integration, a-reproduire]
-maj: 2026-11-28
-source: projet Chez Sophie (05-Projets/Chez Sophie — site gîte.md), intégration Figma et 4 séries de retours client
+maj: 2026-12-01
+source: projet Chez Sophie (05-Projets/Chez Sophie — site gîte.md), intégration Figma, 4 séries de retours client, puis version WordPress
 ---
 
 # Compétences acquises — intégration pixel perfect
@@ -57,4 +57,49 @@ Ce que l'intégration du site [[Chez Sophie — site gîte]] nous a appris. Chaq
 - Toujours confirmer où va un effet demandé (« les cartes s'empilent ») quand plusieurs sections ont des cartes : une mauvaise section = une itération perdue.
 - Bouton du hero en blanc avec texte de couleur : demandé après coup ; vérifier le contraste (vert #b2a837 sur blanc ≈ 2,3:1, à signaler).
 
-Liens : [[Skill artichaud-maquette]] · [[Audit de maquette]] · [[Animations de site vitrine]] · [[Chez Sophie — site gîte]]
+## 6. WordPress (thème bloc)
+
+Appris en portant Chez Sophie en thème bloc WordPress 7.1 (bonnes pratiques générales : [[Intégration WordPress]]).
+
+- **Blocs « invalides » dans l'éditeur** : le HTML d'une composition doit être exactement celui que le bloc core
+  produirait. Une classe présente dans `class=""` mais absente du `className` du commentaire JSON (ou l'inverse), une
+  balise ajoutée à la main (`<strong class="…">` dans un paragraphe) → bloc invalide. Contrôle : `scripts/wp-check.js`
+  (`invalid []` attendu). Les éléments purement décoratifs (voile du hero, clones de galerie, bouton du menu mobile)
+  se créent en JS.
+- **Pas d'attributs `data-*` sur les blocs core** : animations déclarées par classes (`anim-parallax-18`,
+  `anim-drift-m90`), valeur lue dans le nom de la classe.
+- **Verrouiller sans bloc personnalisé** : `metadata.patternName` sur le groupe racine de chaque composition → mode
+  `contentOnly` en WordPress 7 (textes et images modifiables, structure protégée).
+- **Spécificité contre les styles des blocs** : `.wp-block-image` met une marge et `height: auto` en (0,1,1) ;
+  remettre à zéro avec `figure.wp-block-image` et cibler nos images en `figure.<préfixe>-… img` (0,1,2), quel que soit
+  l'ordre de chargement des feuilles.
+- **Ordre des règles CSS** : une règle de base écrite *après* le `@media` qui la surcharge l'annule (le titre
+  `position: sticky` des Activités redevenait `relative`). Base d'abord, `@media` ensuite.
+- **Apostrophes** : `wptexturize` remplace `'` par `’`, plus large → retours à la ligne décalés par rapport à la
+  maquette. `add_filter( 'run_wptexturize', '__return_false' )` si la maquette utilise l'apostrophe droite.
+- **Espaces de la maquette** : deux espaces plus larges (45 px au lieu de 38) fixaient les retours à la ligne de
+  l'accroche ; WordPress les fusionne → `<span class="cs-gap"> </span>` avec une taille de police agrandie.
+- **Captures pleine page** : WordPress ajoute `sizes="auto"` aux images différées ; même en `loading="eager"` elles
+  restent vides hors écran → retirer `auto,` de `sizes` avant la capture (fait par `scripts/capture.js`).
+- **Scripts PHP lancés hors WordPress** : ne pas nommer une variable `$wp` (écrase l'objet global : « add_query_var()
+  on string ») ni `$theme` (effacée par `wp-settings.php`) → un seul tableau au nom distinctif (`$artichaud`).
+  Après `switch_theme()`, le `functions.php` du thème n'est pas encore chargé : le `require` soi-même.
+- **Nom du site avec apostrophe** : jamais entre guillemets simples dans du PHP généré ; nowdoc ou
+  `wp_get_theme()->get( 'Name' )` (piège trouvé en testant `wp-new-theme.sh`).
+- **Langue française dans un conteneur** : `wp_download_language_pack()` échoue (« A valid URL was not provided ») car
+  PHP ne résout pas les hôtes derrière le proxy ; télécharger le zip `fr_FR` avec curl (fait par `wp-local.sh`). Sur
+  un vrai hébergement, l'appel fonctionne.
+- **Serveur PHP intégré** : `php -S` doit avoir `-t wordpress` (sinon les fichiers statiques sont en 404), et être
+  lancé avec `exec` et ses redirections sur le sous-shell, sinon un pipe reste ouvert et le script ne rend jamais la
+  main.
+- **WP-CLI et Playground CLI indisponibles ici** (exécutable téléchargé refusé, Playground sans réseau) : installation
+  et contenu par de petits scripts PHP qui chargent `wp-load.php`.
+- **Ordre des articles** : la Query Loop trie par date ; dater les articles de démonstration dans l'ordre de la maquette.
+- Écart final avec Figma à 1512 px : 0,3 à 1,4 % par section (blog 2,7 % à cause du vrai contenu), états épinglés
+  1,2 à 1,9 %.
+
+## 7. Shopify, Webflow, Wix
+
+Pas encore de projet livré : voir [[Intégration Shopify]] et [[Intégration Webflow et Wix]]. Ajouter ici les pièges du premier projet.
+
+Liens : [[Skill artichaud-maquette]] · [[Audit de maquette]] · [[Animations de site vitrine]] · [[Chez Sophie — site gîte]] · [[Choisir la plateforme]]
