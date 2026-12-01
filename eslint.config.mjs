@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Site client autonome (projet Next séparé)
     "chezsophie/**",
+    // Thème WordPress (PHP + JS navigateur, hors projet Next)
+    "chezsophie-wp/**",
   ]),
 ]);
 
