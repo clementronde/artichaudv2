@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
     "chezsophie/**",
     // Thème WordPress (PHP + JS navigateur, hors projet Next)
     "chezsophie-wp/**",
+    // Outils et socles du skill /artichaud-maquette (scripts Node, thème WordPress, bibliothèques minifiées)
+    ".claude/**",
   ]),
 ]);
 

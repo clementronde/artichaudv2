@@ -1,0 +1,112 @@
+/*
+ * __NOM__ — styles du site (maquette Figma, cadre de référence 1440 px : à ajuster).
+ * Classes maison préfixées « __P__- » : ne jamais cibler les classes générées par WordPress (wp-container-…,
+ * is-layout-…), elles changent d'un rendu à l'autre.
+ * Animations : classes « anim-* » et « is-intro » lues par assets/js/site.js.
+ */
+
+:root {
+	--__P__-fond: var(--wp--preset--color--fond);
+	--__P__-texte: var(--wp--preset--color--texte);
+	--__P__-accent: var(--wp--preset--color--accent);
+	--__P__-expo: cubic-bezier(0.19, 1, 0.22, 1);
+	--__P__-max: 1440px;
+	--__P__-section-gap: 96px;
+}
+@media (min-width: 768px) { :root { --__P__-section-gap: 120px; } }
+@media (min-width: 1280px) { :root { --__P__-section-gap: 152px; } }
+
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+body { margin: 0; background: var(--__P__-fond); color: var(--__P__-texte); overflow-x: hidden; }
+:focus-visible { outline: 2px solid var(--__P__-accent); outline-offset: 3px; }
+
+/* ---------- Neutraliser les styles WordPress qui décalent la maquette ---------- */
+/* Marges par défaut des blocs dans nos zones */
+:where(.__P__-header, .__P__-main, .__P__-footer, .__P__-article) :where(p, h1, h2, h3, h4, ul) { margin: 0; }
+/* Les blocs Image ont une marge et « height: auto » en (0,1,1) : remise à zéro au même niveau, et nos règles
+   d'images en « figure.__P__-… img » (0,1,2) pour gagner quel que soit l'ordre de chargement des feuilles. */
+figure.wp-block-image, figure.wp-block-post-featured-image { margin: 0; }
+:where(.__P__-header, .__P__-main, .__P__-footer) .wp-block-image img { vertical-align: top; }
+:where(.__P__-header, .__P__-main, .__P__-footer) a { color: inherit; text-decoration: none; }
+.wp-site-blocks > * + * { margin-block-start: 0; }
+.wp-block-buttons { display: flex; flex-wrap: wrap; gap: 0; }
+.wp-block-button .wp-block-button__link { box-sizing: border-box; cursor: pointer; text-decoration: none; }
+
+/* Espacement vertical entre sections : géré ici (blockGap est coupé dans theme.json) */
+.__P__-main { overflow-x: clip; }
+.__P__-main > * + * { margin-top: var(--__P__-section-gap); }
+.__P__-footer-part { margin-top: var(--__P__-section-gap); }
+
+.__P__-container { box-sizing: border-box; width: 100%; max-width: var(--__P__-max); margin-inline: auto; padding-inline: 20px; }
+@media (min-width: 768px) { .__P__-container { padding-inline: 40px; } }
+@media (min-width: 1280px) { .__P__-container { padding-inline: 60px; } }
+
+/* ---------- Boutons (styles de blocs, un par variante de la maquette) ---------- */
+.is-style-principal .wp-block-button__link {
+	display: inline-flex; align-items: center; padding: 14px 22px;
+	background: var(--__P__-accent); color: var(--__P__-fond);
+	transition: background 0.4s var(--__P__-expo), color 0.4s var(--__P__-expo);
+}
+.is-style-principal .wp-block-button__link:hover { background: var(--__P__-texte); }
+
+/* ---------- États avant animation (seulement si JS et si le visiteur accepte les animations) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+	.js .is-intro {
+		visibility: hidden;
+		/* Filet de sécurité : si les scripts ne se chargent pas, le contenu réapparaît de lui-même */
+		animation: __P__-intro-failsafe 0s 6s forwards;
+	}
+}
+@keyframes __P__-intro-failsafe { to { visibility: visible; } }
+
+/* ---------- En-tête fixe : fond qui apparaît après le hero, masqué en descendant ---------- */
+.__P__-header { position: fixed; inset: 0 0 auto; z-index: 50; transition: transform 0.7s var(--__P__-expo); }
+.admin-bar .__P__-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .__P__-header { top: 46px; } }
+.__P__-header[data-hidden="true"] { transform: translateY(-100%); }
+.__P__-header::before {
+	content: ""; position: absolute; inset: 0; background: var(--__P__-fond);
+	transform: scaleY(0); transform-origin: top; transition: transform 0.7s var(--__P__-expo);
+}
+.__P__-header[data-solid="true"]::before, .__P__-header-part--solid .__P__-header::before { transform: scaleY(1); }
+.__P__-nav { position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; max-width: var(--__P__-max); margin-inline: auto; padding: 20px; }
+@media (min-width: 768px) { .__P__-nav { padding-inline: 40px; } }
+.__P__-nav__links { display: none; align-items: center; gap: 32px; }
+@media (min-width: 1024px) { .__P__-nav__links { display: flex; } }
+
+/* Menu mobile (construit par site.js à partir des liens de l'en-tête) */
+.__P__-burger { display: flex; flex-direction: column; gap: 7px; padding: 12px; margin: -12px; background: none; border: 0; cursor: pointer; }
+@media (min-width: 1024px) { .__P__-burger { display: none; } }
+.__P__-burger span:not(.screen-reader-text) { display: block; width: 22px; height: 1px; background: currentColor; transition: transform 0.5s var(--__P__-expo); }
+.__P__-burger[aria-expanded="true"] span:nth-child(2) { transform: translateY(4px) rotate(45deg); }
+.__P__-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-4px) rotate(-45deg); }
+.__P__-menu { position: fixed; inset: 0; z-index: -1; display: flex; align-items: center; padding: 20px; background: var(--__P__-fond); clip-path: inset(0 0 100% 0); pointer-events: none; transition: clip-path 0.8s var(--__P__-expo); }
+@media (min-width: 1024px) { .__P__-menu { display: none; } }
+.__P__-menu.is-open { clip-path: inset(0 0 0 0); pointer-events: auto; }
+.__P__-menu ul { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.__P__-menu li { overflow: hidden; }
+.__P__-menu a { display: block; font-size: 40px; transform: translateY(110%); transition: transform 0.8s var(--__P__-expo); }
+.__P__-menu.is-open a { transform: translateY(0); }
+
+/* ---------- Hero (exemple) ---------- */
+.__P__-hero { position: relative; height: 100svh; min-height: 640px; overflow: hidden; color: #fff; }
+figure.__P__-hero__media { position: absolute; inset: 0; }
+figure.__P__-hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.__P__-hero__content { position: absolute; left: 20px; right: 20px; bottom: 60px; display: flex; flex-direction: column; gap: 32px; }
+@media (min-width: 768px) { .__P__-hero__content { left: 40px; } }
+.__P__-hero__title { font-size: clamp(40px, calc(40px + 32 * (100vw - 390px) / 1050), 72px); line-height: 1.05; font-weight: 400; }
+
+/* ---------- Pied de page (exemple) ---------- */
+.__P__-footer { padding-block: 80px; background: var(--__P__-texte); color: var(--__P__-fond); }
+.__P__-footer__inner { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- Pages et articles ---------- */
+.__P__-article { padding-block: 160px 40px; }
+.__P__-article__title { font-size: clamp(36px, 5vw, 64px); line-height: 1.1; }
+.__P__-article__content { max-width: 760px; margin-top: 40px; }
+.__P__-article__content > * + * { margin-top: 1em; }
+
+.screen-reader-text { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
