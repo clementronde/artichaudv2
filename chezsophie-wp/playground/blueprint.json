@@ -1,0 +1,37 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Chez Sophie — thème WordPress",
+    "description": "Thème bloc Chez Sophie avec son contenu de démonstration (photos, articles, page d'accueil).",
+    "author": "Artichaud Studio"
+  },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "login": true,
+  "steps": [
+    { "step": "setSiteLanguage", "language": "fr_FR" },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/clementronde/artichaudv2",
+        "ref": "main",
+        "refType": "branch",
+        "path": "chezsophie-wp/theme/chezsophie"
+      },
+      "options": { "activate": true, "targetFolderName": "chezsophie" }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/setup-content.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/clementronde/artichaudv2/main/chezsophie-wp/setup/setup-content.php"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php $argv = [ 'setup-content.php', '/wordpress' ]; require '/wordpress/setup-content.php';"
+    }
+  ]
+}

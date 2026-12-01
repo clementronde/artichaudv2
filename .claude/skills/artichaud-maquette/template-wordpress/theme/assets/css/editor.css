@@ -1,0 +1,4 @@
+/* Éditeur : mêmes styles que le site (site.css), sans ce qui gêne l'édition (éléments fixes, pleine hauteur, pistes de carrousel, éléments collants). */
+.__P__-header { position: relative; }
+.__P__-header::before { transform: scaleY(1); }
+.__P__-hero { height: auto; min-height: 640px; }

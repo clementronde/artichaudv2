@@ -1,0 +1,8 @@
+/* Éditeur : mêmes styles que le site (site.css), sans ce qui gêne l'édition. */
+.cs-header { position: relative; }
+.cs-header::before { transform: scaleY(1); }
+.cs-hero { height: auto; min-height: 760px; }
+.cs-gallery__track { left: 0; flex-wrap: wrap; width: auto; }
+.cs-stack__item { position: relative !important; top: auto !important; }
+.cs-activities__sticky { position: relative !important; }
+.cs-reviews__row { flex-wrap: wrap; width: auto; }
