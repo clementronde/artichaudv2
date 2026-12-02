@@ -118,6 +118,17 @@ Appris en portant Chez Sophie en thème bloc WordPress 7.1 (bonnes pratiques gé
   = `paid`, référence en `metadata`), pas d'après l'adresse de retour. Page `/paiement/` en `noindex` et sans cache.
   Pour tester sans compte : un mu-plugin local qui intercepte `pre_http_request` vers `api.stripe.com` et simule
   les réponses (vérifie l'encodage des paramètres et tout le parcours). Webhook à prévoir en production.
+- **Pages qui s'ouvrent au milieu** (« ça slide vers le bas ») : après un retour arrière ou un rechargement, le
+  navigateur remet l'ancienne position, et ScrollTrigger remet lui-même `history.scrollRestoration` sur « auto »
+  après chaque recalcul (le réglage « manual » posé à la main ne tient pas). `ScrollTrigger.clearScrollMemory('manual')`
+  au démarrage, puis retour en haut au chargement et sur `pageshow` (sauf ancre). Un clic sur un lien n'en souffre
+  pas : tester aussi le retour arrière et le rechargement.
+- **En-tête transparent sous un bandeau court** : le fond de l'en-tête apparaissait à 75 % de la hauteur d'écran,
+  plus bas que les bandeaux de couleur des pages intérieures : texte blanc illisible sur le crème entre les deux.
+  Seuil = bas de la première section moins la hauteur de l'en-tête.
+- **Montrer l'étape de paiement dans une démo** sans compte Stripe : une étape aux couleurs du site, carte de test
+  publique (4242…) préremplie, champs désactivés et sans `name`, mention « démonstration ». Jamais une imitation de
+  la page Stripe, jamais un champ qui accepte une vraie carte.
 - **Page qu'aucun lien n'atteint** (ouverte par un script, comme `/paiement/`) : l'instantané statique ne la trouve
   pas ; `wp-static-export.py` prend une liste de chemins en 5e argument.
 - **Pages intérieures sans maquette** : réutiliser les composants de l'accueil (ici le panneau des chapitres comme
