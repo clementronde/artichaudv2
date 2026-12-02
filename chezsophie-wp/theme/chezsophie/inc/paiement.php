@@ -8,25 +8,35 @@
  *
  * Les coordonnées bancaires ne passent jamais par le site : elles sont saisies chez Stripe.
  *
- * Mise en service : clé secrète Stripe dans wp-config.php → define( 'CHEZSOPHIE_STRIPE_SECRET', 'sk_live_…' );
- * (sk_test_… pour essayer avec les cartes de test de Stripe). Sans clé, le paiement est simulé (mode démonstration)
- * et la réservation est marquée « démonstration » dans l'administration.
- * À ajouter pour la production : un webhook « checkout.session.completed », au cas où le voyageur fermerait la page
- * avant le retour sur le site.
+ * Stripe est obligatoire : sans clé, la page de paiement indique que le paiement en ligne n'est pas encore activé et
+ * aucune réservation ne peut être confirmée. Mise en service dans Réglages → Paiement (Stripe) : clé secrète
+ * (sk_test_… pour essayer avec les cartes de test, puis sk_live_…) et secret du webhook « checkout.session.completed »
+ * (le webhook confirme la réservation même si le voyageur ferme la page avant de revenir sur le site).
+ * Les constantes CHEZSOPHIE_STRIPE_SECRET et CHEZSOPHIE_STRIPE_WEBHOOK de wp-config.php, si elles existent, passent
+ * avant les réglages. CHEZSOPHIE_PAYMENT_DEMO (true) simule le paiement : réservé au développement en local.
  */
 
 defined( 'ABSPATH' ) || exit;
 
 function chezsophie_stripe_secret(): string {
-	return defined( 'CHEZSOPHIE_STRIPE_SECRET' ) ? (string) CHEZSOPHIE_STRIPE_SECRET : '';
+	return defined( 'CHEZSOPHIE_STRIPE_SECRET' ) ? (string) CHEZSOPHIE_STRIPE_SECRET : (string) get_option( 'chezsophie_stripe_secret', '' );
+}
+
+function chezsophie_stripe_webhook_secret(): string {
+	return defined( 'CHEZSOPHIE_STRIPE_WEBHOOK' ) ? (string) CHEZSOPHIE_STRIPE_WEBHOOK : (string) get_option( 'chezsophie_stripe_webhook', '' );
+}
+
+/** Paiement simulé : seulement en développement local, jamais sur le site en ligne. */
+function chezsophie_payment_demo(): bool {
+	return ! chezsophie_stripe_secret() && defined( 'CHEZSOPHIE_PAYMENT_DEMO' ) && CHEZSOPHIE_PAYMENT_DEMO;
 }
 
 /** Appel à l'API Stripe (formulaire encodé, réponse JSON). */
-function chezsophie_stripe( string $method, string $path, array $body = [] ) {
+function chezsophie_stripe( string $method, string $path, array $body = [], string $key = '' ) {
 	$args = [
 		'method'  => $method,
 		'timeout' => 20,
-		'headers' => [ 'Authorization' => 'Bearer ' . chezsophie_stripe_secret() ],
+		'headers' => [ 'Authorization' => 'Bearer ' . ( $key ?: chezsophie_stripe_secret() ) ],
 	];
 	if ( $body ) {
 		$args['body'] = $body;
@@ -169,9 +179,12 @@ function chezsophie_rest_paiement( WP_REST_Request $request ) {
 
 	$back = fn( string $statut ) => add_query_arg( [ 'ref' => $ref, 'k' => $k, 'statut' => $statut ], home_url( '/paiement/' ) );
 
-	if ( ! chezsophie_stripe_secret() ) {
+	if ( chezsophie_payment_demo() ) {
 		chezsophie_mark_paid( $d, $amount, 'demo' );
 		return [ 'ok' => true, 'demo' => true, 'url' => $back( 'confirme' ) ];
+	}
+	if ( ! chezsophie_stripe_secret() ) {
+		return $fail( 'Le paiement en ligne n\'est pas encore activé. Pour réserver, appelez Sophie au 06 43 20 44 17 ou écrivez à bonjour@chezsophie.fr.', 503 );
 	}
 
 	$from    = chezsophie_long_date( $stay['arrivee'] );
@@ -265,7 +278,7 @@ add_shortcode( 'chezsophie_paiement', function () {
 
 	ob_start();
 	?>
-<div class="cs-pay" data-config="<?php echo esc_attr( wp_json_encode( $js ) ); ?>" data-stay="<?php echo $stay ? esc_attr( wp_json_encode( $stay ) ) : ''; ?>" data-state="<?php echo esc_attr( $state ); ?>" data-ref="<?php echo esc_attr( $d ? $ref : '' ); ?>" data-k="<?php echo esc_attr( $d ? $k : '' ); ?>" data-paid="<?php echo esc_attr( $paid ); ?>" data-demo="<?php echo chezsophie_stripe_secret() ? '' : '1'; ?>">
+<div class="cs-pay" data-config="<?php echo esc_attr( wp_json_encode( $js ) ); ?>" data-stay="<?php echo $stay ? esc_attr( wp_json_encode( $stay ) ) : ''; ?>" data-state="<?php echo esc_attr( $state ); ?>" data-ref="<?php echo esc_attr( $d ? $ref : '' ); ?>" data-k="<?php echo esc_attr( $d ? $k : '' ); ?>" data-paid="<?php echo esc_attr( $paid ); ?>" data-demo="<?php echo chezsophie_payment_demo() ? '1' : ''; ?>" data-unavailable="<?php echo chezsophie_stripe_secret() || chezsophie_payment_demo() ? '' : '1'; ?>">
 	<ol class="cs-pay__steps">
 		<li class="is-done">Votre séjour</li>
 		<li class="is-current">Paiement</li>
@@ -296,7 +309,8 @@ add_shortcode( 'chezsophie_paiement', function () {
 			<p class="cs-check"><input type="checkbox" id="cs-cgv" name="cgv" value="1" required><label for="cs-cgv">J'ai lu et j'accepte les <a href="<?php echo esc_url( home_url( '/cgv/' ) ); ?>" target="_blank">conditions générales de vente</a>, dont les conditions d'annulation.</label></p>
 			<p class="cs-form__error" role="alert" hidden></p>
 			<button type="submit" class="cs-btn cs-pay__btn" data-pay="bouton">Payer</button>
-			<p class="cs-pay__secure"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z" fill="currentColor"/></svg><span>Paiement sécurisé par carte bancaire, Apple Pay ou Google Pay, sur la page de notre prestataire de paiement. Vos coordonnées bancaires ne transitent jamais par ce site.</span></p>
+			<p class="cs-pay__secure"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z" fill="currentColor"/></svg><span>Paiement sécurisé par Stripe : carte bancaire, Apple Pay ou Google Pay. Vos coordonnées bancaires sont saisies sur la page de Stripe et ne transitent jamais par ce site.</span></p>
+			<p class="cs-pay__notice" data-pay="indisponible" hidden>Le paiement en ligne n'est pas encore activé. Pour réserver ces dates, appelez Sophie au <a href="tel:+33643204417">06 43 20 44 17</a> ou écrivez à <a href="mailto:bonjour@chezsophie.fr">bonjour@chezsophie.fr</a>.</p>
 		</form>
 
 		<?php // Démonstration (sans clé Stripe, ou aperçu statique) : à quoi ressemble l'étape de paiement par carte. Champs
@@ -362,6 +376,162 @@ add_shortcode( 'chezsophie_paiement', function () {
 </div>
 	<?php
 	return ob_get_clean();
+} );
+
+/* ---------- Webhook Stripe : confirmation même si le voyageur ne revient pas sur le site ---------- */
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'chezsophie/v1', '/stripe', [
+		'methods'             => 'POST',
+		'callback'            => 'chezsophie_rest_stripe_webhook',
+		'permission_callback' => '__return_true', // l'authenticité est vérifiée par la signature Stripe
+	] );
+} );
+
+/** En-tête Stripe-Signature (t=…,v1=…) : HMAC SHA-256 de « t.corps » avec le secret du webhook, 5 minutes de tolérance. */
+function chezsophie_stripe_signature_ok( string $payload, string $header, string $secret ): bool {
+	if ( '' === $secret || '' === $header ) {
+		return false;
+	}
+	$t    = 0;
+	$sigs = [];
+	foreach ( explode( ',', $header ) as $part ) {
+		[ $k, $v ] = array_pad( explode( '=', trim( $part ), 2 ), 2, '' );
+		if ( 't' === $k ) {
+			$t = (int) $v;
+		} elseif ( 'v1' === $k ) {
+			$sigs[] = $v;
+		}
+	}
+	if ( ! $t || ! $sigs || abs( time() - $t ) > 300 ) {
+		return false;
+	}
+	$expected = hash_hmac( 'sha256', $t . '.' . $payload, $secret );
+	foreach ( $sigs as $sig ) {
+		if ( hash_equals( $expected, $sig ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+function chezsophie_rest_stripe_webhook( WP_REST_Request $request ) {
+	$payload = $request->get_body();
+	if ( ! chezsophie_stripe_signature_ok( $payload, (string) $request->get_header( 'stripe_signature' ), chezsophie_stripe_webhook_secret() ) ) {
+		return new WP_REST_Response( [ 'received' => false ], 400 );
+	}
+	$event = json_decode( $payload, true );
+	$s     = $event['data']['object'] ?? [];
+	if ( in_array( $event['type'] ?? '', [ 'checkout.session.completed', 'checkout.session.async_payment_succeeded' ], true ) && 'paid' === ( $s['payment_status'] ?? '' ) ) {
+		$ref   = (string) ( $s['metadata']['ref'] ?? '' );
+		$found = $ref ? get_posts( [ 'post_type' => 'cs_demande', 'post_status' => 'private', 'numberposts' => 1, 'meta_key' => '_cs_ref', 'meta_value' => $ref ] ) : [];
+		if ( $found && ( $s['id'] ?? '' ) === get_post_meta( $found[0]->ID, '_cs_session', true ) ) {
+			chezsophie_mark_paid( $found[0], ( $s['amount_total'] ?? 0 ) / 100, 'payee' );
+		}
+	}
+	return [ 'received' => true ];
+}
+
+/* ---------- Réglages → Paiement (Stripe) ---------- */
+
+/** Clé secrète : vide = garder l'actuelle ; sinon elle doit ressembler à une clé Stripe et être acceptée par Stripe. */
+function chezsophie_sanitize_stripe_key( $value ) {
+	$value = trim( (string) $value );
+	$old   = (string) get_option( 'chezsophie_stripe_secret', '' );
+	if ( '' === $value ) {
+		return $old;
+	}
+	if ( ! preg_match( '/^(sk|rk)_(test|live)_[A-Za-z0-9]+$/', $value ) ) {
+		add_settings_error( 'chezsophie_stripe_secret', 'format', 'Clé refusée : une clé secrète Stripe commence par sk_test_ ou sk_live_.' );
+		return $old;
+	}
+	$check = chezsophie_stripe( 'GET', 'balance', [], $value );
+	if ( is_wp_error( $check ) ) {
+		add_settings_error( 'chezsophie_stripe_secret', 'stripe', 'Stripe a refusé cette clé : ' . $check->get_error_message() );
+		return $old;
+	}
+	add_settings_error( 'chezsophie_stripe_secret', 'ok', 'Clé acceptée par Stripe (mode ' . ( str_contains( $value, '_live_' ) ? 'réel' : 'test' ) . ').', 'success' );
+	return $value;
+}
+
+function chezsophie_sanitize_webhook_secret( $value ) {
+	$value = trim( (string) $value );
+	$old   = (string) get_option( 'chezsophie_stripe_webhook', '' );
+	if ( '' === $value ) {
+		return $old;
+	}
+	if ( ! str_starts_with( $value, 'whsec_' ) ) {
+		add_settings_error( 'chezsophie_stripe_webhook', 'format', 'Secret refusé : le secret de signature d\'un webhook Stripe commence par whsec_.' );
+		return $old;
+	}
+	return $value;
+}
+
+add_action( 'admin_init', function () {
+	register_setting( 'chezsophie_paiement', 'chezsophie_stripe_secret', [ 'type' => 'string', 'sanitize_callback' => 'chezsophie_sanitize_stripe_key', 'show_in_rest' => false ] );
+	register_setting( 'chezsophie_paiement', 'chezsophie_stripe_webhook', [ 'type' => 'string', 'sanitize_callback' => 'chezsophie_sanitize_webhook_secret', 'show_in_rest' => false ] );
+} );
+
+add_action( 'admin_menu', function () {
+	add_options_page( 'Paiement en ligne (Stripe)', 'Paiement (Stripe)', 'manage_options', 'chezsophie-paiement', 'chezsophie_settings_page' );
+} );
+
+function chezsophie_settings_page(): void {
+	$secret  = chezsophie_stripe_secret();
+	$webhook = chezsophie_stripe_webhook_secret();
+	$mask    = fn( string $s ) => $s ? substr( $s, 0, 8 ) . '…' . substr( $s, -4 ) : '';
+	$ok      = '<span class="dashicons dashicons-yes-alt" style="color:#00a32a"></span> ';
+	$ko      = '<span class="dashicons dashicons-warning" style="color:#d63638"></span> ';
+	?>
+<div class="wrap">
+	<h1>Paiement en ligne (Stripe)</h1>
+	<p>Les réservations du site se règlent sur Stripe (carte bancaire, Apple Pay, Google Pay). Sans clé Stripe, aucune réservation ne peut être payée ni confirmée.</p>
+	<table class="widefat striped" style="max-width:820px;margin:16px 0 24px">
+		<tbody>
+			<tr><th style="width:240px">Paiement</th><td><?php echo $secret ? $ok . 'Activé — mode ' . ( str_contains( $secret, '_live_' ) ? '<strong>réel</strong> : les paiements sont encaissés' : '<strong>test</strong> : cartes de test uniquement (4242 4242 4242 4242)' ) : $ko . 'Non activé : les voyageurs ne peuvent pas payer.'; ?></td></tr>
+			<tr><th>Confirmation automatique</th><td><?php echo $webhook ? $ok . 'Webhook configuré.' : $ko . 'Webhook non configuré : une réservation payée reste « en attente » si le voyageur ferme la page avant de revenir sur le site.'; ?></td></tr>
+			<tr><th>Adresse du webhook</th><td><code><?php echo esc_html( rest_url( 'chezsophie/v1/stripe' ) ); ?></code><br>événements : <code>checkout.session.completed</code>, <code>checkout.session.async_payment_succeeded</code></td></tr>
+		</tbody>
+	</table>
+	<form method="post" action="options.php">
+		<?php settings_fields( 'chezsophie_paiement' ); ?>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><label for="cs-stripe-secret">Clé secrète</label></th>
+				<td>
+					<input id="cs-stripe-secret" type="password" name="chezsophie_stripe_secret" class="regular-text" autocomplete="off" placeholder="<?php echo esc_attr( $mask( $secret ) ?: 'sk_test_…' ); ?>"<?php disabled( defined( 'CHEZSOPHIE_STRIPE_SECRET' ) ); ?>>
+					<p class="description"><?php echo defined( 'CHEZSOPHIE_STRIPE_SECRET' ) ? 'Définie dans wp-config.php.' : 'Stripe → Développeurs → Clés API → Clé secrète. Laisser vide pour garder la clé actuelle. La clé est vérifiée auprès de Stripe à l\'enregistrement.'; ?></p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="cs-stripe-webhook">Secret du webhook</label></th>
+				<td>
+					<input id="cs-stripe-webhook" type="password" name="chezsophie_stripe_webhook" class="regular-text" autocomplete="off" placeholder="<?php echo esc_attr( $mask( $webhook ) ?: 'whsec_…' ); ?>"<?php disabled( defined( 'CHEZSOPHIE_STRIPE_WEBHOOK' ) ); ?>>
+					<p class="description"><?php echo defined( 'CHEZSOPHIE_STRIPE_WEBHOOK' ) ? 'Défini dans wp-config.php.' : 'Stripe → Développeurs → Webhooks → Ajouter une destination : l\'adresse ci-dessus et les deux événements, puis copier le « secret de signature ».'; ?></p>
+				</td>
+			</tr>
+		</table>
+		<?php submit_button( 'Enregistrer' ); ?>
+	</form>
+	<h2>Mise en service</h2>
+	<ol>
+		<li>Créer le compte Stripe de la propriétaire sur stripe.com (identité, IBAN du compte qui recevra les paiements).</li>
+		<li>En mode test : coller la clé <code>sk_test_…</code> et le secret du webhook de test, puis faire une réservation avec la carte 4242 4242 4242 4242 (date future, n'importe quel code).</li>
+		<li>Vérifier : la réservation apparaît « confirmée » dans Demandes, les dates sont bloquées, les deux e-mails sont arrivés.</li>
+		<li>Passer en réel : remplacer par la clé <code>sk_live_…</code> et le secret du webhook réel.</li>
+	</ol>
+</div>
+	<?php
+}
+
+add_action( 'admin_notices', function () {
+	if ( chezsophie_stripe_secret() || chezsophie_payment_demo() || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	printf(
+		'<div class="notice notice-warning"><p><strong>Chez Sophie :</strong> le paiement en ligne n\'est pas activé, les voyageurs ne peuvent pas payer leur réservation. <a href="%s">Activer Stripe</a></p></div>',
+		esc_url( admin_url( 'options-general.php?page=chezsophie-paiement' ) )
+	);
 } );
 
 /* ---------- Page /paiement/ : jamais en cache, jamais indexée ---------- */

@@ -47,17 +47,27 @@ retour sur la page Paiement : « Votre séjour est réservé », e-mails de conf
 - Chaque réservation apparaît dans l'administration, menu **Demandes** : « en attente de paiement », « confirmée »
   (avec montant payé et solde) ou « démonstration ». Les messages de contact y arrivent aussi, et par e-mail.
 - Les coordonnées bancaires ne passent jamais par le site (saisies chez Stripe).
-- **Mise en service du paiement** : la cliente ouvre un compte Stripe (stripe.com, gratuit, environ 1,5 % + 0,25 €
-  par paiement par carte européenne, à vérifier sur leur grille), puis on ajoute dans `wp-config.php` :
-  `define( 'CHEZSOPHIE_STRIPE_SECRET', 'sk_live_…' );` (d'abord `sk_test_…` pour essayer avec les cartes de test).
-  **Tant que la clé n'est pas mise, le paiement est simulé** : la réservation est marquée « démonstration » et
-  aucun montant n'est encaissé.
-- Testé avec une simulation de Stripe (montants envoyés, vérification au retour, dates bloquées, rechargement sans
-  double paiement), **pas encore avec un vrai compte Stripe** : faire une réservation de test en mode `sk_test_`
-  avant l'ouverture.
-- **À ajouter pour la production** : le webhook Stripe `checkout.session.completed` (si le voyageur ferme l'onglet
-  avant le retour sur le site, le paiement est encaissé mais la réservation reste « en attente ») et le rappel du
-  solde par e-mail.
+- **Stripe est obligatoire.** Sans clé, la page Paiement indique que le paiement en ligne n'est pas encore activé
+  (avec le téléphone et l'e-mail de Sophie), aucune réservation ne peut être confirmée, et l'administration affiche
+  un avertissement. Il n'y a pas de paiement simulé sur le site en ligne.
+- **Mise en service** (Réglages → **Paiement (Stripe)**) : la cliente ouvre un compte Stripe (stripe.com, gratuit,
+  environ 1,5 % + 0,25 € par paiement par carte européenne, à vérifier sur leur grille), puis :
+  1. coller la clé secrète de test `sk_test_…` (vérifiée auprès de Stripe à l'enregistrement, jamais réaffichée) ;
+  2. dans Stripe → Développeurs → Webhooks, ajouter l'adresse indiquée sur la page de réglages
+     (`/wp-json/chezsophie/v1/stripe`), événements `checkout.session.completed` et
+     `checkout.session.async_payment_succeeded`, puis coller le secret de signature `whsec_…` ;
+  3. réserver avec la carte de test 4242 4242 4242 4242 et vérifier : réservation « confirmée », dates bloquées,
+     deux e-mails ;
+  4. remplacer par la clé `sk_live_…` et le secret du webhook réel.
+  Les constantes `CHEZSOPHIE_STRIPE_SECRET` et `CHEZSOPHIE_STRIPE_WEBHOOK` de `wp-config.php` passent avant les réglages.
+- Le webhook confirme la réservation même si le voyageur ferme l'onglet avant de revenir sur le site ; sa signature
+  est vérifiée (HMAC SHA-256, 5 minutes de tolérance), et un événement reçu deux fois ne confirme qu'une fois.
+- Testé avec une simulation de l'API Stripe (montants envoyés, vérification au retour, webhook signé, dates
+  bloquées, pas de double confirmation), **pas encore avec un vrai compte Stripe** : étape 3 ci-dessus avant
+  l'ouverture.
+- Développement en local uniquement : `define( 'CHEZSOPHIE_PAYMENT_DEMO', true );` simule le paiement (étape carte
+  de démonstration, réservation marquée « démonstration »). Jamais sur le site en ligne.
+- **Pas encore fait** : rappel du solde par e-mail.
 - **Pas fait** : synchronisation avec Airbnb / Booking / Gîtes de France (calendrier iCal), remboursement en ligne
   en cas d'annulation (à faire depuis le tableau de bord Stripe), chèques-vacances.
 - Les nuits saisies à la main : option `chezsophie_booked` (liste de `[arrivée, départ]`) ; tant qu'elle est vide,
