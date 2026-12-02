@@ -723,6 +723,28 @@
 
 			const button = $('[type="submit"]', form);
 			button.disabled = true;
+
+			// Réservation : la demande est enregistrée, puis direction la page de paiement
+			if (type === 'reservation') {
+				if (window.artichaudStaticPreview) {
+					const q = new URLSearchParams({ arrivee: data.arrivee, depart: data.depart, adultes: data.adultes, enfants: data.enfants, bebes: data.bebes, options: data.options.join(','), prenom: data.prenom.trim() });
+					window.location.href = new URL(`../paiement/index.html?${q}`, window.location.href).href;
+					return;
+				}
+				try {
+					const res = await fetch(window.chezsophieForms.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+					const json = await res.json();
+					if (!res.ok || !json.ok || !json.payment_url) {
+						button.disabled = false;
+						return fail(json.message || 'La réservation n\'a pas pu être enregistrée. Réessayez ou écrivez à bonjour@chezsophie.fr.');
+					}
+					window.location.href = json.payment_url;
+				} catch (err) {
+					button.disabled = false;
+					fail('Connexion impossible. Réessayez dans un instant ou écrivez à bonjour@chezsophie.fr.');
+				}
+				return;
+			}
 			let message = '';
 			let demo = false;
 			if (window.artichaudStaticPreview) {
@@ -763,6 +785,136 @@
 			done.focus();
 			if (lenis) lenis.scrollTo(done, { offset: -140 });
 			else done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		});
+	});
+
+	/* ---------- Paiement : récapitulatif, acompte ou totalité, confirmation ---------- */
+	$$('.cs-pay[data-config]').forEach((root) => {
+		const cfg = JSON.parse(root.dataset.config);
+		const params = new URLSearchParams(window.location.search);
+		let stay = root.dataset.stay ? JSON.parse(root.dataset.stay) : null;
+		// Aperçu statique : le séjour arrive par l'adresse de la page (aucun serveur ne l'a enregistré)
+		if (!stay && window.artichaudStaticPreview && params.get('arrivee')) {
+			stay = { arrivee: params.get('arrivee'), depart: params.get('depart'), adultes: Number(params.get('adultes')) || 1, enfants: Number(params.get('enfants')) || 0, bebes: Number(params.get('bebes')) || 0, options: (params.get('options') || '').split(',').filter(Boolean), prenom: params.get('prenom') || '' };
+		}
+		const pay = (k) => $(`[data-pay="${k}"]`, root);
+		const grid = $('.cs-pay__grid', root);
+		const steps = $$('.cs-pay__steps li', root);
+		const a = stay && parse(stay.arrivee);
+		const b = stay && parse(stay.depart);
+		if (!a || !b || b <= a || root.dataset.state === 'empty') {
+			grid.hidden = true;
+			$('.cs-pay__steps', root).hidden = true;
+			$('.cs-pay__empty', root).hidden = false;
+			return;
+		}
+
+		// Prix : même calcul que la page Réservation (le serveur le refait avant de créer le paiement)
+		let lodging = 0;
+		let nights = 0;
+		for (let d = a; d < b; d = addDays(d, 1)) {
+			lodging += cfg.highMonths.includes(d.getMonth() + 1) ? cfg.nightlyHigh : cfg.nightly;
+			nights++;
+		}
+		const chosen = cfg.options.filter((o) => stay.options.includes(o.id));
+		const extras = chosen.reduce((t, o) => t + o.price, 0);
+		const tax = Math.round(stay.adultes * nights * cfg.touristTax * 100) / 100;
+		const total = Math.round((lodging + extras + tax) * 100) / 100;
+		const due = addDays(a, -cfg.balanceDays);
+		const today = parse(cfg.today);
+		const deposit = due > today ? Math.round(total * cfg.deposit * 100) / 100 : 0;
+		const guests = [plural(stay.adultes, 'adulte', 'adultes'), stay.enfants && plural(stay.enfants, 'enfant', 'enfants'), stay.bebes && plural(stay.bebes, 'bébé', 'bébés')].filter(Boolean).join(', ');
+		const dayMonth = (d) => d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+		pay('arrivee').textContent = longDate(a);
+		pay('depart').textContent = longDate(b);
+		pay('voyageurs').textContent = guests;
+		pay('nuits').textContent = `Hébergement, ${plural(nights, 'nuit', 'nuits')}`;
+		pay('hebergement').textContent = euro(lodging);
+		$('[data-pay-row="options"]', root).hidden = !chosen.length;
+		pay('options-label').textContent = chosen.map((o) => o.label).join(', ');
+		pay('options').textContent = euro(extras);
+		pay('taxe').textContent = euro(tax);
+		pay('sejour').textContent = euro(total);
+		pay('total').textContent = euro(total);
+
+		const form = $('.cs-pay__form', root);
+		const radios = $$('[name="montant"]', form);
+		if (deposit) {
+			pay('acompte').textContent = euro(deposit);
+			pay('acompte-aide').textContent = `Solde de ${euro(Math.round((total - deposit) * 100) / 100)} à régler avant le ${dayMonth(due)}.`;
+		} else {
+			$('[data-choice="acompte"]', root).classList.add('is-disabled');
+			radios[0].disabled = true;
+			radios[1].checked = true;
+			pay('acompte').textContent = '—';
+			pay('acompte-aide').textContent = `Arrivée dans moins de ${cfg.balanceDays} jours : le séjour se règle en une fois.`;
+		}
+		const amount = () => (deposit && radios[0].checked ? deposit : total);
+		const label = () => (pay('bouton').textContent = `Payer ${euro(amount())}`);
+		radios.forEach((r) => r.addEventListener('change', label));
+		label();
+
+		const showDone = (paid, demo, ref) => {
+			grid.hidden = true;
+			$('.cs-pay__notice', root).hidden = true;
+			steps.forEach((li, i) => {
+				li.classList.toggle('is-done', i < 2);
+				li.classList.toggle('is-current', i === 2);
+			});
+			const done = $('.cs-pay__done', root);
+			pay('prenom').textContent = stay.prenom || '';
+			pay('done-texte').textContent = `Votre séjour du ${dayMonth(a)} au ${dayMonth(b)} est réservé. À très bientôt dans le Perche !`;
+			pay('ref').textContent = ref;
+			pay('done-sejour').textContent = `${plural(nights, 'nuit', 'nuits')}, du ${longDate(a)} au ${longDate(b)}`;
+			pay('done-voyageurs').textContent = guests;
+			pay('done-paye').textContent = euro(paid);
+			const rest = Math.round((total - paid) * 100) / 100;
+			pay('done-reste').textContent = rest > 0 ? `${euro(rest)}, avant le ${dayMonth(due)}` : 'Rien, le séjour est réglé';
+			pay('demo').hidden = !demo;
+			done.hidden = false;
+			const head = $('.cs-page-head__title');
+			if (head) head.innerHTML = 'Votre séjour est <em>réservé</em>';
+			const kicker = $('.cs-page-head .cs-page-hero__kicker');
+			if (kicker) kicker.textContent = 'Confirmation';
+			const lead = $('.cs-page-head .cs-page-hero__lead');
+			if (lead) lead.textContent = 'Merci pour votre confiance : tout est prêt pour votre arrivée.';
+			done.focus({ preventScroll: true });
+			window.scrollTo(0, 0);
+		};
+
+		if (root.dataset.state === 'confirmed') {
+			showDone(Number(root.dataset.paid) || 0, Boolean(root.dataset.demo), root.dataset.ref);
+			return;
+		}
+
+		const error = $('.cs-form__error', form);
+		form.addEventListener('submit', async (e) => {
+			e.preventDefault();
+			error.hidden = true;
+			const cgv = $('[name="cgv"]', form);
+			if (!cgv.checked) {
+				error.textContent = 'Merci d\'accepter les conditions générales de vente.';
+				error.hidden = false;
+				cgv.focus();
+				return;
+			}
+			const button = $('.cs-pay__btn', form);
+			button.disabled = true;
+			if (window.artichaudStaticPreview) {
+				showDone(amount(), true, `CS-DEMO-${Math.random().toString(36).slice(2, 6).toUpperCase()}`);
+				return;
+			}
+			try {
+				const res = await fetch(window.chezsophieForms.payEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref: root.dataset.ref, k: root.dataset.k, montant: deposit && radios[0].checked ? 'acompte' : 'total', cgv: 1 }) });
+				const json = await res.json();
+				if (!res.ok || !json.ok || !json.url) throw new Error(json.message || '');
+				window.location.href = json.url; // page sécurisée du prestataire, ou retour direct en démonstration
+			} catch (err) {
+				button.disabled = false;
+				error.textContent = err.message || 'Le paiement n\'a pas pu démarrer. Réessayez dans un instant ou écrivez à bonjour@chezsophie.fr.';
+				error.hidden = false;
+			}
 		});
 	});
 

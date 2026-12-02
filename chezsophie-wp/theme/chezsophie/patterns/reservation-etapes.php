@@ -7,9 +7,9 @@
  * Viewport Width: 1512
  */
 $cards = [
-	[ 'framboise', 'icon-alps-rose.svg', '1. Votre demande', 'Choisissez vos dates et le nombre de voyageurs, puis envoyez votre demande. Rien n\'est encore à payer.' ],
-	[ 'sapin', 'icon-alps-jaune.svg', '2. La confirmation', 'Sophie vérifie la disponibilité et vous répond sous 24 heures par e-mail, avec le contrat de location.' ],
-	[ 'bleu', 'icon-alps-bleu.svg', '3. L\'acompte', 'Un acompte de 30 % valide la réservation. Le solde est réglé un mois avant votre arrivée.' ],
+	[ 'framboise', 'icon-alps-rose.svg', '1. Vos dates', 'Choisissez vos dates parmi les nuits disponibles, le nombre de voyageurs et vos options. Le prix s\'affiche en direct.' ],
+	[ 'sapin', 'icon-alps-jaune.svg', '2. Le paiement', 'Réglez un acompte de 30 % ou la totalité, par carte, Apple Pay ou Google Pay, sur une page de paiement sécurisée.' ],
+	[ 'bleu', 'icon-alps-bleu.svg', '3. La confirmation', 'Votre séjour est réservé aussitôt et confirmé par e-mail. Le solde éventuel se règle un mois avant l\'arrivée.' ],
 ];
 ?>
 <!-- wp:group {"tagName":"section","metadata":{"name":"Comment ça marche","patternName":"chezsophie/reservation-etapes"},"className":"cs-infos cs-container","layout":{"type":"default"}} -->

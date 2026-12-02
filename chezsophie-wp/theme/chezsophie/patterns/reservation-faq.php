@@ -7,6 +7,7 @@
  * Viewport Width: 1512
  */
 $faq = [
+	[ 'Le paiement en ligne est-il sécurisé ?', 'Oui. Le paiement se fait sur la page sécurisée de notre prestataire de paiement : vos coordonnées bancaires ne passent jamais par ce site. Carte bancaire, Apple Pay et Google Pay sont acceptés.' ],
 	[ 'Quelles sont les conditions d\'annulation ?', 'Annulation sans frais jusqu\'à 30 jours avant l\'arrivée : l\'acompte vous est remboursé. Au-delà, l\'acompte reste acquis, sauf si la maison est relouée pour les mêmes dates.' ],
 	[ 'Le linge et le ménage sont-ils compris ?', 'Oui : les lits sont faits à votre arrivée, le linge de toilette est fourni et le ménage de fin de séjour est compris dans le prix.' ],
 	[ 'Les animaux sont-ils acceptés ?', 'Les chiens sont les bienvenus sur demande, dans la limite d\'un animal par séjour. Précisez-le dans votre message.' ],

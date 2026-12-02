@@ -167,6 +167,7 @@ $pages = [
 	'galerie'   => [ 'Galerie', [ 'galerie-entete', 'galerie-grille' ] ],
 	'reserver'  => [ 'Réservation', [ 'reservation-entete', 'reservation-formulaire', 'reservation-etapes', 'reservation-faq' ] ],
 	'contact'   => [ 'Contact', [ 'contact-entete', 'contact-formulaire', 'contact-acces' ] ],
+	'paiement'  => [ 'Paiement', [ 'paiement-entete', 'paiement-formulaire' ] ],
 ];
 $page_id = function ( string $slug, string $title, string $content, string $template = '', int $order = 0 ): int {
 	$existing = get_page_by_path( $slug, OBJECT, 'page' );
@@ -209,9 +210,9 @@ $legal = [
 	'cgv' => [ 'Conditions générales de vente', [
 		$p( 'Conditions types de location saisonnière, à adapter avec la propriétaire avant la mise en ligne.' ),
 		$h( 'Réservation' ),
-		$p( 'La demande envoyée depuis le site n\'engage ni le voyageur ni la propriétaire. La réservation est ferme après confirmation par e-mail, signature du contrat de location et versement de l\'acompte.' ),
+		$p( 'La réservation se fait en ligne : le voyageur choisit ses dates, accepte les présentes conditions et règle un acompte de 30 % (ou la totalité) sur la page de paiement sécurisée. La réservation est ferme dès le paiement, et confirmée par e-mail.' ),
 		$h( 'Prix et paiement' ),
-		$p( 'Les prix sont indiqués toutes taxes comprises, linge et ménage de fin de séjour inclus. La taxe de séjour est due en plus, selon le tarif de la commune. Un acompte de 30 % est demandé à la réservation, le solde un mois avant l\'arrivée.' ),
+		$p( 'Les prix sont indiqués toutes taxes comprises, linge et ménage de fin de séjour inclus. La taxe de séjour, selon le tarif de la commune, est ajoutée au montant du séjour. Le solde est réglé au plus tard 30 jours avant l\'arrivée ; pour une arrivée plus proche, le séjour est payé en totalité à la réservation. Paiement par carte bancaire, Apple Pay ou Google Pay via notre prestataire de paiement : les coordonnées bancaires ne sont jamais conservées par le site.' ),
 		$h( 'Annulation' ),
 		$p( 'En cas d\'annulation plus de 30 jours avant l\'arrivée, l\'acompte est remboursé. Au-delà, il reste acquis à la propriétaire, sauf si la maison est relouée pour la même période.' ),
 		$h( 'Séjour' ),

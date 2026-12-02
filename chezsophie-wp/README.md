@@ -23,26 +23,47 @@ chezsophie-wp/
 | Les Activités | `/activites/` | trois univers (nature, terroir, patrimoine) avec leurs balades et adresses, la ferme voisine |
 | Galerie | `/galerie/` | mosaïque de photos, filtres, agrandissement plein écran |
 | Blog | `/blog/` | tous les articles, filtre par catégorie ; pages d'article avec « À lire aussi » |
-| Réservation | `/reserver/` | calendrier des disponibilités, voyageurs, options, prix calculé en direct, demande de réservation |
+| Réservation | `/reserver/` | calendrier des disponibilités, voyageurs, options, prix calculé en direct, coordonnées |
+| Paiement | `/paiement/` | récapitulatif, acompte de 30 % ou totalité, conditions de vente, paiement sécurisé, confirmation (page non indexée) |
 | Contact | `/contact/` | coordonnées, formulaire, accès en voiture, en train, à vélo |
 | Mentions légales, CGV, CGU | `/mentions-legales/`, `/cgv/`, `/cgu/` | textes types, éléments entre crochets à compléter |
 
 Les pages intérieures n'existent pas dans la maquette Figma (seule l'accueil y est dessinée) : elles reprennent ses
 composants (panneaux de couleur, cartes, pastilles, typographie, animations).
 
-## Réservation et contact : ce qui marche, ce qui n'est pas fait
+## Réservation, paiement et contact
 
-- Le visiteur choisit ses dates dans le calendrier (nuits déjà prises barrées, 2 nuits minimum), le nombre de
-  voyageurs et des options ; le prix se calcule en direct (290 € la nuit, 360 € en juillet-août, taxe de séjour
-  estimée). Tarifs, options et capacité : fonction `chezsophie_booking_config()` de `theme/chezsophie/inc/demandes.php`.
-- La demande (ou le message de contact) est vérifiée par le serveur (dates libres, capacité, prix recalculé),
-  enregistrée dans l'administration (menu **Demandes**) et envoyée par e-mail à l'adresse du site (Réglages →
-  Général). Sur l'hébergement, installer une extension SMTP pour que les e-mails partent vraiment.
-- Les nuits déjà réservées viennent de l'option `chezsophie_booked` (liste de `[arrivée, départ]`) ; tant qu'elle
-  est vide, des périodes de démonstration sont affichées.
-- **Pas fait** : paiement en ligne, synchronisation avec Airbnb / Booking / Gîtes de France (calendrier iCal),
-  confirmation automatique au voyageur, contrat. Sophie confirme chaque demande à la main.
-- Dans l'aperçu statique (lien de démonstration), les formulaires affichent la confirmation sans rien envoyer.
+**Parcours** : page Réservation (dates, voyageurs, options, coordonnées) → page Paiement (récapitulatif, acompte de
+30 % ou totalité, conditions de vente) → page de paiement sécurisée de Stripe (carte, Apple Pay, Google Pay) →
+retour sur la page Paiement : « Votre séjour est réservé », e-mails de confirmation au voyageur et à la propriétaire.
+
+- Calendrier : nuits déjà prises barrées, 2 nuits minimum ; prix en direct (290 € la nuit, 360 € en juillet-août,
+  taxe de séjour). Tarifs, options, capacité, acompte (30 %) et échéance du solde (30 jours avant l'arrivée) :
+  `chezsophie_booking_config()` dans `theme/chezsophie/inc/demandes.php`. Arrivée à moins de 30 jours : paiement
+  en une fois.
+- Le serveur revérifie tout avant de faire payer (dates encore libres, capacité, prix recalculé) et vérifie le
+  paiement auprès de Stripe au retour (jamais d'après la seule adresse de retour). Une fois payée, la réservation
+  bloque ses dates dans le calendrier.
+- Chaque réservation apparaît dans l'administration, menu **Demandes** : « en attente de paiement », « confirmée »
+  (avec montant payé et solde) ou « démonstration ». Les messages de contact y arrivent aussi, et par e-mail.
+- Les coordonnées bancaires ne passent jamais par le site (saisies chez Stripe).
+- **Mise en service du paiement** : la cliente ouvre un compte Stripe (stripe.com, gratuit, environ 1,5 % + 0,25 €
+  par paiement par carte européenne, à vérifier sur leur grille), puis on ajoute dans `wp-config.php` :
+  `define( 'CHEZSOPHIE_STRIPE_SECRET', 'sk_live_…' );` (d'abord `sk_test_…` pour essayer avec les cartes de test).
+  **Tant que la clé n'est pas mise, le paiement est simulé** : la réservation est marquée « démonstration » et
+  aucun montant n'est encaissé.
+- Testé avec une simulation de Stripe (montants envoyés, vérification au retour, dates bloquées, rechargement sans
+  double paiement), **pas encore avec un vrai compte Stripe** : faire une réservation de test en mode `sk_test_`
+  avant l'ouverture.
+- **À ajouter pour la production** : le webhook Stripe `checkout.session.completed` (si le voyageur ferme l'onglet
+  avant le retour sur le site, le paiement est encaissé mais la réservation reste « en attente ») et le rappel du
+  solde par e-mail.
+- **Pas fait** : synchronisation avec Airbnb / Booking / Gîtes de France (calendrier iCal), remboursement en ligne
+  en cas d'annulation (à faire depuis le tableau de bord Stripe), chèques-vacances.
+- Les nuits saisies à la main : option `chezsophie_booked` (liste de `[arrivée, départ]`) ; tant qu'elle est vide,
+  des périodes de démonstration sont affichées. Installer une extension SMTP pour que les e-mails partent vraiment.
+- Dans l'aperçu statique (lien de démonstration), la réservation et le paiement sont simulés, avec une mention
+  « démonstration » sur la confirmation.
 
 ## Ce que le client peut modifier
 

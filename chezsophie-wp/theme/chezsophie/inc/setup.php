@@ -67,3 +67,11 @@ add_filter( 'query_loop_block_query_vars', function ( $query ) {
 
 // Extraits des cartes d'articles : sans « […] ».
 add_filter( 'excerpt_more', fn() => '…' );
+
+// Classe « cs-page-<slug> » sur les pages : styles propres à une page (ex. pas d'appel à réserver sur la page Paiement).
+add_filter( 'body_class', function ( $classes ) {
+	if ( is_page() ) {
+		$classes[] = 'cs-page-' . sanitize_html_class( get_post_field( 'post_name', get_queried_object_id() ) );
+	}
+	return $classes;
+} );

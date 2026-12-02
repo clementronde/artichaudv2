@@ -4,11 +4,12 @@
  *
  * - [chezsophie_reservation] : calendrier des disponibilités, voyageurs, options, coordonnées et récapitulatif du prix ;
  * - [chezsophie_contact]     : formulaire de contact ;
- * - POST /wp-json/chezsophie/v1/demande : vérifie la demande (dates, capacité, prix recalculé), l'enregistre dans
- *   l'administration (menu « Demandes ») et l'envoie par e-mail à l'adresse du site.
+ * - POST /wp-json/chezsophie/v1/demande : vérifie la demande (dates, capacité, prix recalculé) et l'enregistre dans
+ *   l'administration (menu « Demandes ») ; un message de contact part aussi par e-mail, une réservation passe à la
+ *   page de paiement (inc/paiement.php), puis est confirmée par e-mail une fois réglée.
  *
- * Volontairement simple : pas de paiement en ligne ni de synchronisation de calendrier (Airbnb, Gîtes de France…).
- * Les nuits déjà réservées viennent de l'option « chezsophie_booked » ; sans elle, des périodes de démonstration.
+ * Pas de synchronisation de calendrier (Airbnb, Gîtes de France…) : les nuits prises viennent de l'option
+ * « chezsophie_booked » (saisie à la main ; sans elle, des périodes de démonstration) et des séjours payés sur le site.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -23,6 +24,8 @@ function chezsophie_booking_config(): array {
 		'minNights'   => 2,
 		'capacity'    => 8,          // adultes + enfants
 		'maxInfants'  => 2,
+		'deposit'     => 0.30,       // acompte payé en ligne à la réservation
+		'balanceDays' => 30,         // le solde est dû 30 jours avant l'arrivée (en deçà, tout se règle d'un coup)
 		'options'     => [
 			[ 'id' => 'panier', 'label' => 'Panier gourmand du Perche à l\'arrivée', 'price' => 45 ],
 			[ 'id' => 'arrivee', 'label' => 'Arrivée anticipée à 13 h', 'price' => 30 ],
@@ -35,16 +38,21 @@ function chezsophie_booking_config(): array {
 
 /** Nuits déjà prises : liste de [ arrivée, départ ] (AAAA-MM-JJ, départ exclu). */
 function chezsophie_booking_booked(): array {
+	// Séjours réglés sur le site (ajoutés au paiement), en plus des nuits saisies à la main
+	$site  = array_map( fn( $b ) => [ $b[0], $b[1] ], (array) get_option( 'chezsophie_booked_site', [] ) );
 	$saved = get_option( 'chezsophie_booked' );
 	if ( is_array( $saved ) && $saved ) {
-		return array_values( $saved );
+		return array_merge( array_values( $saved ), $site );
 	}
 	// Démonstration : quelques séjours répartis sur les trois prochains mois.
 	$today = new DateTimeImmutable( 'today', wp_timezone() );
 	$demo  = [ [ 4, 7 ], [ 12, 16 ], [ 25, 32 ], [ 41, 44 ], [ 55, 62 ], [ 76, 79 ] ];
-	return array_map(
-		fn( $r ) => [ $today->modify( "+{$r[0]} days" )->format( 'Y-m-d' ), $today->modify( "+{$r[1]} days" )->format( 'Y-m-d' ) ],
-		$demo
+	return array_merge(
+		array_map(
+			fn( $r ) => [ $today->modify( "+{$r[0]} days" )->format( 'Y-m-d' ), $today->modify( "+{$r[1]} days" )->format( 'Y-m-d' ) ],
+			$demo
+		),
+		$site
 	);
 }
 
@@ -226,7 +234,7 @@ add_shortcode( 'chezsophie_reservation', function () {
 		</fieldset>
 
 		<p class="cs-booking__recap" data-sum="recap" aria-live="polite" hidden></p>
-		<?php echo chezsophie_form_footer( 'Envoyer ma demande' ); ?>
+		<?php echo chezsophie_form_footer( 'Continuer vers le paiement' ); ?>
 	</form>
 
 	<aside class="cs-summary" aria-label="Récapitulatif de votre séjour">
@@ -246,7 +254,7 @@ add_shortcode( 'chezsophie_reservation', function () {
 				<div><dt>Taxe de séjour <small>(estimée)</small></dt><dd data-sum="taxe">—</dd></div>
 			</dl>
 			<p class="cs-summary__total"><span>Total</span><strong data-sum="total">—</strong></p>
-			<p class="cs-summary__note"><?php printf( 'Tarif indicatif : %s la nuit, %s en juillet et août. Rien n\'est débité maintenant : Sophie vous confirme d\'abord la disponibilité.', chezsophie_money( $c['nightly'] ), chezsophie_money( $c['nightlyHigh'] ) ); ?></p>
+			<p class="cs-summary__note"><?php printf( '%s la nuit, %s en juillet et août. À l\'étape suivante, vous réglez un acompte de %d %% (ou la totalité) sur une page de paiement sécurisée.', chezsophie_money( $c['nightly'] ), chezsophie_money( $c['nightlyHigh'] ), (int) round( $c['deposit'] * 100 ) ); ?></p>
 		</div>
 	</aside>
 </div>
@@ -350,7 +358,15 @@ function chezsophie_rest_demande( WP_REST_Request $request ) {
 			'Taxe de séjour'  => chezsophie_money( $quote['tax'] ) . ' (estimée)',
 			'Total indicatif' => chezsophie_money( $quote['total'] ),
 		];
-		$reply = sprintf( 'Merci %s ! Votre demande pour le séjour du %s au %s est bien partie. Sophie vous répond sous 24 heures par e-mail.', $f['prenom'], $from, $to );
+		$title = sprintf( 'Réservation en attente de paiement — %s — du %s au %s', $who, $from, $to );
+		$stay  = [
+			'arrivee' => sanitize_text_field( $p['arrivee'] ),
+			'depart'  => sanitize_text_field( $p['depart'] ),
+			'adultes' => (int) $p['adultes'],
+			'enfants' => (int) ( $p['enfants'] ?? 0 ),
+			'bebes'   => (int) ( $p['bebes'] ?? 0 ),
+			'options' => array_column( $quote['options'], 'id' ),
+		];
 	} else {
 		if ( '' === $f['message'] ) {
 			return $fail( 'Écrivez votre message.' );
@@ -369,13 +385,25 @@ function chezsophie_rest_demande( WP_REST_Request $request ) {
 	}
 	$html .= '</table>';
 
+	$meta = [ '_cs_type' => $type, '_cs_email' => $f['email'], '_cs_prenom' => $f['prenom'], '_cs_nom' => $f['nom'] ];
+	if ( 'reservation' === $type ) {
+		// Référence lisible et clé secrète : la page de paiement n'affiche la réservation qu'avec les deux.
+		$ref   = 'CS-' . wp_date( 'ymd' ) . '-' . strtoupper( wp_generate_password( 4, false, false ) );
+		$k     = wp_generate_password( 24, false, false );
+		$meta += [ '_cs_ref' => $ref, '_cs_key' => $k, '_cs_stay' => $stay, '_cs_statut' => 'attente' ];
+	}
 	wp_insert_post( [
 		'post_type'    => 'cs_demande',
 		'post_status'  => 'private',
 		'post_title'   => $title,
 		'post_content' => $html,
-		'meta_input'   => [ '_cs_type' => $type, '_cs_email' => $f['email'] ],
+		'meta_input'   => $meta,
 	] );
+
+	// Une réservation n'est envoyée par e-mail qu'une fois payée (inc/paiement.php) : on passe à la page de paiement.
+	if ( 'reservation' === $type ) {
+		return [ 'ok' => true, 'ref' => $ref, 'payment_url' => add_query_arg( [ 'ref' => $ref, 'k' => $k ], home_url( '/paiement/' ) ) ];
+	}
 
 	$text = '';
 	foreach ( $lines as $k => $v ) {
@@ -396,7 +424,7 @@ function chezsophie_rest_demande( WP_REST_Request $request ) {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_add_inline_script(
 		'chezsophie',
-		'window.chezsophieForms = ' . wp_json_encode( [ 'endpoint' => esc_url_raw( rest_url( 'chezsophie/v1/demande' ) ) ] ) . ';',
+		'window.chezsophieForms = ' . wp_json_encode( [ 'endpoint' => esc_url_raw( rest_url( 'chezsophie/v1/demande' ) ), 'payEndpoint' => esc_url_raw( rest_url( 'chezsophie/v1/paiement' ) ) ] ) . ';',
 		'before'
 	);
 }, 20 );

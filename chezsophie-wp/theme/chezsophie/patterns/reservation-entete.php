@@ -12,5 +12,5 @@ echo chezsophie_page_head( [
 	'color'  => 'framboise',
 	'kicker' => 'Réservation',
 	'title'  => 'Réservez votre <em>séjour</em>',
-	'lead'   => 'Choisissez vos dates et envoyez votre demande : Sophie vous confirme la disponibilité sous 24 heures. Aucun paiement en ligne.',
+	'lead'   => 'Choisissez vos dates, réglez l\'acompte sur notre page de paiement sécurisée : votre séjour est confirmé aussitôt, par e-mail.',
 ] );
