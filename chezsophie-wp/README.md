@@ -100,11 +100,12 @@ Puis ouvrir http://127.0.0.1:8080 (administration : `/wp-admin`, identifiant `ad
 
 ## Mettre le site en ligne
 
-1. Hébergement : o2switch (offre unique, PHP 8.3, sauvegardes, SSL gratuit) ou équivalent français. Installer WordPress depuis le panneau de l'hébergeur.
-2. Zipper le dossier `theme/chezsophie` et l'envoyer dans Apparence → Thèmes → Ajouter → Téléverser.
-3. Créer le contenu : soit en lançant `setup/setup-content.php` sur le serveur (accès SSH : `php setup-content.php /chemin/vers/wordpress https://chezsophie.fr`), soit à la main (Pages → Ajouter « Accueil », insérer les compositions « Chez Sophie » dans l'ordre, puis Réglages → Lecture → page d'accueil statique).
-4. Extensions conseillées : **SEOPress** (titres, descriptions, sitemap), une extension SMTP pour les e-mails (ex. FluentSMTP), et un formulaire si le client en veut un (ex. Fluent Forms). Pas de constructeur de page : le thème n'en a pas besoin.
-5. Vérifier : Réglages → Permaliens sur « Titre de la publication », Google Search Console, et la fiche Google Business Profile du gîte.
+1. Hébergement : o2switch (offre unique, PHP 8.3, sauvegardes, SSL gratuit) ou équivalent français. Installer WordPress depuis le panneau de l'hébergeur. Pour un essai en ligne immédiat et gratuit, un site WordPress temporaire (ex. TasteWP, sans compte, quelques jours) suffit.
+2. Thème : **Apparence → Thèmes → Ajouter → Téléverser** le fichier `playground/chezsophie.zip` (6 Mo, à refaire après chaque modification du thème : `python3 -I .claude/skills/artichaud-maquette/scripts/wp-theme-zip.py chezsophie-wp/theme/chezsophie chezsophie-wp/playground/chezsophie.zip`), puis **Activer**.
+3. Contenu : un message propose aussitôt **« Créer le contenu du site »** (ou Apparence → **Contenu Chez Sophie**) : un clic crée les pages, les articles, les photos et les réglages (8 secondes en local). Sans interface : `php setup/setup-content.php /chemin/vers/wordpress https://chezsophie.fr` en SSH.
+4. Paiement : **Réglages → Paiement (Stripe)** (voir plus haut).
+5. Extensions conseillées : **SEOPress** (titres, descriptions, sitemap), une extension SMTP pour les e-mails (ex. FluentSMTP), et un formulaire si le client en veut un (ex. Fluent Forms). Pas de constructeur de page : le thème n'en a pas besoin.
+6. Vérifier : Réglages → Permaliens sur « Titre de la publication », Google Search Console, et la fiche Google Business Profile du gîte.
 
 ## Points d'attention
 

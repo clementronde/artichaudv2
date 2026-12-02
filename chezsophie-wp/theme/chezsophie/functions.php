@@ -9,6 +9,7 @@
  *  - inc/seo.php       données structurées du gîte (JSON-LD)
  *  - inc/demandes.php  réservation et contact : formulaires, enregistrement des demandes, e-mail
  *  - inc/paiement.php  page de paiement, règlement sur Stripe, confirmation de la réservation
+ *  - inc/demo.php      contenu de démonstration (Apparence → Contenu Chez Sophie, ou setup/setup-content.php)
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -19,3 +20,4 @@ require_once __DIR__ . '/inc/patterns.php';
 require_once __DIR__ . '/inc/seo.php';
 require_once __DIR__ . '/inc/demandes.php';
 require_once __DIR__ . '/inc/paiement.php';
+require_once __DIR__ . '/inc/demo.php';
