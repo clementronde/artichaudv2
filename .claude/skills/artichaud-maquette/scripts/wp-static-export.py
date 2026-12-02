@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Instantané statique d'un site WordPress local, publiable en Artifact (aperçu sans serveur PHP).
 
-    python3 -I wp-static-export.py <url-du-site> <dossier-apercu> [titre] [nombre-max-de-pages]
+    python3 -I wp-static-export.py <url-du-site> <dossier-apercu> [titre] [nombre-max-de-pages] [/page/,/autre/]
 
 Parcourt le site à partir de l'accueil (pages internes seulement, ni administration, ni API, ni flux),
 télécharge les fichiers utilisés (CSS, JS, polices, images et leurs variantes srcset), puis réécrit toutes les
@@ -63,7 +63,9 @@ class Links(HTMLParser):
 
 
 CSS_URL = re.compile(r"url\(\s*['\"]?([^'\")]+)['\"]?\s*\)")
-pages, assets, queue = {}, set(), ["/"]
+# Pages qu'aucun lien n'atteint (ex. /paiement/, ouverte par un script) : 5e argument, séparées par des virgules
+EXTRA = [p if p.endswith("/") else p + "/" for p in (sys.argv[5].split(",") if len(sys.argv) > 5 else []) if p]
+pages, assets, queue = {}, set(), ["/"] + EXTRA
 while queue and len(pages) < MAX_PAGES:
     path = queue.pop(0)
     if path in pages:

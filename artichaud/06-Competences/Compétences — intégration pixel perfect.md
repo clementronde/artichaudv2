@@ -108,6 +108,18 @@ Appris en portant Chez Sophie en thème bloc WordPress 7.1 (bonnes pratiques gé
 - **Tests automatiques et apparitions au défilement** : un lien du pied de page masqué jusqu'à ce que l'animation
   se déclenche n'est pas cliquable par Playwright (« element is not visible ») ; faire défiler à la molette ou
   suivre son adresse. Ce n'est pas un défaut pour un visiteur.
+- **Transition CSS sur transform + animation GSAP** : des cartes avec `transition: transform` (soulèvement au
+  survol) restaient décalées de la valeur de départ de leur `gsap.from()` (70 px) et chevauchaient le bouton
+  suivant ; le style en ligne laissé par GSAP bloquait aussi le survol. Couper la transition pendant l'entrée
+  (`gsap.set(el, { transition: 'none' })`) puis `clearProps: 'transform,transition'` à la fin. Repéré par un
+  commentaire client sur l'aperçu, pas par les captures en mouvement réduit : mesurer aussi avec animations.
+- **Paiement en ligne** : ne jamais saisir de carte sur le site du client ; page de paiement hébergée (Stripe
+  Checkout), montant recalculé côté serveur juste avant, paiement vérifié au retour par l'API (`payment_status`
+  = `paid`, référence en `metadata`), pas d'après l'adresse de retour. Page `/paiement/` en `noindex` et sans cache.
+  Pour tester sans compte : un mu-plugin local qui intercepte `pre_http_request` vers `api.stripe.com` et simule
+  les réponses (vérifie l'encodage des paramètres et tout le parcours). Webhook à prévoir en production.
+- **Page qu'aucun lien n'atteint** (ouverte par un script, comme `/paiement/`) : l'instantané statique ne la trouve
+  pas ; `wp-static-export.py` prend une liste de chemins en 5e argument.
 - **Pages intérieures sans maquette** : réutiliser les composants de l'accueil (ici le panneau des chapitres comme
   en-tête de page, les cartes de couleur en grille, les étiquettes du blog comme filtres) garde la DA sans inventer.
 - Écart final avec Figma à 1512 px : 0,3 à 1,4 % par section (blog 2,7 % à cause du vrai contenu), états épinglés

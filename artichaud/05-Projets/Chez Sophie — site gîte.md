@@ -83,7 +83,19 @@ serif fine + italique, boutons à pastille, fleurs qui se balancent).
   horizontal de 390 à 1440 px, prix identique côté navigateur et serveur (924,90 € sur un séjour test), dates
   déjà prises refusées par le serveur. Accueil inchangé par rapport à Figma.
 - Aperçu statique mis à jour (même lien), formulaires en mode démonstration.
-- Pas fait (volontairement) : paiement, synchronisation iCal (Airbnb, Gîtes de France), confirmation automatique.
+- Pas fait (volontairement) : synchronisation iCal (Airbnb, Gîtes de France).
+
+### Retours sur les pages intérieures
+
+1. Commentaire sur l'aperçu : « Descendre le bouton en dessous des blocs » (infos pratiques de La Maison) → les
+   cartes restaient 70 px trop bas après leur animation d'entrée (transition CSS du survol contre GSAP) et
+   chevauchaient le bouton. Corrigé pour toutes les cartes du site.
+2. « Quand je réserve le séjour il faut une page de paiement » → page `/paiement/` : récapitulatif, acompte de
+   30 % ou totalité (paiement en une fois si l'arrivée est à moins de 30 jours), acceptation des CGV, paiement
+   sur Stripe Checkout (carte, Apple Pay, Google Pay ; aucune donnée bancaire sur le site), retour vérifié auprès
+   de Stripe, réservation confirmée, dates bloquées, e-mails au voyageur et à la propriétaire. Sans clé Stripe et
+   dans l'aperçu : paiement simulé, signalé « démonstration ». Testé avec une simulation de l'API Stripe, pas
+   encore avec un vrai compte ; webhook `checkout.session.completed` à ajouter avant l'ouverture.
 - À valider avec la cliente : tarifs, options, caution, chambres, capacité, équipements, conditions d'annulation,
   adresses de la page Activités, textes légaux.
 
