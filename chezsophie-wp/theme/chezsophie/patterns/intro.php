@@ -14,7 +14,7 @@
 
 <!-- wp:buttons {"className":"cs-intro__cta anim-fade"} -->
 <div class="wp-block-buttons cs-intro__cta anim-fade"><!-- wp:button {"className":"is-style-dot-framboise"} -->
-<div class="wp-block-button is-style-dot-framboise"><a class="wp-block-button__link wp-element-button" href="#maison">Voir la maison</a></div>
+<div class="wp-block-button is-style-dot-framboise"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/la-maison/' ) ); ?>">Voir la maison</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></section>
 <!-- /wp:group -->

@@ -30,6 +30,7 @@ add_action( 'init', function () {
 	register_block_style( 'core/button', [ 'name' => 'sapin', 'label' => __( 'Vert sapin', 'chezsophie' ) ] );
 
 	register_block_pattern_category( 'chezsophie', [ 'label' => __( 'Chez Sophie', 'chezsophie' ) ] );
+	register_block_pattern_category( 'chezsophie-pages', [ 'label' => __( 'Chez Sophie — pages intérieures', 'chezsophie' ) ] );
 } );
 
 // Temps de lecture au format de la maquette : « 10min ».
@@ -43,3 +44,26 @@ remove_action( 'wp_print_styles', 'print_emoji_styles' );
 
 // Apostrophes et guillemets tels que saisis (la maquette utilise l'apostrophe droite) : pas de conversion automatique.
 add_filter( 'run_wptexturize', '__return_false' );
+
+// Liens écrits « /blog/ » dans les gabarits HTML (qui ne peuvent pas appeler home_url()) : adresse complète du site,
+// pour fonctionner aussi dans un sous-dossier ou dans l'aperçu statique.
+add_filter( 'render_block', function ( $html ) {
+	if ( false === strpos( $html, 'href="/' ) ) {
+		return $html;
+	}
+	return preg_replace( '#href="/(?!/)#', 'href="' . esc_url( home_url( '/' ) ), $html );
+} );
+
+// Pages de catégorie : « Santé » plutôt que « Catégorie : Santé » (le bandeau affiche déjà « Catégorie »).
+add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+
+// Sur un article, la liste « À lire aussi » ne reprend pas l'article affiché.
+add_filter( 'query_loop_block_query_vars', function ( $query ) {
+	if ( is_singular( 'post' ) ) {
+		$query['post__not_in'] = array_merge( $query['post__not_in'] ?? [], [ get_queried_object_id() ] );
+	}
+	return $query;
+} );
+
+// Extraits des cartes d'articles : sans « […] ».
+add_filter( 'excerpt_more', fn() => '…' );

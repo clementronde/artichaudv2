@@ -14,6 +14,36 @@ chezsophie-wp/
 └── playground/blueprint.json  ouvre le site dans WordPress Playground (navigateur, sans serveur)
 ```
 
+## Pages du site
+
+| Page | Adresse | Contenu |
+|---|---|---|
+| Accueil | `/` | la maquette Figma, au pixel près |
+| La Maison | `/la-maison/` | chiffres clés, séjour, chambres, extérieurs, ferme, bande de photos, équipements, infos pratiques |
+| Les Activités | `/activites/` | trois univers (nature, terroir, patrimoine) avec leurs balades et adresses, la ferme voisine |
+| Galerie | `/galerie/` | mosaïque de photos, filtres, agrandissement plein écran |
+| Blog | `/blog/` | tous les articles, filtre par catégorie ; pages d'article avec « À lire aussi » |
+| Réservation | `/reserver/` | calendrier des disponibilités, voyageurs, options, prix calculé en direct, demande de réservation |
+| Contact | `/contact/` | coordonnées, formulaire, accès en voiture, en train, à vélo |
+| Mentions légales, CGV, CGU | `/mentions-legales/`, `/cgv/`, `/cgu/` | textes types, éléments entre crochets à compléter |
+
+Les pages intérieures n'existent pas dans la maquette Figma (seule l'accueil y est dessinée) : elles reprennent ses
+composants (panneaux de couleur, cartes, pastilles, typographie, animations).
+
+## Réservation et contact : ce qui marche, ce qui n'est pas fait
+
+- Le visiteur choisit ses dates dans le calendrier (nuits déjà prises barrées, 2 nuits minimum), le nombre de
+  voyageurs et des options ; le prix se calcule en direct (290 € la nuit, 360 € en juillet-août, taxe de séjour
+  estimée). Tarifs, options et capacité : fonction `chezsophie_booking_config()` de `theme/chezsophie/inc/demandes.php`.
+- La demande (ou le message de contact) est vérifiée par le serveur (dates libres, capacité, prix recalculé),
+  enregistrée dans l'administration (menu **Demandes**) et envoyée par e-mail à l'adresse du site (Réglages →
+  Général). Sur l'hébergement, installer une extension SMTP pour que les e-mails partent vraiment.
+- Les nuits déjà réservées viennent de l'option `chezsophie_booked` (liste de `[arrivée, départ]`) ; tant qu'elle
+  est vide, des périodes de démonstration sont affichées.
+- **Pas fait** : paiement en ligne, synchronisation avec Airbnb / Booking / Gîtes de France (calendrier iCal),
+  confirmation automatique au voyageur, contrat. Sophie confirme chaque demande à la main.
+- Dans l'aperçu statique (lien de démonstration), les formulaires affichent la confirmation sans rien envoyer.
+
 ## Ce que le client peut modifier
 
 - **Textes et photos de chaque section** depuis l'éditeur (Pages → Accueil). La mise en page est verrouillée : il change le contenu, pas la structure.
@@ -48,5 +78,6 @@ Puis ouvrir http://127.0.0.1:8080 (administration : `/wp-admin`, identifiant `ad
 ## Points d'attention
 
 - **Police PP Editorial Old** : la licence téléchargée est réservée à un usage personnel. Acheter la licence web (Pangram Pangram) avant la mise en ligne. Le dépôt GitHub étant public, les fichiers de police y sont visibles.
-- **Coordonnées** (téléphone, e-mail, adresse) et données structurées LodgingBusiness : dans `patterns/footer.php` et `inc/seo.php`, à confirmer avec la cliente.
+- **Coordonnées** (téléphone, e-mail, adresse) et données structurées LodgingBusiness : dans `patterns/footer.php`, `patterns/contact-formulaire.php` et `inc/seo.php`, à confirmer avec la cliente.
+- **Contenus inventés pour la démonstration, à valider** : tarifs, options et caution ; noms et lits des chambres ; capacité (8 voyageurs) ; liste d'équipements ; conditions d'annulation et d'acompte ; adresses et balades de la page Activités ; textes des pages légales ; trois articles ajoutés (week-end, ferme, check-list).
 - **Lien Playground** : le fichier `playground/blueprint.json` lit le thème sur la branche `main`. Il fonctionne une fois ce dossier fusionné dans `main`, et n'a pas pu être testé depuis l'environnement de développement (site Playground inaccessible). Adresse : `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/clementronde/artichaudv2/main/chezsophie-wp/playground/blueprint.json`.

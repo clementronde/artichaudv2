@@ -1,0 +1,47 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"cs-header-part"} /-->
+
+<!-- wp:group {"tagName":"main","className":"cs-main cs-main--page","layout":{"type":"default"}} -->
+<main class="wp-block-group cs-main cs-main--page"><!-- wp:pattern {"slug":"chezsophie/archive-entete"} /-->
+
+<!-- wp:group {"tagName":"section","className":"cs-journal cs-container","layout":{"type":"default"}} -->
+<section class="wp-block-group cs-journal cs-container"><!-- wp:group {"className":"cs-cats","layout":{"type":"default"}} -->
+<div class="wp-block-group cs-cats"><!-- wp:paragraph {"className":"cs-cats__all"} -->
+<p class="cs-cats__all"><a href="/blog/">Tous les articles</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:categories {"className":"cs-cats__list"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":4,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"cs-journal__query"} -->
+<div class="wp-block-query cs-journal__query"><!-- wp:post-template {"className":"cs-blog__list anim-stagger","layout":{"type":"default"}} -->
+<!-- wp:group {"className":"cs-post","layout":{"type":"default"}} -->
+<div class="wp-block-group cs-post"><!-- wp:post-featured-image {"isLink":true,"className":"cs-post__media"} /-->
+
+<!-- wp:group {"className":"cs-post__tags","layout":{"type":"default"}} -->
+<div class="wp-block-group cs-post__tags"><!-- wp:post-time-to-read {"className":"cs-post__tag"} /-->
+
+<!-- wp:post-terms {"term":"category","className":"cs-post__tag"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:post-title {"level":2,"isLink":true,"className":"cs-post__title"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":22,"className":"cs-post__excerpt"} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"className":"cs-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Précédent"} /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next {"label":"Suivant"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Aucun article pour le moment.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></section>
+<!-- /wp:group --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"cs-footer-part"} /-->

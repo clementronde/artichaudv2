@@ -17,7 +17,7 @@
 
 <!-- wp:buttons {"className":"cs-hero__cta is-intro"} -->
 <div class="wp-block-buttons cs-hero__cta is-intro"><!-- wp:button {"className":"is-style-dot-blanc"} -->
-<div class="wp-block-button is-style-dot-blanc"><a class="wp-block-button__link wp-element-button" href="#reserver">Je réserve</a></div>
+<div class="wp-block-button is-style-dot-blanc"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/reserver/' ) ); ?>">Je réserve</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->

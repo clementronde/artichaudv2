@@ -71,12 +71,17 @@ foreach ( $artichaud['photos'] as $file ) {
 update_option( $artichaud['theme'] . '_media', $media, false );
 
 // 2. Page d'accueil construite à partir des compositions (leurs images pointent alors vers la médiathèque)
-$content = '';
-foreach ( $artichaud['sections'] as $slug ) {
-	ob_start();
-	include "$theme_dir/patterns/$slug.php";
-	$content .= trim( ob_get_clean() ) . "\n\n";
-}
+// Compositions incluses dans une fonction : leurs variables ($photos, $cards…) n'écrasent pas celles du script.
+$build = function ( array $slugs ) use ( $theme_dir ): string {
+	$html = '';
+	foreach ( $slugs as $slug ) {
+		ob_start();
+		include "$theme_dir/patterns/$slug.php";
+		$html .= trim( ob_get_clean() ) . "\n\n";
+	}
+	return $html;
+};
+$content = $build( $artichaud['sections'] );
 $home    = get_page_by_path( 'accueil', OBJECT, 'page' );
 $home_id = wp_insert_post( [
 	'ID'           => $home ? $home->ID : 0,

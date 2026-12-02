@@ -6,3 +6,6 @@
 .cs-stack__item { position: relative !important; top: auto !important; }
 .cs-activities__sticky { position: relative !important; }
 .cs-reviews__row { flex-wrap: wrap; width: auto; }
+.cs-page-hero__media { min-height: 420px; }
+.cs-explore__card,
+.cs-summary { position: relative !important; top: auto !important; }

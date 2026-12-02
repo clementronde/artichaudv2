@@ -7,9 +7,9 @@
  * Inserter: false
  */
 $columns = [
-	'Navigation' => [ [ 'La Maison', '#maison' ], [ 'Les Activités', '#activites' ], [ 'Galerie', '#galerie' ], [ 'Blog', '#blog' ], [ 'Réservation', '#reserver' ] ],
+	'Navigation' => [ [ 'La Maison', 'la-maison/' ], [ 'Les Activités', 'activites/' ], [ 'Galerie', 'galerie/' ], [ 'Blog', 'blog/' ], [ 'Réservation', 'reserver/' ], [ 'Contact', 'contact/' ] ],
 	'Réseaux'    => [ [ 'Instagram', 'https://www.instagram.com/' ], [ 'Youtube', 'https://www.youtube.com/' ], [ 'Facebook', 'https://www.facebook.com/' ] ],
-	'Légales'    => [ [ 'Mentions légales', '#' ], [ 'CGV', '#' ], [ 'CGU', '#' ] ],
+	'Légales'    => [ [ 'Mentions légales', 'mentions-legales/' ], [ 'CGV', 'cgv/' ], [ 'CGU', 'cgu/' ] ],
 ];
 $link = fn( $label, $href ) => str_starts_with( $href, 'http' )
 	? sprintf( '<a href="%s" target="_blank" rel="noreferrer noopener">%s</a>', esc_url( $href ), esc_html( $label ) )
@@ -27,7 +27,7 @@ $link = fn( $label, $href ) => str_starts_with( $href, 'http' )
 
 <!-- wp:buttons {"className":"anim-fade"} -->
 <div class="wp-block-buttons anim-fade"><!-- wp:button {"className":"is-style-sapin"} -->
-<div class="wp-block-button is-style-sapin"><a class="wp-block-button__link wp-element-button" href="mailto:bonjour@chezsophie.fr?subject=Demande%20de%20r%C3%A9servation">Je réserve</a></div>
+<div class="wp-block-button is-style-sapin"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/reserver/' ) ); ?>">Je réserve</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
@@ -38,7 +38,7 @@ $link = fn( $label, $href ) => str_starts_with( $href, 'http' )
 <!-- wp:group {"className":"cs-footer__grid","layout":{"type":"default"}} -->
 <div class="wp-block-group cs-footer__grid"><!-- wp:group {"className":"cs-footer__contact anim-stagger","layout":{"type":"default"}} -->
 <div class="wp-block-group cs-footer__contact anim-stagger"><!-- wp:paragraph {"className":"cs-footer__heading"} -->
-<p class="cs-footer__heading">Contact</p>
+<p class="cs-footer__heading"><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"cs-footer__lines","layout":{"type":"default"}} -->

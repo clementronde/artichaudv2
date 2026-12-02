@@ -6,7 +6,8 @@
  *
  * - active le thème « chezsophie » ;
  * - importe les photos du thème dans la médiathèque (srcset automatique, remplaçables par le client) ;
- * - crée trois articles de blog et la page « Accueil » à partir des compositions du thème ;
+ * - crée six articles de blog, la page « Accueil » et les pages intérieures (La Maison, Les Activités, Galerie,
+ *   Réservation, Contact, Blog, pages légales) à partir des compositions du thème ;
  * - règle la page d'accueil, les permaliens, le titre et le slogan du site.
  * Relançable : il ne duplique ni les médias ni les contenus.
  */
@@ -52,13 +53,15 @@ foreach ( $photos as $file ) {
 update_option( 'chezsophie_media', $media, false );
 
 // 2. Articles du blog
-$cat = term_exists( 'Santé', 'category' ) ?: wp_insert_term( 'Santé', 'category' );
-$cat_id = is_array( $cat ) ? (int) $cat['term_id'] : (int) $cat;
+$cat_id = function ( string $name ): int {
+	$cat = term_exists( $name, 'category' ) ?: wp_insert_term( $name, 'category' );
+	return is_array( $cat ) ? (int) $cat['term_id'] : (int) $cat;
+};
 $p = fn( string $t ) => "<!-- wp:paragraph -->\n<p>$t</p>\n<!-- /wp:paragraph -->";
 $h = fn( string $t ) => "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">$t</h2>\n<!-- /wp:heading -->";
 $posts = [
 	[
-		'title' => 'Respirer le grand air', 'img' => 'blog-3.jpg', 'date' => '2026-10-07 09:00:00',
+		'title' => 'Respirer le grand air', 'img' => 'blog-3.jpg', 'date' => '2026-10-07 09:00:00', 'cat' => 'Santé',
 		'content' => [
 			$p( 'Il suffit parfois d’ouvrir une porte-fenêtre pour changer de rythme. Au gîte, la journée commence sur la terrasse, face aux collines du Perche, avec le chant des oiseaux pour seul réveil.' ),
 			$h( 'Marcher sans but précis' ),
@@ -68,7 +71,7 @@ $posts = [
 		],
 	],
 	[
-		'title' => 'Les bienfaits des vacances à la campagne en famille', 'img' => 'blog-2.jpg', 'date' => '2026-10-21 09:00:00',
+		'title' => 'Les bienfaits des vacances à la campagne en famille', 'img' => 'blog-2.jpg', 'date' => '2026-10-21 09:00:00', 'cat' => 'Santé',
 		'content' => [
 			$p( 'Loin des écrans et du bruit, les enfants retrouvent le goût du dehors : cabanes, chasse aux insectes, visite des moutons de la ferme voisine. Les parents, eux, profitent d’un rythme plus lent.' ),
 			$h( 'Du temps ensemble' ),
@@ -78,13 +81,43 @@ $posts = [
 		],
 	],
 	[
-		'title' => 'La literie haut de gamme', 'img' => 'blog-1.jpg', 'date' => '2026-11-04 09:00:00',
+		'title' => 'La literie haut de gamme', 'img' => 'blog-1.jpg', 'date' => '2026-11-04 09:00:00', 'cat' => 'Santé',
 		'content' => [
 			$p( 'Un séjour réussi commence par une bonne nuit. Chaque chambre du gîte est équipée de matelas de grande qualité, d’oreillers moelleux et de linge de lit en coton lavé.' ),
 			$h( 'Le choix des matières' ),
 			$p( 'Coton, lin et velours : des matières naturelles qui respirent et restent agréables en toute saison. Les couettes sont adaptées à la température de chaque chambre.' ),
 			$h( 'Des chambres pensées pour le repos' ),
 			$p( 'Rideaux occultants, lampes de chevet douces et salle de bain privative : tout est prévu pour que chacun dorme à son rythme, même les grands lève-tard.' ),
+		],
+	],
+	[
+		'title' => 'Que faire dans le Perche le temps d\'un week-end ?', 'img' => 'footer-bg.jpg', 'date' => '2026-09-23 09:00:00', 'cat' => 'Découverte',
+		'content' => [
+			$p( 'Deux jours suffisent pour tomber sous le charme du Perche. Voici le programme que nous proposons à nos voyageurs pour un premier séjour, sans voiture à rallonge ni réveil matinal.' ),
+			$h( 'Samedi : forêt et marché' ),
+			$p( 'Commencez par une marche dans la forêt de Bellême, à la fraîche, puis filez au marché d\'un bourg voisin pour remplir le panier du déjeuner : fromages fermiers, pain de campagne, légumes du jour. L\'après-midi se passe au bord de la piscine.' ),
+			$h( 'Dimanche : manoirs et cidre' ),
+			$p( 'Le dimanche, prenez les petites routes entre les manoirs de pierre blonde, avec un arrêt chez un producteur de cidre et de pommeau. Retour au gîte pour un dernier barbecue face aux collines avant de reprendre la route.' ),
+		],
+	],
+	[
+		'title' => 'Une journée à la ferme avec les enfants', 'img' => 'ferme.jpg', 'date' => '2026-09-09 09:00:00', 'cat' => 'Famille',
+		'content' => [
+			$p( 'Juste à côté du gîte, la ferme de moutons ouvre ses portes aux familles. Une sortie qui ne demande ni voiture ni réservation compliquée, et dont les enfants parlent encore des semaines plus tard.' ),
+			$h( 'Approcher le troupeau' ),
+			$p( 'Au programme : nourrir les agneaux au biberon au printemps, aider à rentrer le troupeau le soir, découvrir la tonte et le travail de la laine. L\'éleveur répond à toutes les questions, même les plus inattendues.' ),
+			$h( 'Nos conseils' ),
+			$p( 'Prévoyez des bottes ou de vieilles baskets, un pull même en été et un goûter à partager. La visite se réserve auprès de Sophie, qui vous indique les meilleurs créneaux selon la saison.' ),
+		],
+	],
+	[
+		'title' => 'Préparer son séjour au gîte : notre check-list', 'img' => 'galerie-3.jpg', 'date' => '2026-08-26 09:00:00', 'cat' => 'Conseils',
+		'content' => [
+			$p( 'Linge, ménage, équipements de cuisine : la maison est prête à vous accueillir. Il ne reste que quelques détails à prévoir pour un séjour sans souci.' ),
+			$h( 'Ce qui vous attend' ),
+			$p( 'Les lits sont faits à votre arrivée, le linge de toilette est fourni et la cuisine est entièrement équipée. Le Wi-Fi fonctionne dans toute la maison et un lit bébé est disponible sur demande.' ),
+			$h( 'Ce qu\'il faut emporter' ),
+			$p( 'Maillots de bain de mai à septembre, chaussures de marche pour les chemins du Perche, et un sac pour les courses du marché. En hiver, une petite laine pour les soirées au coin du poêle.' ),
 		],
 	],
 ];
@@ -98,20 +131,24 @@ foreach ( $posts as $post ) {
 		'post_name'     => sanitize_title( $post['title'] ),
 		'post_date'     => $post['date'],
 		'post_content'  => implode( "\n\n", $post['content'] ),
-		'post_category' => [ $cat_id ],
+		'post_category' => [ $cat_id( $post['cat'] ) ],
 	] );
 	set_post_thumbnail( $id, $media[ $post['img'] ] ?? 0 );
 	echo "article « {$post['title']} » → $id\n";
 }
 
-// 3. Page d'accueil construite à partir des compositions
-$sections = [ 'hero', 'intro', 'galerie', 'chapitres', 'activites', 'avis', 'blog' ];
-$content = '';
-foreach ( $sections as $slug ) {
-	ob_start();
-	include "$theme_dir/patterns/$slug.php";
-	$content .= trim( ob_get_clean() ) . "\n\n";
-}
+// 3. Page d'accueil construite à partir des compositions (incluses dans une fonction : leurs variables locales
+//    — $p, $c, $photos… — ne doivent pas écraser celles de ce script)
+$build = function ( array $slugs ) use ( $theme_dir ): string {
+	$html = '';
+	foreach ( $slugs as $slug ) {
+		ob_start();
+		include "$theme_dir/patterns/$slug.php";
+		$html .= trim( ob_get_clean() ) . "\n\n";
+	}
+	return $html;
+};
+$content = $build( [ 'hero', 'intro', 'galerie', 'chapitres', 'activites', 'avis', 'blog' ] );
 $home = get_page_by_path( 'accueil', OBJECT, 'page' );
 $home_id = wp_insert_post( [
 	'ID'           => $home ? $home->ID : 0,
@@ -123,7 +160,81 @@ $home_id = wp_insert_post( [
 ] );
 echo "page Accueil → $home_id\n";
 
-// 4. Réglages (dont la langue : <html lang="fr-FR">, administration en français)
+// 4. Pages intérieures, chacune composée des compositions du thème (gabarit « Page avec en-tête de couleur »)
+$pages = [
+	'la-maison' => [ 'La Maison', [ 'maison-entete', 'maison-apercu', 'maison-espaces', 'galerie', 'galerie-lien', 'maison-equipements', 'maison-infos' ] ],
+	'activites' => [ 'Les Activités', [ 'activites-entete', 'activites-apercu', 'activites-liste', 'activites-ferme' ] ],
+	'galerie'   => [ 'Galerie', [ 'galerie-entete', 'galerie-grille' ] ],
+	'reserver'  => [ 'Réservation', [ 'reservation-entete', 'reservation-formulaire', 'reservation-etapes', 'reservation-faq' ] ],
+	'contact'   => [ 'Contact', [ 'contact-entete', 'contact-formulaire', 'contact-acces' ] ],
+];
+$page_id = function ( string $slug, string $title, string $content, string $template = '', int $order = 0 ): int {
+	$existing = get_page_by_path( $slug, OBJECT, 'page' );
+	$id       = wp_insert_post( [
+		'ID'            => $existing ? $existing->ID : 0,
+		'post_type'     => 'page',
+		'post_status'   => 'publish',
+		'post_title'    => $title,
+		'post_name'     => $slug,
+		'post_content'  => wp_slash( $content ),
+		'menu_order'    => $order,
+		'page_template' => $template,
+	] );
+	echo "page $title → $id\n";
+	return $id;
+};
+$order = 1;
+foreach ( $pages as $slug => [ $title, $sections ] ) {
+	$page_id( $slug, $title, $build( $sections ), 'page-immersive', $order++ );
+}
+$blog_id = $page_id( 'blog', 'Blog', '', '', $order++ );
+
+// Pages légales : textes types à faire valider (les éléments entre crochets sont à compléter)
+$legal = [
+	'mentions-legales' => [ 'Mentions légales', [
+		$h( 'Éditeur du site' ),
+		$p( 'Chez Sophie, gîte de charme — [nom et statut de la propriétaire], 12 Chemin des Vignes, 61360 Belforêt-en-Perche. Téléphone : 06 43 20 44 17. E-mail : bonjour@chezsophie.fr. SIRET : [à compléter].' ),
+		$p( 'Directrice de la publication : [nom de la propriétaire].' ),
+		$h( 'Hébergement' ),
+		$p( '[Nom, adresse et téléphone de l\'hébergeur du site].' ),
+		$h( 'Conception' ),
+		$p( 'Site conçu et réalisé par Artichaud Studio.' ),
+		$h( 'Propriété intellectuelle' ),
+		$p( 'Les textes, photographies et illustrations de ce site sont protégés par le droit d\'auteur. Toute reproduction sans autorisation écrite est interdite.' ),
+		$h( 'Données personnelles' ),
+		$p( 'Les informations envoyées par les formulaires de réservation et de contact servent uniquement à répondre à votre demande et à gérer votre séjour. Elles ne sont jamais transmises à des tiers et sont conservées trois ans au plus après le dernier échange. Vous pouvez demander à les consulter, les corriger ou les supprimer en écrivant à bonjour@chezsophie.fr.' ),
+		$h( 'Cookies' ),
+		$p( 'Ce site n\'utilise pas de cookies de mesure d\'audience ni de publicité.' ),
+	] ],
+	'cgv' => [ 'Conditions générales de vente', [
+		$p( 'Conditions types de location saisonnière, à adapter avec la propriétaire avant la mise en ligne.' ),
+		$h( 'Réservation' ),
+		$p( 'La demande envoyée depuis le site n\'engage ni le voyageur ni la propriétaire. La réservation est ferme après confirmation par e-mail, signature du contrat de location et versement de l\'acompte.' ),
+		$h( 'Prix et paiement' ),
+		$p( 'Les prix sont indiqués toutes taxes comprises, linge et ménage de fin de séjour inclus. La taxe de séjour est due en plus, selon le tarif de la commune. Un acompte de 30 % est demandé à la réservation, le solde un mois avant l\'arrivée.' ),
+		$h( 'Annulation' ),
+		$p( 'En cas d\'annulation plus de 30 jours avant l\'arrivée, l\'acompte est remboursé. Au-delà, il reste acquis à la propriétaire, sauf si la maison est relouée pour la même période.' ),
+		$h( 'Séjour' ),
+		$p( 'Arrivée à partir de 16 h, départ avant 11 h. La maison accueille 8 voyageurs au plus, plus 2 bébés. Une caution de 500 € est demandée à l\'arrivée et rendue au départ après l\'état des lieux.' ),
+		$h( 'Litiges' ),
+		$p( 'En cas de litige, le voyageur peut recourir gratuitement au médiateur de la consommation : [nom et coordonnées du médiateur].' ),
+	] ],
+	'cgu' => [ 'Conditions générales d\'utilisation', [
+		$h( 'Objet' ),
+		$p( 'Les présentes conditions encadrent l\'utilisation du site Chez Sophie, qui présente le gîte et permet d\'envoyer une demande de réservation ou un message.' ),
+		$h( 'Contenus' ),
+		$p( 'Les informations du site (descriptions, tarifs, disponibilités) sont données à titre indicatif. Seuls la confirmation de réservation et le contrat de location engagent la propriétaire.' ),
+		$h( 'Liens' ),
+		$p( 'Les liens vers d\'autres sites (réseaux sociaux, cartes) sont fournis pour votre confort ; la propriétaire n\'est pas responsable de leur contenu.' ),
+		$h( 'Données personnelles' ),
+		$p( 'Voir la rubrique « Données personnelles » des mentions légales.' ),
+	] ],
+];
+foreach ( $legal as $slug => [ $title, $blocks ] ) {
+	$page_id( $slug, $title, implode( "\n\n", $blocks ), '', 20 );
+}
+
+// 5. Réglages (dont la langue : <html lang="fr-FR">, administration en français)
 require_once ABSPATH . 'wp-admin/includes/translation-install.php';
 if ( ! in_array( 'fr_FR', get_available_languages(), true ) ) {
 	$installed = wp_download_language_pack( 'fr_FR' );
@@ -136,6 +247,8 @@ update_option( 'timezone_string', 'Europe/Paris' );
 update_option( 'date_format', 'j F Y' );
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home_id );
+update_option( 'page_for_posts', $blog_id );
+update_option( 'posts_per_page', 9 );
 update_option( 'blogname', 'Chez Sophie' );
 update_option( 'blogdescription', 'Gîte de charme au cœur du Perche' );
 update_option( 'permalink_structure', '/%postname%/' );
