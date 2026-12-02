@@ -7,18 +7,21 @@ const PHOTO_ACCUEIL = {
   position: "50% 100%",
 };
 
-/** Photo pleine largeur et panneau bordeaux des horaires ; l'identifiant et la photo changent selon la page. */
+/**
+ * Photo en fond sur toute la section et ticket bordeaux des horaires posé par-dessus, à toutes les largeurs (en mobile, la photo
+ * déborde autour du ticket) ; l'identifiant et la photo changent selon la page.
+ */
 export default function Horaires({ id = "reserver", image = PHOTO_ACCUEIL }: { id?: string; image?: { src: string; alt: string; position?: string } }) {
   return (
-    <section id={id} className="relative w-full scroll-mt-10 lg:h-[789px]" aria-labelledby={`${id}-titre`}>
-      <div data-scale-in className="relative h-[68vw] max-h-[560px] min-h-[300px] w-full overflow-hidden lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
+    <section id={id} className="relative w-full scroll-mt-10 py-16 sm:py-20 md:py-24 lg:h-[789px] lg:py-0" aria-labelledby={`${id}-titre`}>
+      <div data-scale-in className="absolute inset-0 overflow-hidden">
         <Image loading="eager" src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" style={image.position ? { objectPosition: image.position } : undefined} />
       </div>
 
-      <div className="container-site relative -mt-16 lg:mt-0 lg:h-full">
+      <div className="container-site relative lg:h-full">
         <div
           data-panel
-          className="relative border-[0.5px] border-cream bg-burgundy px-6 py-12 text-cream sm:px-[53.5px] lg:absolute lg:right-[60px] lg:top-[59.3px] lg:h-[669px] lg:w-[459px] lg:py-0"
+          className="relative mx-auto max-w-[459px] border-[0.5px] border-cream bg-burgundy px-6 py-12 text-cream sm:px-[53.5px] md:mr-0 lg:absolute lg:right-[60px] lg:top-[59.3px] lg:h-[669px] lg:w-[459px] lg:max-w-none lg:py-0"
         >
           <h2 id={`${id}-titre`} className="sr-only">
             Horaires, adresse et réservation

@@ -68,7 +68,8 @@ export default function Avis() {
           </h2>
         </div>
 
-        <div className="flex flex-col items-end gap-4">
+        {/* Flèches en haut à gauche de la bande (retour client ; à droite dans la maquette) */}
+        <div className="flex flex-col items-start gap-4">
           <div data-fade data-delay="0.2">
             <ArrowPair onPrev={() => go(-1)} onNext={() => go(1)} label="avis" />
           </div>

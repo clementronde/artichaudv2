@@ -3,6 +3,7 @@
 import Lenis from "lenis";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { enableDragScroll } from "@/lib/drag-scroll";
 
 const LenisContext = createContext<Lenis | null>(null);
 
@@ -15,6 +16,9 @@ export const useLenis = () => useContext(LenisContext);
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
 
+  // Bandes horizontales : glisser à la souris (le doigt et le pavé tactile défilent nativement)
+  useEffect(() => enableDragScroll(), []);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -22,6 +26,8 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      // Les bandes horizontales (photos, avis) défilent nativement au doigt, au pavé tactile et à la molette
+      allowNestedScroll: true,
     });
 
     instance.on("scroll", ScrollTrigger.update);

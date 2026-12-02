@@ -92,9 +92,16 @@ export default function Privatisation() {
               Trois façons de recevoir
             </h2>
           </div>
-          <div data-cards className="grid gap-[9px] md:grid-cols-3">
+          {/* Bande défilante au doigt en mobile et tablette, trois colonnes à partir de 1024 px */}
+          <div
+            data-cards
+            className="scroll-strip -mx-5 flex snap-x snap-mandatory scroll-px-5 items-stretch gap-[9px] overflow-x-auto px-5 md:-mx-10 md:scroll-px-10 md:px-10 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0"
+          >
             {FORMULES.map((f) => (
-              <article key={f.titre} className="group relative isolate flex flex-col gap-6 overflow-hidden border border-charbon p-8 transition-colors duration-700 ease-expo hover:text-blue lg:p-[44px]">
+              <article
+                key={f.titre}
+                className="group relative isolate flex w-[82%] max-w-[420px] shrink-0 snap-start flex-col gap-6 overflow-hidden border border-charbon p-8 transition-colors duration-700 ease-expo hover:text-blue md:w-[46%] lg:w-auto lg:max-w-none lg:p-[44px]"
+              >
                 {/* Au survol, le fond charbon monte comme sur les cartes d'avis de l'accueil */}
                 <span aria-hidden className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-charbon transition-transform duration-700 ease-expo group-hover:scale-y-100" />
                 <p className="label">{f.capacite}</p>
@@ -125,12 +132,12 @@ export default function Privatisation() {
               ))}
             </ul>
           </div>
-          <ul className="grid grid-cols-3 gap-2 self-end">
+          <ul className="scroll-strip -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-2 self-end overflow-x-auto px-5 pb-3 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0 md:pb-0">
             {GALERIE.map((g, i) => (
-              <li key={g.src}>
+              <li key={g.src} className="w-[62vw] max-w-[303px] shrink-0 snap-start md:w-auto md:max-w-none">
                 <div data-clip data-delay={i * 0.08} className="relative aspect-[303/413] overflow-hidden bg-cream p-[3%] pb-[16%] shadow-[0_4px_7.4px_rgba(0,0,0,0.16)]">
                   <div className="relative h-full w-full overflow-hidden">
-                    <Image loading="eager" src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 303px, 33vw" className="object-cover" />
+                    <Image loading="eager" src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 303px, (min-width: 768px) 33vw, 62vw" className="object-cover" />
                   </div>
                 </div>
               </li>

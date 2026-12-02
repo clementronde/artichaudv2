@@ -19,6 +19,13 @@ body {
   outline-offset: 3px;
 }
 
+/* Titres qui reçoivent le focus par script (étapes de la réservation, récapitulatifs de formulaire) : aucun cadre.
+   Certains navigateurs (Safari) affichent sinon un rectangle de focus autour du titre après un clic. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 ::selection {
   background: #a0d1ff;
   color: #1a000b;

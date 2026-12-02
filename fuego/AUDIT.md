@@ -187,3 +187,15 @@ Titres : `clamp(40px, 33.404px + 1.759vw, 60px)` (60 px atteint à 1512).
     images (et derrière la photo des horaires et le footer), et une fois peint il ne se rejoue plus en remontant.
 11. Déclinaison du site : pages La carte, L'esprit Fuego, Privatisation, Réservation (parcours de table en 4 étapes, de
     démonstration) et Contact, dans la DA de l'accueil. Contenus d'exemple (carte, capacités, tarifs) à valider.
+12. Commentaires sur l'aperçu, première série : L'esprit Fuego en photo pleine largeur et texte calé à gauche ; bloc des
+    horaires à la place de la citation (autre photo) ; bandeau d'appel retiré ; plus d'air entre photo et texte et entre titre
+    et formulaire (privatisation) ; réservation plus aérée, sans la photo de droite.
+13. Commentaires sur l'aperçu, deuxième série :
+    - réservation : plus de cadre de focus autour du titre d'étape (« Combien serez-vous ? ») après un clic ;
+    - mobile : les bandes horizontales (photos de l'esprit, avis, formats et galerie de la privatisation) défilent au doigt, au
+      pavé tactile, à la molette et en cliquant-tirant à la souris, et se calent sur la carte la plus proche ; formats de
+      privatisation en bande sous 1024 px (trois colonnes trop étroites à 768 px) ; pages vérifiées à 390, 768 et 1440 px,
+      sans défilement horizontal ;
+    - avis : flèches en haut à gauche de la bande (à droite dans la maquette) ;
+    - horaires : photo en fond sur toute la section et ticket bordeaux posé dessus à toutes les largeurs (comme sur grand
+      écran ; en mobile la photo déborde autour du ticket).
