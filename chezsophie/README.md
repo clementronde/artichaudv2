@@ -11,10 +11,24 @@ npm install
 npm run dev
 ```
 
-## Déployer (Vercel)
+## Mettre en ligne (gratuit : Cloudflare Pages)
 
-Nouveau projet Vercel sur ce dépôt avec **Root Directory = `chezsophie`**.
-Variable optionnelle : `NEXT_PUBLIC_SITE_URL` (URL publique, pour les balises Open Graph ; `https://chezsophie.fr` par défaut).
+Hébergement gratuit, usage commercial autorisé, HTTPS automatique. Aperçu client sur un sous-domaine du studio
+(`chezsophie.artichaud-studio.fr`), puis le domaine du client quand il l'a acheté.
+
+1. Cloudflare → Workers & Pages → Créer → Pages → Connecter à Git → dépôt `artichaudv2`.
+2. Réglages du build :
+   - branche de production : `main` (ou la branche de travail tant qu'elle n'est pas fusionnée) ;
+   - préréglage : aucun ; dossier racine : `chezsophie` ;
+   - commande de build : `npm run preview:static` ; dossier de sortie : `out` ;
+   - variables : `NODE_VERSION` = `22`, `NEXT_PUBLIC_SITE_URL` = l'adresse publique (ex. `https://chezsophie.artichaud-studio.fr`).
+3. Projet → Domaines personnalisés → ajouter `chezsophie.artichaud-studio.fr`, puis créer chez le gestionnaire DNS du domaine
+   l'enregistrement CNAME indiqué (`chezsophie` → `<projet>.pages.dev`).
+4. Chaque push sur la branche de production republie le site.
+
+Autre hébergeur Next.js (Vercel, Netlify) : dossier racine `chezsophie`. Variable optionnelle : `NEXT_PUBLIC_SITE_URL` (URL
+publique, pour les balises Open Graph ; `https://chezsophie.fr` par défaut). L'offre gratuite de Vercel est réservée à un usage
+personnel non commercial.
 
 ## Aperçu statique
 
