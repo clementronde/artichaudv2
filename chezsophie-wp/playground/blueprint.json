@@ -19,11 +19,8 @@
     {
       "step": "installTheme",
       "themeData": {
-        "resource": "git:directory",
-        "url": "https://github.com/clementronde/artichaudv2",
-        "ref": "main",
-        "refType": "branch",
-        "path": "chezsophie-wp/theme/chezsophie"
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/clementronde/artichaudv2/main/chezsophie-wp/playground/chezsophie.zip"
       },
       "options": {
         "activate": true,
@@ -40,7 +37,7 @@
     },
     {
       "step": "runPHP",
-      "code": "<?php $argv = [ 'setup-content.php', '/wordpress' ]; require '/wordpress/setup-content.php';"
+      "code": "<?php $argv = [ 'setup-content.php', '/wordpress', '', 'playground' ]; require '/wordpress/setup-content.php';"
     }
   ],
   "features": {

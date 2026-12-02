@@ -2,7 +2,7 @@
 /**
  * Contenu de démonstration du site Chez Sophie (à lancer une fois, en ligne de commande).
  *
- *   php setup-content.php /chemin/vers/wordpress [url-du-site]
+ *   php setup-content.php /chemin/vers/wordpress [url-du-site] [playground]
  *
  * - active le thème « chezsophie » ;
  * - importe les photos du thème dans la médiathèque (srcset automatique, remplaçables par le client) ;
@@ -13,8 +13,12 @@
  */
 $wp_path = rtrim( $argv[1] ?? '', '/' );
 $host = parse_url( $argv[2] ?? 'http://127.0.0.1:8080', PHP_URL_HOST ) . ( parse_url( $argv[2] ?? 'http://127.0.0.1:8080', PHP_URL_PORT ) ? ':' . parse_url( $argv[2] ?? 'http://127.0.0.1:8080', PHP_URL_PORT ) : '' );
+// 3e argument « playground » : WordPress Playground (PHP dans le navigateur, lancé par une requête web et non en
+// ligne de commande) : pas de STDERR, et pas de redimensionnement des photos, trop lent dans le navigateur.
+$playground = 'playground' === ( $argv[3] ?? '' );
+$warn       = fn( string $msg ) => defined( 'STDERR' ) ? fwrite( STDERR, $msg ) : print( $msg );
 if ( ! $wp_path || ! file_exists( "$wp_path/wp-load.php" ) ) {
-	fwrite( STDERR, "usage : php setup-content.php /chemin/vers/wordpress [url]\n" );
+	$warn( "usage : php setup-content.php /chemin/vers/wordpress [url] [playground]\n" );
 	exit( 1 );
 }
 $_SERVER['HTTP_HOST'] = $host;
@@ -33,7 +37,12 @@ if ( ! function_exists( 'chezsophie_image' ) ) {
 	require_once "$theme_dir/functions.php";
 }
 
-// 1. Médiathèque
+// 1. Médiathèque (dans Playground : photos gardées à leur taille d'origine, sans variantes)
+if ( $playground ) {
+	add_filter( 'intermediate_image_sizes_advanced', '__return_empty_array' );
+	add_filter( 'big_image_size_threshold', '__return_false' );
+	add_filter( 'wp_image_editors', '__return_empty_array' );
+}
 $media = get_option( 'chezsophie_media', [] );
 $photos = [ 'hero.jpg', 'galerie-1.jpg', 'galerie-2.jpg', 'galerie-3.jpg', 'maison.jpg', 'exterieurs.jpg', 'ferme.jpg', 'blog-1.jpg', 'blog-2.jpg', 'blog-3.jpg', 'footer-bg.jpg' ];
 foreach ( $photos as $file ) {
@@ -44,7 +53,7 @@ foreach ( $photos as $file ) {
 	copy( "$theme_dir/assets/images/$file", $tmp );
 	$id = media_handle_sideload( [ 'name' => $file, 'tmp_name' => $tmp ], 0 );
 	if ( is_wp_error( $id ) ) {
-		fwrite( STDERR, "$file : " . $id->get_error_message() . "\n" );
+		$warn( "$file : " . $id->get_error_message() . "\n" );
 		continue;
 	}
 	$media[ $file ] = $id;
