@@ -54,6 +54,25 @@
 		gsap.ticker.lagSmoothing(0);
 	}
 
+	/* ---------- Chaque page s'ouvre en haut ---------- */
+	// Le navigateur remet sinon la position de la visite précédente (retour arrière, rechargement, page gardée en
+	// mémoire) : la page s'affichait au milieu, voire glissait vers le bas une fois chargée. ScrollTrigger remet lui-même
+	// le réglage du navigateur sur « auto » après chaque recalcul : clearScrollMemory('manual') le fixe pour de bon et
+	// efface les positions qu'il a retenues. Seul un lien vers une ancre (#…) descend dans la page.
+	ScrollTrigger.clearScrollMemory('manual');
+	const toTop = () => {
+		if (window.location.hash.length > 1) return;
+		ScrollTrigger.clearScrollMemory('manual');
+		window.scrollTo(0, 0);
+		if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+	};
+	toTop();
+	window.addEventListener('pageshow', (e) => e.persisted && toTop());
+	// Une fois tout chargé, encore une fois, sauf si le visiteur a déjà commencé à faire défiler
+	let touched = false;
+	['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => window.addEventListener(ev, () => (touched = true), { once: true, passive: true }));
+	window.addEventListener('load', () => touched || toTop(), { once: true });
+
 	/* ---------- Boutons : texte doublé pour l'effet de défilement au survol ---------- */
 	$$('.is-style-contour .wp-block-button__link, .is-style-sapin .wp-block-button__link').forEach((a) => {
 		if ($('.cs-roll', a)) return;
@@ -115,12 +134,22 @@
 		document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
 	}
 	if (header) {
+		// Fond de l'en-tête : dès qu'il quitte la première section de couleur (hero, en-tête de page, bandeau), sinon son
+		// texte blanc disparaîtrait sur le fond crème (bandeaux moins hauts que l'écran : Réservation, Paiement, Contact…)
+		let solidAt = window.innerHeight * 0.75;
+		const measure = () => {
+			const first = $('main > :first-child');
+			const limit = first ? first.getBoundingClientRect().bottom + window.scrollY - header.offsetHeight : Infinity;
+			solidAt = Math.min(window.innerHeight * 0.75, limit);
+		};
+		measure();
+		ScrollTrigger.addEventListener('refresh', measure);
 		ScrollTrigger.create({
 			start: 0,
 			end: 'max',
 			onUpdate: (self) => {
 				const y = self.scroll();
-				header.dataset.solid = String(y > window.innerHeight * 0.75);
+				header.dataset.solid = String(y > solidAt);
 				header.dataset.hidden = String(y > window.innerHeight && self.direction === 1 && !(menu && menu.classList.contains('is-open')));
 			},
 		});
@@ -889,18 +918,10 @@
 		}
 
 		const error = $('.cs-form__error', form);
-		form.addEventListener('submit', async (e) => {
-			e.preventDefault();
-			error.hidden = true;
-			const cgv = $('[name="cgv"]', form);
-			if (!cgv.checked) {
-				error.textContent = 'Merci d\'accepter les conditions générales de vente.';
-				error.hidden = false;
-				cgv.focus();
-				return;
-			}
-			const button = $('.cs-pay__btn', form);
-			button.disabled = true;
+		const card = $('.cs-pay__card', root);
+		// Démonstration : aperçu statique, ou site sans clé Stripe. En ligne, « Payer » ouvre directement Stripe.
+		const demo = Boolean(window.artichaudStaticPreview || root.dataset.demo);
+		const start = async (button, errorEl, text) => {
 			if (window.artichaudStaticPreview) {
 				showDone(amount(), true, `CS-DEMO-${Math.random().toString(36).slice(2, 6).toUpperCase()}`);
 				return;
@@ -912,9 +933,48 @@
 				window.location.href = json.url; // page sécurisée du prestataire, ou retour direct en démonstration
 			} catch (err) {
 				button.disabled = false;
-				error.textContent = err.message || 'Le paiement n\'a pas pu démarrer. Réessayez dans un instant ou écrivez à bonjour@chezsophie.fr.';
-				error.hidden = false;
+				button.textContent = text;
+				errorEl.textContent = err.message || 'Le paiement n\'a pas pu démarrer. Réessayez dans un instant ou écrivez à bonjour@chezsophie.fr.';
+				errorEl.hidden = false;
 			}
+		};
+		form.addEventListener('submit', (e) => {
+			e.preventDefault();
+			error.hidden = true;
+			const cgv = $('[name="cgv"]', form);
+			if (!cgv.checked) {
+				error.textContent = 'Merci d\'accepter les conditions générales de vente.';
+				error.hidden = false;
+				cgv.focus();
+				return;
+			}
+			if (demo) {
+				// Étape « carte » de démonstration : montre au client ce que le voyageur verra chez Stripe
+				form.hidden = true;
+				card.hidden = false;
+				pay('carte-montant').textContent = euro(amount());
+				pay('carte-bouton').textContent = `Payer ${euro(amount())}`;
+				pay('titulaire').value = stay.prenom || '';
+				pay('carte-erreur').hidden = true;
+				if (lenis) lenis.scrollTo(root, { offset: -120 });
+				else root.scrollIntoView({ behavior: 'smooth' });
+				return;
+			}
+			const button = $('.cs-pay__btn', form);
+			button.disabled = true;
+			start(button, error, button.textContent);
+		});
+		pay('retour').addEventListener('click', () => {
+			card.hidden = true;
+			form.hidden = false;
+		});
+		pay('carte-bouton').addEventListener('click', async () => {
+			const button = pay('carte-bouton');
+			const text = button.textContent;
+			button.disabled = true;
+			button.textContent = 'Paiement en cours…';
+			await new Promise((r) => setTimeout(r, 1400));
+			start(button, pay('carte-erreur'), text);
 		});
 	});
 

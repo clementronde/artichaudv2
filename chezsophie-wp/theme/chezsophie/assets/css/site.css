@@ -1075,6 +1075,21 @@ a.cs-btn { text-decoration: none; }
 .cs-pay__next { max-width: 680px; font-size: 17px; font-weight: 300; line-height: 1.6; }
 .cs-pay__done-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 8px; }
 .cs-pay__link { font-size: 18px; font-weight: 300; color: var(--cs-framboise); text-decoration: underline; text-underline-offset: 3px; }
+/* Étape « carte » de démonstration */
+.cs-pay__card { display: flex; flex-direction: column; gap: 22px; padding: 32px 28px; border: 1px solid rgb(37 4 15 / 0.2); border-radius: 4px; background: var(--cs-blanc); color: var(--cs-framboise); }
+@media (min-width: 768px) { .cs-pay__card { padding: 40px; } }
+.cs-pay__card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 18px; border-bottom: 1px solid rgb(37 4 15 / 0.15); }
+.cs-pay__card-title { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--cs-serif); font-size: 30px; font-weight: 200; }
+.cs-pay__card-amount { margin: 0; font-family: var(--cs-serif); font-size: 34px; font-weight: 200; }
+.cs-pay__card-demo { margin: 0; padding: 14px 16px; border-radius: 3px; background: var(--cs-sable); font-size: 15px; font-weight: 300; line-height: 1.5; }
+.cs-pay__methods { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.cs-pay__methods span { border: 0.5px solid rgb(60 0 123 / 0.25); border-radius: 5px; padding: 11px 14px; font-size: 16px; font-weight: 300; line-height: 1; color: var(--cs-violet); }
+.cs-pay__methods .is-on { border-color: var(--cs-framboise); background: var(--cs-framboise); color: var(--cs-rose); }
+.cs-pay__fields { display: flex; flex-direction: column; gap: 16px; }
+.cs-pay__fields input:disabled { background: #f7f2ea; color: var(--cs-framboise); opacity: 1; -webkit-text-fill-color: var(--cs-framboise); cursor: default; letter-spacing: 0.04em; }
+.cs-pay__back { margin: -6px 0 0; text-align: center; }
+.cs-pay__back .cs-pay__link { border: 0; background: none; padding: 4px; font: 300 17px/1.4 var(--cs-sans); cursor: pointer; }
+
 /* Pas d'appel « Prêt à réserver ? » au-dessus du pied de page pendant le paiement */
 .cs-page-paiement .cs-footer__cta { display: none; }
 .cs-page-paiement .cs-footer { padding-top: 96px; }

@@ -299,6 +299,28 @@ add_shortcode( 'chezsophie_paiement', function () {
 			<p class="cs-pay__secure"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z" fill="currentColor"/></svg><span>Paiement sécurisé par carte bancaire, Apple Pay ou Google Pay, sur la page de notre prestataire de paiement. Vos coordonnées bancaires ne transitent jamais par ce site.</span></p>
 		</form>
 
+		<?php // Démonstration (sans clé Stripe, ou aperçu statique) : à quoi ressemble l'étape de paiement par carte. Champs
+		// préremplis avec la carte de test publique de Stripe, désactivés et sans nom : rien n'est saisi ni envoyé. ?>
+		<div class="cs-pay__card" hidden>
+			<div class="cs-pay__card-head">
+				<p class="cs-pay__card-title"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z" fill="currentColor"/></svg>Paiement sécurisé</p>
+				<p class="cs-pay__card-amount" data-pay="carte-montant">—</p>
+			</div>
+			<p class="cs-pay__card-demo">Démonstration : sur le site en ligne, cette étape s'ouvre sur la page sécurisée de Stripe. Ici, rien n'est saisi ni débité : la carte de test de Stripe est préremplie.</p>
+			<p class="cs-pay__methods"><span class="is-on">Carte bancaire</span><span>Apple Pay</span><span>Google Pay</span></p>
+			<div class="cs-pay__fields">
+				<p class="cs-field"><label for="cs-demo-carte">Numéro de carte</label><input id="cs-demo-carte" value="4242 4242 4242 4242" disabled></p>
+				<div class="cs-field-row">
+					<p class="cs-field"><label for="cs-demo-exp">Expiration</label><input id="cs-demo-exp" value="12 / 34" disabled></p>
+					<p class="cs-field"><label for="cs-demo-cvc">Code de sécurité</label><input id="cs-demo-cvc" value="123" disabled></p>
+				</div>
+				<p class="cs-field"><label for="cs-demo-nom">Titulaire de la carte</label><input id="cs-demo-nom" data-pay="titulaire" value="" disabled></p>
+			</div>
+			<p class="cs-form__error" data-pay="carte-erreur" role="alert" hidden></p>
+			<button type="button" class="cs-btn cs-pay__btn" data-pay="carte-bouton">Payer</button>
+			<p class="cs-pay__back"><button type="button" class="cs-pay__link" data-pay="retour">Modifier le montant</button></p>
+		</div>
+
 		<aside class="cs-summary cs-pay__recap" aria-label="Votre séjour">
 			<figure class="cs-summary__img"><img src="<?php echo esc_url( $img ); ?>" alt="" width="768" height="512"></figure>
 			<div class="cs-summary__body">
