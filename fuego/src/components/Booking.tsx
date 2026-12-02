@@ -97,7 +97,7 @@ export default function Booking() {
   ];
 
   return (
-    <div ref={root} className="grid gap-12 lg:grid-cols-[minmax(0,925fr)_minmax(0,459fr)] lg:gap-x-2">
+    <div ref={root} className="grid gap-16 lg:grid-cols-[minmax(0,925fr)_minmax(0,459fr)] lg:gap-x-[96px] xl:gap-x-[130px]">
       <div className="flex min-w-0 flex-col gap-10">
         {/* Étapes */}
         {step < 4 && (
@@ -227,9 +227,6 @@ export default function Booking() {
 
       {/* Récapitulatif, fixe à droite sur grand écran */}
       <aside className="flex flex-col gap-6 lg:sticky lg:top-[140px] lg:self-start" aria-label="Votre réservation">
-        <div className="relative hidden aspect-[459/300] overflow-hidden lg:block">
-          <Image loading="eager" src="/images/salle-banquettes.jpg" alt="" fill sizes="459px" className="object-cover" />
-        </div>
         <div className="flex flex-col gap-5 bg-burgundy p-8 text-cream lg:p-[44px]">
           <p className="label">Votre réservation</p>
           <dl className="flex flex-col">

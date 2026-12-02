@@ -109,7 +109,7 @@ export default function Privatisation() {
 
       {/* Inclus + galerie, sur le bleu de l'accueil */}
       <section className="w-full bg-blue" aria-labelledby="inclus-titre">
-        <div className="container-site grid gap-12 py-20 lg:grid-cols-[minmax(0,459fr)_minmax(0,925fr)] lg:gap-x-2 lg:py-[110px]">
+        <div className="container-site grid gap-16 py-20 lg:grid-cols-[minmax(0,459fr)_minmax(0,925fr)] lg:gap-x-[96px] lg:py-[110px] xl:gap-x-[130px]">
           <div className="flex flex-col gap-6">
             <p data-fade className="label">
               Sur mesure
@@ -141,7 +141,7 @@ export default function Privatisation() {
 
       {/* Demande de devis */}
       <section id="demande" className="w-full scroll-mt-24" aria-labelledby="demande-titre">
-        <div className="container-site grid gap-12 lg:grid-cols-[minmax(0,459fr)_minmax(0,925fr)] lg:gap-x-2">
+        <div className="container-site grid gap-16 lg:grid-cols-[minmax(0,459fr)_minmax(0,925fr)] lg:gap-x-[96px] xl:gap-x-[130px]">
           <div className="flex flex-col gap-6 lg:sticky lg:top-[140px] lg:self-start">
             <p data-fade className="label">
               Demande de devis
@@ -176,7 +176,7 @@ export default function Privatisation() {
 
       {/* FAQ */}
       <section className="w-full" aria-labelledby="faq-titre">
-        <div className="container-site grid gap-12 lg:grid-cols-[minmax(0,459fr)_minmax(0,925fr)] lg:gap-x-2">
+        <div className="container-site grid gap-12 lg:grid-cols-[minmax(0,459fr)_minmax(0,925fr)] lg:gap-x-[96px] xl:gap-x-[130px]">
           <div className="flex flex-col gap-4">
             <p data-fade className="label">
               Questions fréquentes

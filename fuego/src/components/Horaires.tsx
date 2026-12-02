@@ -1,18 +1,18 @@
 import Image from "next/image";
 import { HOURS, SITE } from "@/lib/site";
 
-export default function Horaires() {
+const PHOTO_ACCUEIL = {
+  src: "/images/cuisine-comptoir.jpg",
+  alt: "Le comptoir de la cuisine ouverte de Fuego, suspensions en cuivre et bocaux d'épices",
+  position: "50% 100%",
+};
+
+/** Photo pleine largeur et panneau bordeaux des horaires ; l'identifiant et la photo changent selon la page. */
+export default function Horaires({ id = "reserver", image = PHOTO_ACCUEIL }: { id?: string; image?: { src: string; alt: string; position?: string } }) {
   return (
-    <section id="reserver" className="relative w-full scroll-mt-10 lg:h-[789px]" aria-labelledby="horaires-titre">
+    <section id={id} className="relative w-full scroll-mt-10 lg:h-[789px]" aria-labelledby={`${id}-titre`}>
       <div data-scale-in className="relative h-[68vw] max-h-[560px] min-h-[300px] w-full overflow-hidden lg:absolute lg:inset-0 lg:h-auto lg:max-h-none">
-        <Image loading="eager"
-          src="/images/cuisine-comptoir.jpg"
-          alt="Le comptoir de la cuisine ouverte de Fuego, suspensions en cuivre et bocaux d'épices"
-          fill
-          sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: "50% 100%" }}
-        />
+        <Image loading="eager" src={image.src} alt={image.alt} fill sizes="100vw" className="object-cover" style={image.position ? { objectPosition: image.position } : undefined} />
       </div>
 
       <div className="container-site relative -mt-16 lg:mt-0 lg:h-full">
@@ -20,7 +20,7 @@ export default function Horaires() {
           data-panel
           className="relative border-[0.5px] border-cream bg-burgundy px-6 py-12 text-cream sm:px-[53.5px] lg:absolute lg:right-[60px] lg:top-[59.3px] lg:h-[669px] lg:w-[459px] lg:py-0"
         >
-          <h2 id="horaires-titre" className="sr-only">
+          <h2 id={`${id}-titre`} className="sr-only">
             Horaires, adresse et réservation
           </h2>
           <div className="mx-auto flex max-w-[351px] flex-col items-center gap-10 lg:absolute lg:left-[53.5px] lg:top-[76.5px] lg:h-[516px] lg:w-[351px] lg:justify-between lg:gap-0">

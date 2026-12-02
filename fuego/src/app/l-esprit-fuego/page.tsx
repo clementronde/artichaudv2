@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import SitePage from "@/components/SitePage";
 import PageHero from "@/components/PageHero";
-import CtaBand from "@/components/CtaBand";
+import Horaires from "@/components/Horaires";
 import Button from "@/components/Button";
-import { RESERVE_HREF } from "@/lib/site";
 import { pageHref, pagePath } from "@/lib/routes";
 import { clsx } from "@/lib/clsx";
 
@@ -60,7 +59,8 @@ export default function Esprit() {
           </>
         }
         intro="Fuego est une adresse conviviale du 11e arrondissement, construite autour d'une évidence : rien ne donne plus de goût qu'une cuisson au feu de bois."
-        image={{ src: "/images/pages/esprit.jpg", alt: "Le comptoir de la cuisine ouverte, suspensions en cuivre et bocaux d'épices", position: "35% 50%" }}
+        image={{ src: "/images/pages/esprit.jpg", alt: "Le comptoir de la cuisine ouverte, suspensions en cuivre et bocaux d'épices", position: "50% 60%" }}
+        variant="full"
       >
         <Button href={pageHref("carte")}>Découvrir la carte</Button>
       </PageHero>
@@ -104,21 +104,11 @@ export default function Esprit() {
         </div>
       </section>
 
-      {/* Citation sur la grande photo de la cuisine */}
-      <section className="relative w-full overflow-hidden" aria-label="Citation">
-        <div data-scale-in className="absolute inset-0">
-          <Image loading="eager" src="/images/cuisine-comptoir.jpg" alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: "50% 100%" }} />
-          <div className="absolute inset-0 bg-charbon/55" aria-hidden />
-        </div>
-        <figure className="container-site relative flex min-h-[560px] flex-col justify-center gap-8 py-24 text-cream lg:min-h-[720px]">
-          <blockquote data-split className="max-w-[1100px] font-serif text-[clamp(36px,22px+3vw,72px)] uppercase leading-[1.08]">
-            « Le feu ne ment pas : il révèle le produit tel qu&apos;il est. »
-          </blockquote>
-          <figcaption data-fade data-delay="0.3" className="label">
-            La brigade de Fuego
-          </figcaption>
-        </figure>
-      </section>
+      {/* Horaires d'ouverture (bloc de l'accueil), sur une autre photo */}
+      <Horaires
+        id="horaires"
+        image={{ src: "/images/pages/esprit-horaires.jpg", alt: "Une tranche de tataki de bœuf saisi, tenue entre deux baguettes", position: "50% 50%" }}
+      />
 
       {/* Engagements */}
       <section className="w-full" aria-labelledby="engagements-titre">
@@ -142,7 +132,6 @@ export default function Esprit() {
         </div>
       </section>
 
-      <CtaBand title="Venez goûter la cuisine du feu" href={RESERVE_HREF} />
     </SitePage>
   );
 }
