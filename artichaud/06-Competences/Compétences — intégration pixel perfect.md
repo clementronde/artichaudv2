@@ -134,6 +134,11 @@ Appris en portant Chez Sophie en thème bloc WordPress 7.1 (bonnes pratiques gé
   servi par raw.githubusercontent.com (`scripts/wp-theme-zip.py`, accès navigateur autorisé, 6 Mo). Le `runPHP` de
   Playground passe par une requête web : pas de `STDERR` (erreur fatale), et le redimensionnement des photos y est
   très lent (le couper). Reproduire les étapes sur un WordPress local neuf avant de donner le lien.
+- **« Je le voulais en live »** : Playground n'est pas un site en ligne (temporaire, dans l'onglet, sans retour
+  Stripe ni webhook). Pour montrer un site WordPress à un client, prévoir dès le départ un bouton dans
+  l'administration qui crée tout le contenu (pages, articles, photos, réglages) : thème en zip téléversé chez
+  n'importe quel hébergeur, activé, un clic, sans SSH ni ligne de commande. Le script en ligne de commande appelle
+  la même fonction. Essai gratuit et immédiat : site WordPress temporaire (TasteWP, 2 jours sans compte).
 - **Page qu'aucun lien n'atteint** (ouverte par un script, comme `/paiement/`) : l'instantané statique ne la trouve
   pas ; `wp-static-export.py` prend une liste de chemins en 5e argument.
 - **Pages intérieures sans maquette** : réutiliser les composants de l'accueil (ici le panneau des chapitres comme

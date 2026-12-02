@@ -106,6 +106,10 @@ serif fine + italique, boutons à pastille, fleurs qui se balancent).
    Réglages → Paiement (Stripe) avec vérification de la clé, webhook signé. Reste : un vrai compte Stripe de test
    pour l'essai final, et un hébergement pour que le client voie la vraie page Stripe (l'aperçu statique ne peut
    pas appeler Stripe).
+5. Lien Playground qui plante (dépôt de 370 Mo chargé dans le navigateur) → thème servi en zip ; puis « je le
+   voulais en live » → bouton Apparence → Contenu Chez Sophie → « Créer le contenu du site » : zip téléversé chez
+   un hébergeur (ou TasteWP pour un essai), activé, un clic (8 s), puis Réglages → Paiement (Stripe). Parcours
+   testé sur un WordPress neuf ; pas encore sur un vrai hébergement ni avec un vrai compte Stripe.
 - À valider avec la cliente : tarifs, options, caution, chambres, capacité, équipements, conditions d'annulation,
   adresses de la page Activités, textes légaux.
 
