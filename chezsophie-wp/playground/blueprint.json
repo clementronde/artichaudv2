@@ -6,10 +6,16 @@
     "author": "Artichaud Studio"
   },
   "landingPage": "/",
-  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
   "login": true,
   "steps": [
-    { "step": "setSiteLanguage", "language": "fr_FR" },
+    {
+      "step": "setSiteLanguage",
+      "language": "fr_FR"
+    },
     {
       "step": "installTheme",
       "themeData": {
@@ -19,7 +25,10 @@
         "refType": "branch",
         "path": "chezsophie-wp/theme/chezsophie"
       },
-      "options": { "activate": true, "targetFolderName": "chezsophie" }
+      "options": {
+        "activate": true,
+        "targetFolderName": "chezsophie"
+      }
     },
     {
       "step": "writeFile",
@@ -33,5 +42,8 @@
       "step": "runPHP",
       "code": "<?php $argv = [ 'setup-content.php', '/wordpress' ]; require '/wordpress/setup-content.php';"
     }
-  ]
+  ],
+  "features": {
+    "networking": true
+  }
 }

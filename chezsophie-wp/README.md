@@ -111,4 +111,11 @@ Puis ouvrir http://127.0.0.1:8080 (administration : `/wp-admin`, identifiant `ad
 - **Police PP Editorial Old** : la licence téléchargée est réservée à un usage personnel. Acheter la licence web (Pangram Pangram) avant la mise en ligne. Le dépôt GitHub étant public, les fichiers de police y sont visibles.
 - **Coordonnées** (téléphone, e-mail, adresse) et données structurées LodgingBusiness : dans `patterns/footer.php`, `patterns/contact-formulaire.php` et `inc/seo.php`, à confirmer avec la cliente.
 - **Contenus inventés pour la démonstration, à valider** : tarifs, options et caution ; noms et lits des chambres ; capacité (8 voyageurs) ; liste d'équipements ; conditions d'annulation et d'acompte ; adresses et balades de la page Activités ; textes des pages légales ; trois articles ajoutés (week-end, ferme, check-list).
-- **Lien Playground** : le fichier `playground/blueprint.json` lit le thème sur la branche `main`. Il fonctionne une fois ce dossier fusionné dans `main`, et n'a pas pu être testé depuis l'environnement de développement (site Playground inaccessible). Adresse : `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/clementronde/artichaudv2/main/chezsophie-wp/playground/blueprint.json`.
+- **Lien Playground** (WordPress complet dans le navigateur, administration comprise, connecté en administrateur) :
+  le fichier `playground/blueprint.json` lit le thème sur la branche `main` ; il fonctionne une fois ce dossier
+  fusionné dans `main`. Adresse : `https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/clementronde/artichaudv2/main/chezsophie-wp/playground/blueprint.json`.
+  Le réseau y est activé pour que la clé Stripe puisse être vérifiée. Limites : c'est un WordPress temporaire (tout
+  disparaît en fermant l'onglet), n'y mettre qu'une clé de **test** (les requêtes passent par le proxy réseau de
+  Playground), et l'aller-retour vers la page de paiement Stripe n'y fonctionne pas (Stripe refuse de s'afficher
+  dans le cadre de Playground, et le webhook ne peut pas l'atteindre) : l'essai complet se fait sur l'hébergement.
+  Non testé depuis l'environnement de développement (site Playground inaccessible).
