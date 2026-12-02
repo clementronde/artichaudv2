@@ -98,6 +98,9 @@ Bonnes pratiques et sources : `01-Methode/Intégration WordPress.md` du vault. R
    playground.wordpress.net est injoignable d'ici. Limites à dire : WordPress temporaire, clé Stripe de test
    seulement, pas d'aller-retour vers Stripe Checkout (refuse les cadres) ni de webhook.
 3. **Production** : hébergeur avec PHP 8.3 (o2switch conseillé), WordPress installé depuis son panneau, thème zippé
-   et téléversé, contenu créé par le script (SSH) ou à la main, extensions SEOPress + SMTP (+ formulaire), client en
+   et téléversé, contenu créé par un **bouton de l'administration** (Apparence → « Créer le contenu du site », même
+   fonction que le script SSH ; modèle : `chezsophie-wp/theme/chezsophie/inc/demo.php`, à prévoir dès le départ :
+   le client veut voir le site « en live », pas dans Playground ; essai gratuit : TasteWP, 2 jours sans compte),
+   extensions SEOPress + SMTP (+ formulaire), client en
    rôle **Éditeur**, `DISALLOW_FILE_EDIT`, sauvegardes, « Demander aux moteurs de ne pas indexer » décoché au
    lancement. Après le lancement, la base et les médias appartiennent au client : ne plus les écraser.
