@@ -96,6 +96,16 @@ serif fine + italique, boutons à pastille, fleurs qui se balancent).
    de Stripe, réservation confirmée, dates bloquées, e-mails au voyageur et à la propriétaire. Sans clé Stripe et
    dans l'aperçu : paiement simulé, signalé « démonstration ». Testé avec une simulation de l'API Stripe, pas
    encore avec un vrai compte ; webhook `checkout.session.completed` à ajouter avant l'ouverture.
+3. « Je ne vois pas en ligne le règlement Stripe » + « ça slide vers le bas » → étape carte de démonstration aux
+   couleurs du site (carte de test, champs désactivés) ; pages qui se rouvraient au milieu après retour arrière ou
+   rechargement (ScrollTrigger remettait la restauration du défilement) corrigées ; en-tête illisible sous les
+   bandeaux courts corrigé.
+4. « À chaque clic vers la prochaine étape le scroll doit aller à l'endroit de l'action » + « on doit
+   obligatoirement mettre Stripe » → défilement automatique vers la zone d'action (calendrier, voyageurs, champ
+   oublié, choix du montant, carte, confirmation) ; Stripe obligatoire (plus de simulation en ligne), page
+   Réglages → Paiement (Stripe) avec vérification de la clé, webhook signé. Reste : un vrai compte Stripe de test
+   pour l'essai final, et un hébergement pour que le client voie la vraie page Stripe (l'aperçu statique ne peut
+   pas appeler Stripe).
 - À valider avec la cliente : tarifs, options, caution, chambres, capacité, équipements, conditions d'annulation,
   adresses de la page Activités, textes légaux.
 
