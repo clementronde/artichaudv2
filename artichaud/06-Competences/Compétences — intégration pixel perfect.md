@@ -1,6 +1,6 @@
 ---
 tags: [competences, methode, integration, a-reproduire]
-maj: 2026-12-01
+maj: 2026-12-02
 source: projet Chez Sophie (05-Projets/Chez Sophie — site gîte.md), intégration Figma, 4 séries de retours client, puis version WordPress
 ---
 
@@ -95,6 +95,21 @@ Appris en portant Chez Sophie en thème bloc WordPress 7.1 (bonnes pratiques gé
 - **WP-CLI et Playground CLI indisponibles ici** (exécutable téléchargé refusé, Playground sans réseau) : installation
   et contenu par de petits scripts PHP qui chargent `wp-load.php`.
 - **Ordre des articles** : la Query Loop trie par date ; dater les articles de démonstration dans l'ordre de la maquette.
+- **Composition incluse dans un script** : un `include` de composition au niveau global écrase les variables du
+  script (`$p` d'une boucle de la composition « chapitres » remplaçait la fonction `$p()` du script de contenu :
+  « Call to undefined function … »). Inclure les compositions **dans une fonction** (`$build`), déjà fait dans le socle.
+- **Gabarits HTML et liens** : un gabarit ne peut pas appeler `home_url()` ; un lien écrit `/blog/` casse dans un
+  sous-dossier et dans l'aperçu statique → filtre `render_block` qui réécrit `href="/` en adresse complète.
+- **Formulaires dans l'aperçu statique** : aucun serveur ne répond. `wp-static-export.py` ajoute
+  `window.artichaudStaticPreview = true` à chaque page ; les scripts affichent alors la confirmation avec une
+  mention « aperçu de démonstration » au lieu d'un faux envoi ou d'une erreur.
+- **Bouton à texte doublé** (effet de défilement au survol) recopié dans le menu mobile : « RéserverRéserver ».
+  Lire le premier `span` du bouton, pas tout son texte.
+- **Tests automatiques et apparitions au défilement** : un lien du pied de page masqué jusqu'à ce que l'animation
+  se déclenche n'est pas cliquable par Playwright (« element is not visible ») ; faire défiler à la molette ou
+  suivre son adresse. Ce n'est pas un défaut pour un visiteur.
+- **Pages intérieures sans maquette** : réutiliser les composants de l'accueil (ici le panneau des chapitres comme
+  en-tête de page, les cartes de couleur en grille, les étiquettes du blog comme filtres) garde la DA sans inventer.
 - Écart final avec Figma à 1512 px : 0,3 à 1,4 % par section (blog 2,7 % à cause du vrai contenu), états épinglés
   1,2 à 1,9 %.
 

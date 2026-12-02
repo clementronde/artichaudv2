@@ -2,7 +2,7 @@
 tags: [projet, integration, chezsophie, a-reproduire]
 client: Chez Sophie (gîte, Belforêt-en-Perche)
 statut: livré (aperçu)
-maj: 2026-12-01
+maj: 2026-12-02
 ---
 
 # Chez Sophie — site gîte
@@ -61,6 +61,31 @@ textes, photos et articles. Méthode devenue la branche WordPress de [[Skill art
 - Aperçu privé (instantané statique du WordPress local) : https://claude.ai/artifact/TaqEAX6jcpBAWCq5FoM5CR
 - Mise en ligne prévue : o2switch, SEOPress, extension SMTP, cliente en rôle Éditeur. Lien Playground à tester une
   fois le dossier sur `main`.
+
+## Pages intérieures (2 décembre 2026)
+
+Demande : « décliner les pages La Maison, activités, galerie, blog, réservation (sans aller jusqu'au bout) et
+contact, pour mettre le site en ligne et le montrer à un client comme un site complet ». La maquette Figma ne
+contient que l'accueil : les pages reprennent ses composants (panneaux de couleur des chapitres, cartes, pastilles,
+serif fine + italique, boutons à pastille, fleurs qui se balancent).
+
+| Page | Construction |
+|---|---|
+| La Maison | en-tête panneau framboise + photo, chiffres clés, 4 rangées photo/texte (séjour, chambres, extérieurs, ferme), bande de photos, équipements sur fond sable, 3 cartes infos pratiques |
+| Les Activités | en-tête sapin, 3 univers : carte de couleur fixe + liste d'adresses avec étiquettes, panneau « la ferme voisine » |
+| Galerie | en-tête marron, mosaïque 9 photos, filtres, visionneuse plein écran (clavier, flèches) |
+| Blog | bandeau violet, filtre par catégorie, 6 articles (3 ajoutés), page d'article avec « À lire aussi » |
+| Réservation | bandeau framboise, calendrier 2 mois (nuits prises barrées, 2 nuits min.), voyageurs, options, récapitulatif et prix en direct, demande enregistrée dans l'admin (« Demandes ») + e-mail ; 3 étapes, FAQ |
+| Contact | bandeau sapin, coordonnées, formulaire, accès voiture/train/vélo |
+| Légales | mentions légales, CGV, CGU : textes types à compléter |
+
+- Vérifié : 450 blocs sans erreur dans l'éditeur, aucune erreur JS ni fichier manquant, pas de défilement
+  horizontal de 390 à 1440 px, prix identique côté navigateur et serveur (924,90 € sur un séjour test), dates
+  déjà prises refusées par le serveur. Accueil inchangé par rapport à Figma.
+- Aperçu statique mis à jour (même lien), formulaires en mode démonstration.
+- Pas fait (volontairement) : paiement, synchronisation iCal (Airbnb, Gîtes de France), confirmation automatique.
+- À valider avec la cliente : tarifs, options, caution, chambres, capacité, équipements, conditions d'annulation,
+  adresses de la page Activités, textes légaux.
 
 ## Bilan
 

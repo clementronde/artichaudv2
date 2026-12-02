@@ -8,6 +8,8 @@ télécharge les fichiers utilisés (CSS, JS, polices, images et leurs variantes
 adresses en chemins relatifs. Produit <dossier-apercu>/site/ (une page = <chemin>/index.html) et la page d'entrée
 <dossier-apercu>/index.html qui redirige vers site/index.html. Ensuite : preview-files.py, puis publication.
 C'est un instantané du rendu public : l'administration WordPress n'y est pas (voir le lien Playground pour ça).
+Chaque page reçoit window.artichaudStaticPreview = true : les scripts du thème peuvent ainsi simuler l'envoi
+des formulaires (aucun serveur ne répond derrière l'aperçu).
 """
 import os
 import re
@@ -143,6 +145,8 @@ for path, html in pages.items():
     # Rien de dynamique côté serveur dans l'aperçu : on retire la prélecture spéculative et les liens d'API
     html = re.sub(r'<script type="speculationrules">.*?</script>', "", html, flags=re.S)
     html = re.sub(r'<link rel="(?:https://api\.w\.org/|alternate|EditURI|shortlink|pingback)"[^>]*>\s*', "", html)
+    # Repère pour les scripts du thème : pas de serveur derrière l'aperçu (formulaires en mode démonstration)
+    html = re.sub(r"(<head[^>]*>)", r"\1<script>window.artichaudStaticPreview=true</script>", html, count=1)
     dest = os.path.join(SITE, path.strip("/"), "index.html")
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w", encoding="utf-8").write(html)
