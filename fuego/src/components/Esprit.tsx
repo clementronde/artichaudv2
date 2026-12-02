@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pageHref } from "@/lib/routes";
 
 const PHOTOS = [
   { src: "/images/cuisine-suspension.jpg", alt: "Suspension en cuivre au-dessus du passe, bocaux d'épices en cuisine" },
@@ -29,7 +30,7 @@ export default function Esprit() {
             et locaux autour d&apos;une cuisson maîtrisée à la flamme et à la braise, pour des assiettes généreuses, fumées et
             pleines de caractère.
           </p>
-          <a href="#carte" className="link-figma">
+          <a href={pageHref("esprit")} className="link-figma">
             En savoir plus
           </a>
         </div>

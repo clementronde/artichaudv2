@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pageHref } from "@/lib/routes";
 import { clsx } from "@/lib/clsx";
 
 type Dish = {
@@ -112,7 +113,7 @@ export default function Menu() {
                         <span className="sr-only">Prix : </span>[{d.price}]
                       </p>
                     </div>
-                    <a href="#carte" className="link-figma">
+                    <a href={pageHref("carte")} className="link-figma">
                       Voir le menu
                     </a>
                   </div>

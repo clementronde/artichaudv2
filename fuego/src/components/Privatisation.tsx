@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { gsap, Draggable, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { useLenis } from "@/components/motion/SmoothScroll";
+import { pageHref } from "@/lib/routes";
 
 const PHOTOS = [
   { src: "/images/salle-bougies.jpg", alt: "La salle de Fuego entre deux rideaux, bougies allumées au premier plan" },
@@ -290,7 +291,7 @@ export default function Privatisation() {
                 intimité et convivialité. Vous organisez un anniversaire ou un événement privé ? <em className="italic">Fuego</em>{" "}
                 propose également des formules sur mesure pour vos repas de groupe.
               </p>
-              <a href="#reserver" className="link-figma">
+              <a href={pageHref("privatisation")} className="link-figma">
                 Organiser un événement
               </a>
             </div>

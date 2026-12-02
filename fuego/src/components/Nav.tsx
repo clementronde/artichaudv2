@@ -3,41 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import AnchorLink from "@/components/AnchorLink";
+import { usePathname } from "next/navigation";
+import Button from "@/components/Button";
 import { NAV_LINKS, RESERVE_HREF, SITE } from "@/lib/site";
+import { pageHref, pagePath } from "@/lib/routes";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { clsx } from "@/lib/clsx";
-
-/** Bouton « Réserver » : le fond crème monte et le texte défile verticalement au survol. */
-function ReserveButton({ className }: { className?: string }) {
-  return (
-    <AnchorLink
-      href={RESERVE_HREF}
-      className={clsx(
-        "group relative block overflow-hidden border border-cream px-4 py-3 text-[14px] font-light uppercase leading-[21px] text-cream xl:px-5 xl:text-[16px]",
-        className,
-      )}
-    >
-      <span className="absolute inset-0 origin-bottom scale-y-0 bg-cream transition-transform duration-500 ease-expo group-hover:scale-y-100 group-focus-visible:scale-y-100" aria-hidden />
-      <span className="relative block overflow-hidden">
-        <span className="block transition-transform duration-500 ease-expo group-hover:-translate-y-full group-focus-visible:-translate-y-full">
-          Réserver
-        </span>
-        <span
-          aria-hidden
-          className="absolute inset-0 block translate-y-full text-charbon transition-transform duration-500 ease-expo group-hover:translate-y-0 group-focus-visible:translate-y-0"
-        >
-          Réserver
-        </span>
-      </span>
-    </AnchorLink>
-  );
-}
 
 export default function Nav() {
   const ref = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const lenis = useLenis();
+  const pathname = usePathname() ?? "/";
+  const onHome = pathname === "/" || pathname === "/index";
+  const isActive = (page: string) => pathname.replace(/\.html$/, "") === pagePath(page as Parameters<typeof pagePath>[0]);
 
   useGSAP(
     () => {
@@ -59,6 +39,8 @@ export default function Nav() {
           enter();
         };
         window.addEventListener("fuego:revealed", onReveal, { once: true });
+        // Pages sans rideau d'ouverture : la nav entre tout de suite
+        if (!document.querySelector("[data-curtain]")) onReveal();
         return () => window.removeEventListener("fuego:revealed", onReveal);
       });
 
@@ -108,9 +90,9 @@ export default function Nav() {
         className="relative mx-auto flex max-w-site items-start justify-between px-5 py-5 transition-[padding] duration-700 ease-expo group-data-[solid=true]/nav:py-[14px] md:px-10 xl:pb-5 xl:pl-[64px] xl:pr-[60px] xl:pt-[41px] group-data-[solid=true]/nav:xl:pb-[14px] group-data-[solid=true]/nav:xl:pt-[14px]"
       >
         <AnchorLink
-          href="#"
+          href={onHome ? "#" : pageHref("accueil")}
           onClick={close}
-          aria-label="Fuego — retour en haut"
+          aria-label={onHome ? "Fuego — retour en haut" : "Fuego — accueil"}
           data-nav-logo
           data-intro
           className="relative z-10 block"
@@ -121,13 +103,17 @@ export default function Nav() {
         <ul className="hidden items-center gap-5 lg:mt-[19px] lg:flex xl:gap-[34px] group-data-[solid=true]/nav:lg:mt-[2px]">
           {NAV_LINKS.map((l) => (
             <li key={l.href} data-nav-link data-intro>
-              <AnchorLink href={l.href} className="link-underline text-[14px] font-light uppercase leading-[21px] text-cream xl:text-[16px]">
+              <AnchorLink
+                href={l.href}
+                aria-current={isActive(l.page) ? "page" : undefined}
+                className="link-underline text-[14px] font-light uppercase leading-[21px] text-cream aria-[current=page]:after:scale-x-100 xl:text-[16px]"
+              >
                 {l.label}
               </AnchorLink>
             </li>
           ))}
           <li data-nav-link data-intro>
-            <ReserveButton />
+            <Button href={RESERVE_HREF}>Réserver</Button>
           </li>
         </ul>
 
@@ -155,7 +141,7 @@ export default function Nav() {
         )}
       >
         <ul className="flex flex-col gap-3">
-          {[...NAV_LINKS, { label: "Réserver", href: RESERVE_HREF }].map((l, i) => (
+          {[...NAV_LINKS, { label: "Réserver", href: RESERVE_HREF }, { label: "Contact", href: pageHref("contact") }].map((l, i) => (
             <li key={l.href} className="overflow-hidden">
               <AnchorLink
                 href={l.href}

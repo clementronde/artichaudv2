@@ -1,4 +1,5 @@
 import { HOURS, SITE } from "@/lib/site";
+import { pagePath } from "@/lib/routes";
 
 /** Données structurées du restaurant (SEO local). aggregateRating à ajouter uniquement avec de vrais avis. */
 export default function JsonLd() {
@@ -15,7 +16,8 @@ export default function JsonLd() {
     servesCuisine: ["Cuisine au feu de bois", "Grillades à la braise", "Cuisine de saison"],
     priceRange: "€€",
     acceptsReservations: true,
-    hasMenu: `${SITE.url}/#carte`,
+    hasMenu: `${SITE.url}${pagePath("carte")}`,
+    potentialAction: { "@type": "ReserveAction", target: `${SITE.url}${pagePath("reservation")}` },
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.address.street,

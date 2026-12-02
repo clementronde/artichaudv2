@@ -184,3 +184,19 @@ body {
     display: none;
   }
 }
+
+/* Étapes de la réservation : chaque étape entre en fondu et légère montée */
+.step-in {
+  animation: step-in 0.6s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-in {
+    animation: none;
+  }
+}

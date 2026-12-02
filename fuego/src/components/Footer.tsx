@@ -1,6 +1,7 @@
 import Image from "next/image";
 import AnchorLink from "@/components/AnchorLink";
 import { NAV_LINKS, RESERVE_HREF, SITE } from "@/lib/site";
+import { pageHref } from "@/lib/routes";
 
 export default function Footer() {
   return (
@@ -43,7 +44,9 @@ export default function Footer() {
 
         {/* Ligne 2 : contact et réservation (371 · 303 · 311 · 156 · 311) */}
         <div data-stagger className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-[92px] lg:grid-cols-[minmax(0,371fr)_minmax(0,303fr)_minmax(0,311fr)_minmax(0,156fr)_minmax(0,311fr)] lg:gap-0">
-          <p className="lg:col-start-2">Contact</p>
+          <AnchorLink href={pageHref("contact")} className="link-underline self-start lg:col-start-2">
+            Contact
+          </AnchorLink>
           <address className="flex flex-col gap-3 not-italic lg:gap-5">
             <p>
               {SITE.address.street} {SITE.address.postalCode} {SITE.address.city}

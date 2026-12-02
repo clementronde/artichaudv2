@@ -185,3 +185,5 @@ Titres : `clamp(40px, 33.404px + 1.759vw, 60px)` (60 px atteint à 1512).
 10. Menu : le cadre blanc suit exactement le dévoilement de la photo (même masque, même moment ; seul l'aplat crème la
     précède) ; le titre bloqué passe au-dessus des cartes (transparent aux clics). Actualités : le pinceau passe derrière les
     images (et derrière la photo des horaires et le footer), et une fois peint il ne se rejoue plus en remontant.
+11. Déclinaison du site : pages La carte, L'esprit Fuego, Privatisation, Réservation (parcours de table en 4 étapes, de
+    démonstration) et Contact, dans la DA de l'accueil. Contenus d'exemple (carte, capacités, tarifs) à valider.

@@ -23,6 +23,7 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, MOTION_OK, unclipDescenders, S
  *  - data-panel            panneau dévoilé de bas en haut, puis ses data-row, data-line (filets tracés) et data-item
  *  - data-paint            logo SVG peint au pinceau au scroll (masque de traits data-paint-stroke), puis la peinture sèche
  *  - data-rise-card        bloc qui monte à mesure qu'on arrive (footer)
+ *  - data-zoom-in          photo d'en-tête qui se dézoome à l'arrivée
  *  - data-sway="2"         balancement continu (amplitude en degrés), comme dans la brise
  *  - data-pop              petite icône qui surgit
  *  - data-sticky-fade      décor d'un titre fixe qui s'efface en fin de section (grand écran)
@@ -126,6 +127,11 @@ export default function ScrollAnimations() {
             scrollTrigger: { trigger: el.parentElement ?? el, start: "top 85%", end: "top 25%", scrub: 0.8 },
           },
         );
+      });
+
+      // Photo d'en-tête des pages intérieures : elle se dézoome à l'arrivée
+      gsap.utils.toArray<HTMLElement>("[data-zoom-in]").forEach((el) => {
+        gsap.from(el, { scale: 1.15, duration: 2.4, ease: "expo.out" });
       });
 
       gsap.utils.toArray<HTMLElement>("[data-write]").forEach((el) => {

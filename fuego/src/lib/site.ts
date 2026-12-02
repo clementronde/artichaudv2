@@ -1,3 +1,5 @@
+import { pageHref } from "@/lib/routes";
+
 // Coordonnées du restaurant : une seule source pour la nav, les horaires, le footer et le JSON-LD.
 // Valeurs de la maquette, à confirmer par le client (adresse, domaine, téléphone : voir AUDIT.md).
 export const SITE = {
@@ -21,10 +23,10 @@ export const HOURS = [
 ] as const;
 
 export const NAV_LINKS = [
-  { label: "La Carte", href: "#carte" },
-  { label: "L'Esprit Fuego", href: "#esprit" },
-  { label: "Privatisation", href: "#privatisation" },
+  { label: "La Carte", page: "carte", href: pageHref("carte") },
+  { label: "L'Esprit Fuego", page: "esprit", href: pageHref("esprit") },
+  { label: "Privatisation", page: "privatisation", href: pageHref("privatisation") },
 ] as const;
 
-// En attendant l'outil de réservation (TheFork, Zenchef…), « Réserver » mène au bloc horaires et contact
-export const RESERVE_HREF = "#reserver";
+// Page de réservation de table (parcours de démonstration, à brancher sur l'outil du restaurant : TheFork, Zenchef…)
+export const RESERVE_HREF = pageHref("reservation");
