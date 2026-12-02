@@ -129,6 +129,11 @@ Appris en portant Chez Sophie en thème bloc WordPress 7.1 (bonnes pratiques gé
 - **Montrer l'étape de paiement dans une démo** sans compte Stripe : une étape aux couleurs du site, carte de test
   publique (4242…) préremplie, champs désactivés et sans `name`, mention « démonstration ». Jamais une imitation de
   la page Stripe, jamais un champ qui accepte une vraie carte.
+- **Lien WordPress Playground qui plante au chargement** : l'étape `git:directory` télécharge le dépôt dans le
+  navigateur ; celui d'Artichaud fait 370 Mo (images d'autres projets) → plantage. Installer le thème depuis un zip
+  servi par raw.githubusercontent.com (`scripts/wp-theme-zip.py`, accès navigateur autorisé, 6 Mo). Le `runPHP` de
+  Playground passe par une requête web : pas de `STDERR` (erreur fatale), et le redimensionnement des photos y est
+  très lent (le couper). Reproduire les étapes sur un WordPress local neuf avant de donner le lien.
 - **Page qu'aucun lien n'atteint** (ouverte par un script, comme `/paiement/`) : l'instantané statique ne la trouve
   pas ; `wp-static-export.py` prend une liste de chemins en 5e argument.
 - **Pages intérieures sans maquette** : réutiliser les composants de l'accueil (ici le panneau des chapitres comme

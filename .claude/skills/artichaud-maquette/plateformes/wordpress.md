@@ -86,10 +86,17 @@ Bonnes pratiques et sources : `01-Methode/Intégration WordPress.md` du vault. R
    `python3 -I scripts/wp-static-export.py http://127.0.0.1:<port> <scratchpad>/wppreview "<Nom> WordPress"`, puis
    `scripts/preview-files.py` et la publication (racine = `<scratchpad>/wppreview`). Préciser à l'utilisateur que
    l'aperçu montre le site public, pas l'administration.
-2. **Démo de l'administration** : `playground/blueprint.json` (thème lu sur GitHub en `git:directory` avec `refType`,
-   puis `writeFile` + `runPHP` du script de contenu). Lien :
-   `https://playground.wordpress.net/?blueprint-url=<URL raw du blueprint>`. Ne fonctionne qu'une fois le dossier
-   sur une branche publique ; le signaler comme non testé si playground.wordpress.net est injoignable d'ici.
+2. **Démo de l'administration** : `playground/blueprint.json` : thème installé depuis un **zip** servi par
+   raw.githubusercontent.com (`python3 -I scripts/wp-theme-zip.py <thème> <slug>-wp/playground/<slug>.zip`, à refaire
+   à chaque modification du thème), puis `writeFile` + `runPHP` du script de contenu avec l'argument `playground`
+   (pas de STDERR : Playground lance le PHP par une requête web ; photos sans variantes, trop lentes dans le
+   navigateur), `features.networking` à `true`. **Pas de `git:directory`** sur ce dépôt : il télécharge le dépôt
+   entier dans le navigateur (370 Mo) et Playground plante au chargement. Lien :
+   `https://playground.wordpress.net/?blueprint-url=<URL raw du blueprint>`, ou `#` suivi du blueprint encodé pour
+   pointer une branche de travail. Avant de donner le lien : reproduire ses étapes sur un WordPress local neuf
+   (thème dézippé, script lancé par une requête web). Le signaler comme non testé dans Playground si
+   playground.wordpress.net est injoignable d'ici. Limites à dire : WordPress temporaire, clé Stripe de test
+   seulement, pas d'aller-retour vers Stripe Checkout (refuse les cadres) ni de webhook.
 3. **Production** : hébergeur avec PHP 8.3 (o2switch conseillé), WordPress installé depuis son panneau, thème zippé
    et téléversé, contenu créé par le script (SSH) ou à la main, extensions SEOPress + SMTP (+ formulaire), client en
    rôle **Éditeur**, `DISALLOW_FILE_EDIT`, sauvegardes, « Demander aux moteurs de ne pas indexer » décoché au
