@@ -339,8 +339,15 @@
 			const split = SplitText.create(el, { type: 'words' });
 			gsap.fromTo(split.words, { opacity: 0.14 }, { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: 0.6 } });
 		});
-		$$('.anim-fade').forEach((el) => gsap.from(el, { y: 40, autoAlpha: 0, scrollTrigger: { trigger: el, start, once: true } }));
-		$$('.anim-stagger').forEach((el) => gsap.from(el.children, { y: 70, autoAlpha: 0, duration: 1.3, stagger: 0.12, scrollTrigger: { trigger: el, start: 'top 82%', once: true } }));
+		// Entrée d'éléments qui ont parfois une transition CSS sur transform (cartes qui se soulèvent au survol) : la
+		// transition est coupée pendant l'animation, puis les styles en ligne sont retirés. Sinon la carte reste décalée
+		// (elle chevauchait le bouton placé dessous) et le survol ne fonctionne plus.
+		const enter = (targets, vars) => {
+			gsap.set(targets, { transition: 'none' });
+			return gsap.from(targets, { ...vars, onComplete: () => gsap.set(targets, { clearProps: 'transform,transition' }) });
+		};
+		$$('.anim-fade').forEach((el) => enter(el, { y: 40, autoAlpha: 0, scrollTrigger: { trigger: el, start, once: true } }));
+		$$('.anim-stagger').forEach((el) => enter(el.children, { y: 70, autoAlpha: 0, duration: 1.3, stagger: 0.12, scrollTrigger: { trigger: el, start: 'top 82%', once: true } }));
 		$$('.anim-clip').forEach((el) => {
 			const img = $('img', el);
 			const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
