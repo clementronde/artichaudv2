@@ -68,6 +68,9 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
   pour cette requête, souvent une landing, doit être connue de Bing : le vérifier avec `bing.py url`.
 - **Bing n'indexe qu'une partie du sitemap** (Artichaud : 31 à 34 pages sur 75, déc. 2026). IndexNow n'aide que
   s'il est vraiment déclenché, avec une liste d'URL complète, générée depuis le sitemap, pas tenue à la main.
+  Next.js : `import sitemap from '@/app/sitemap'`, puis `sitemap().map((e) => e.url)` dans la route IndexNow.
+  Pour une page urgente, `bing.py submit`, avec l'accord de l'utilisateur : Bing la prend tout de suite, sans
+  attendre la mise en ligne de la route.
 - **Une landing sans lien interne** est indexée par Google, mais elle n'est plus revisitée et ne reçoit presque pas
   d'impressions. Landing restaurant : dernière visite le 23/10, une impression en trois mois, `referring_urls` vide
   à l'inspection.

@@ -196,10 +196,13 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
   dans l'interface, en même temps que Search Console.
 - À vérifier : une requête Bing est l'adresse `zinaweb.com/blog/site-internet-artisan-guide-complet/` (même
   identifiant que notre guide) : possible copie de l'article.
-- **IndexNow et Bing, en attente de l'accord de Clément** :
-  - générer la liste IndexNow depuis le sitemap ;
-  - l'appeler après chaque mise en ligne ;
-  - soumettre à Bing les landings restaurant et artisan, « site en 7 jours » et le hub.
+- **IndexNow et Bing (accord de Clément le 08/12)** :
+  - fait : la liste IndexNow (`src/app/api/indexnow/route.ts`) est désormais générée depuis le sitemap (75 URL au
+    lieu de 18 pages fixes + projets + articles). Non commité sur `main` ;
+  - fait : landings restaurant et artisan, « site en 7 jours » et hub soumises à Bing le 08/12 par
+    `bing.py submit`. Le quota est passé de 100 à 96, donc Bing les a acceptées ;
+  - reste à faire : publier la route, puis appeler IndexNow après chaque mise en ligne. Vérifier au prochain
+    relevé, avec `bing.py url`, que les quatre landings sont découvertes.
 - **Guide restaurant** : écrire les sections C1 (quelle solution) et C2 (étapes) du rapport, puis changer le
   titre.
 

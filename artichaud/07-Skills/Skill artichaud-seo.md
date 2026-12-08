@@ -52,6 +52,8 @@ python -I -X utf8 scripts/bing.py url https://exemple.fr/ https://exemple.fr/pag
 python -I -X utf8 scripts/bing.py crawl https://exemple.fr/ --days 90
 python -I -X utf8 scripts/bing.py issues https://exemple.fr/
 python -I -X utf8 scripts/bing.py sitemaps https://exemple.fr/
+python -I -X utf8 scripts/bing.py quota https://exemple.fr/
+python -I -X utf8 scripts/bing.py submit https://exemple.fr/ https://exemple.fr/landing   # seulement avec l'accord de l'utilisateur
 ```
 
 Ranger la clé Bing une fois (la copier dans Bing → Paramètres → Accès API, puis lancer dans PowerShell) :

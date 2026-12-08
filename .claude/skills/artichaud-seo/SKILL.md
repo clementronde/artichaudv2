@@ -32,6 +32,8 @@ déjà présente : `git clone --branch claude/serene-hopper-oo0762 https://githu
   `%USERPROFILE%\.config\bing-webmaster\api_key.txt` : `python -I -X utf8 scripts/bing.py page <site> <url> bing.csv`,
   puis `gsc.py page … --bing bing.csv`. Sans clé : export CSV depuis l'interface. Ne jamais demander, afficher ni
   écrire la clé dans le chat. Le rapport AI Performance (citations Copilot) se lit dans l'interface.
+  `bing.py submit` (soumission d'URL à Bing) est une action réelle : ne la lancer qu'avec l'accord explicite de
+  l'utilisateur, pour des URL qu'il a validées.
 - Résultats intermédiaires dans le dossier temporaire de la session, jamais dans le dépôt du site.
 
 ## Étapes

@@ -54,7 +54,11 @@ d'un outil, c'est souvent sa méthode : elle est recopiée dans les notes de mé
   - `url` : dernière exploration, code HTTP, découverte ;
   - `crawl` : pages explorées et indexées par jour ;
   - `issues` : URL en erreur ;
-  - `sitemaps` : sitemaps lus et nombre d'URL.
+  - `sitemaps` : sitemaps lus et nombre d'URL ;
+  - `quota` : URL encore soumissibles (100 par jour pour Artichaud) ;
+  - `submit` : soumet des URL (SubmitUrlBatch). C'est une action réelle, à lancer **seulement avec l'accord de
+    l'utilisateur**. La propriété `www.` accepte les URL sans www. La réponse est vide : c'est la baisse du quota
+    qui confirme que Bing a pris les URL.
   - Une date négative renvoyée par l'API veut dire « jamais » (page jamais découverte).
 - Dans AI Performance, le tableau caché sous le graphique (lu avec `get_page_text`) donne les citations **par
   jour**. Si un panneau masque les onglets Grounding Queries / Pages, recharger la page.

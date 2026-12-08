@@ -1,4 +1,4 @@
-"""Bing Webmaster Tools en lecture seule, pour la routine SEO Artichaud.
+"""Bing Webmaster Tools pour la routine SEO Artichaud : lecture seule, sauf la commande submit.
 
 Clé API : Bing Webmaster Tools → Paramètres → Accès API → Clé API. Une clé par utilisateur, valable pour tous ses
 sites. Ne jamais la coller dans le chat ni dans un dépôt : la ranger dans
@@ -18,8 +18,10 @@ Commandes (Python 3 sans dépendance : python -I -X utf8 bing.py …) :
   url <site> <url> [<url> ...]              dernière exploration par Bingbot, code HTTP, découverte
   crawl <site> [--days 90]                  exploration du site par jour (explorées, erreurs, robots, index)
   issues <site>                             URL en erreur pour Bingbot
-  sitemaps <site>                           sitemaps connus de Bing : état, dernière lecture, nombre d'URL
   sitemaps <site>                           sitemaps déclarés à Bing (état, dernière lecture, nombre d'URL)
+  quota <site>                              URL encore soumissibles aujourd'hui et ce mois-ci
+  submit <site> <url> [<url> ...]           soumet des URL à Bing (SubmitUrlBatch). Action réelle :
+                                            seulement avec l'accord explicite de l'utilisateur
 <site> s'écrit comme dans Bing Webmaster Tools : https://exemple.fr/
 
 Le rapport AI Performance (citations dans Copilot) n'a pas d'API connue à ce jour : le lire dans l'interface.
@@ -41,10 +43,16 @@ def key():
     return k
 
 
-def call(method, **params):
+def call(method, body=None, **params):
+    # GET avec paramètres, ou POST JSON si body est donné (soumission d'URL)
     params['apikey'] = key()
     url = API + method + '?' + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={'Accept': 'application/json', 'User-Agent': 'artichaud-seo/1.0'})
+    headers = {'Accept': 'application/json', 'User-Agent': 'artichaud-seo/1.0'}
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode('utf-8')
+        headers['Content-Type'] = 'application/json; charset=utf-8'
+    req = urllib.request.Request(url, data=data, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read().decode('utf-8')).get('d')
@@ -141,6 +149,19 @@ def cmd_url(a):
               f"découvert le {disc.date() if disc else '-'}  taille {i.get('DocumentSize')}  liens entrants {i.get('AnchorCount')}")
 
 
+def cmd_quota(a):
+    q = call('GetUrlSubmissionQuota', siteUrl=a.site) or {}
+    print(f"  URL soumissibles : {q.get('DailyQuota')} aujourd'hui, {q.get('MonthlyQuota')} ce mois-ci")
+
+
+def cmd_submit(a):
+    # Action réelle sur le compte Bing : seulement avec l'accord explicite de l'utilisateur
+    call('SubmitUrlBatch', body={'siteUrl': a.site, 'urlList': a.urls})
+    print(f"  {len(a.urls)} URL soumises à Bing :")
+    for u in a.urls:
+        print(f"    {u}")
+
+
 def cmd_crawl(a):
     # Exploration du site par jour : pages explorées, erreurs, bloquées par robots.txt, pages dans l'index
     rows = sorted(call('GetCrawlStats', siteUrl=a.site) or [], key=lambda r: when(r.get('Date')) or datetime.min.replace(tzinfo=timezone.utc))
@@ -160,6 +181,8 @@ s = sub.add_parser('url'); s.add_argument('site'); s.add_argument('urls', nargs=
 s = sub.add_parser('crawl'); s.add_argument('site'); s.add_argument('--days', type=int, default=90); s.set_defaults(f=cmd_crawl)
 s = sub.add_parser('issues'); s.add_argument('site'); s.set_defaults(f=cmd_issues)
 s = sub.add_parser('sitemaps'); s.add_argument('site'); s.set_defaults(f=cmd_sitemaps)
+s = sub.add_parser('quota'); s.add_argument('site'); s.set_defaults(f=cmd_quota)
+s = sub.add_parser('submit'); s.add_argument('site'); s.add_argument('urls', nargs='+'); s.set_defaults(f=cmd_submit)
 sub.add_parser('sites').set_defaults(f=cmd_sites)
 s = sub.add_parser('queries'); s.add_argument('site'); s.add_argument('--days', type=int, default=90)
 s.add_argument('--top', type=int, default=40); s.set_defaults(f=cmd_queries)
