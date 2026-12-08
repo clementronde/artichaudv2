@@ -400,8 +400,6 @@ Reste :
 - encadré Artichaud placé selon le type d'article ;
 - question « Comment nous avez-vous connus ? » dans les formulaires.
 
-Point à vérifier : l'article nom de domaine donne `artichaud-studio.com` en exemple, alors que le site est en `.fr`.
-
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,
