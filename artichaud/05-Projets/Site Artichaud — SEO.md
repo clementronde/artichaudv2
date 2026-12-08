@@ -367,9 +367,10 @@ Next.js de 16.4.3 à 16.4.6 (failles de sécurité). Calcul des notes et du verd
 - **Mesure.** Événement GA4 `analyse_site` (`step` : start, done, error), `select_formule` avec `source: 'bilan'`,
   et les demandes du formulaire `analyse-site`.
 - **Reste à faire.**
-  - Clément : créer la clé PageSpeed (Google Cloud) et l'ajouter dans Vercel
-    (`PAGESPEED_API_KEY`) ; vérifier que `TURNSTILE_SECRET_KEY` est bien en production (sans elle, l'outil refuse
-    d'analyser).
+  - Fait le 09/12 : clé PageSpeed créée par Clément dans Google Cloud et ajoutée dans Vercel
+    (`PAGESPEED_API_KEY`). À contrôler : redéploiement fait après l'ajout, et requêtes visibles dans
+    Google Cloud (API et services → PageSpeed Insights API → Métriques) après une analyse.
+  - Clément : vérifier que `TURNSTILE_SECRET_KEY` est bien en production (sans elle, l'outil refuse d'analyser).
   - Ajouter l'outil dans `llms.txt` et `llms-full.txt` (fichiers tenus par la session des prix).
   - Un identifiant d'offre `analyse` dans `src/data/offers.ts` : le formulaire de la page part pour l'instant avec
     l'offre `refonte` par défaut.
