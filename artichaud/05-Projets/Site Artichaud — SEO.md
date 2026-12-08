@@ -218,6 +218,20 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
       pour 78 URL. `/boulogne-billancourt` renvoie bien vers la landing (308).
   - Reste hors gabarit : `/creation-site-vitrine-wordpress-webflow-wix`, qui est un comparatif (article), pas une
     landing.
+- **Relevé du 08/12/2026 (Search Console, 08/11 → 07/12)** : 6 057 impressions, 31 clics, dont 4 948 impressions et
+  4 clics hors marque. Guide artisan 2 654 impressions (position 45) ; Boulogne 1 087 (12, « agence web boulogne »
+  position ~8, 0 clic) ; délai 597 (8,6) ; « créer un site internet entreprise » 555 (14,9, pas encore retravaillé) ;
+  Webflow 212 (9,8, « avantages webflow » position 2,3, 85 impressions, 0 clic).
+- **Constat GEO du 08/12/2026** :
+  - `public/llms.txt` et `public/llms-full.txt` ne citent que les tarifs sur mesure (site vitrine 2 000–5 000 € en
+    4–6 semaines, refonte 2 500–6 000 €), comme `/tarifs`, `/faq` et les pages services. Les offres en 7 jours
+    (1 000 / 1 500 / 2 000 €, Refresh 1 500 €) vendues par toutes les landings n'y figurent pas : une IA qui lit ces
+    fichiers annonce d'autres prix que les landings. À trancher avec Clément : les deux grilles coexistent-elles ?
+  - Références « Atelier Nova » et « Studio Lignes » présentes seulement dans `llms.txt`, nulle part ailleurs sur le
+    site (Chez June et Jobmi sont réels) : à confirmer ou retirer.
+  - Le `sameAs` de l'organisation pointe vers la fiche Google Maps de Boulogne (coordonnées rue d'Aguesseau) :
+    la fiche Google Business Profile n'est pas encore alignée sur le travail à distance.
+  - `robots.txt` ouvre le site aux robots IA (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended).
 - Gain d'information sur les guides artisan puis restaurant : entretien de 30 min (projet Destiny Carnets, questions
   des artisans, délais et prix réels, erreurs vues). Une section par métier recherché (menuisier).
 - Demander une place dans les comparatifs qui rankent (La Fabrique du Net : relation existante ; Codeur).
