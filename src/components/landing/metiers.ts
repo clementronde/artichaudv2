@@ -12,6 +12,7 @@ export const LANDING_PATHS = [
   "/creation-site-internet-boulogne-billancourt",
   "/creation-site-internet-paris",
   "/refonte-site-internet",
+  "/analyse-site-internet-gratuite",
 ];
 // Landings locales (/creation-site-internet/saint-nazaire…) : même menu réduit ; le hub /creation-site-internet garde le menu du site
 const VILLE_LANDING_PREFIX = "/creation-site-internet/";
@@ -39,8 +40,9 @@ export type MetierContent = {
   // Vignettes du hero, sur deux lignes : la pastille colorée porte l'icône (la vignette WhatsApp ouvre la seconde ligne)
   badges: { label: string; dot: string; icon: BadgeIcon }[][];
   constat: string;
-  // Chiffres clés empilés au scroll (useStatsStack), affichés d'emblée à leur valeur
-  stats: { value: number; text: string; source: string }[];
+  // Chiffres clés empilés au scroll (useStatsStack), affichés d'emblée à leur valeur.
+  // `prefix` : signe devant le chiffre, « + » par défaut ; "" pour un pourcentage qui n'est pas un « plus de »
+  stats: { value: number; text: string; source: string; prefix?: string }[];
   realisations: { title: string; rows: Realisation[] };
   // Grille des spécialités : deux cartes à gauche, une haute au centre (sans icône), deux à droite
   specialites: Specialite[];
@@ -540,6 +542,59 @@ export const refonte: MetierContent = {
   commander: {
     title: "Votre nouveau site en ligne en 7 jours",
     text: "Donnez-nous l'adresse de votre site actuel : on vous rappelle pour un appel découverte de 30 minutes, gratuit et sans engagement.",
+  },
+};
+
+// Landing de l'outil d'analyse gratuite (/analyse-site-internet-gratuite) : le champ d'analyse remplace les boutons du hero,
+// le bilan s'affiche sous le hero (src/components/analyse). Formules de la refonte : chaque recommandation du bilan renvoie
+// à l'une d'elles. Chiffres vérifiés à la source le 08/12/2026.
+export const analyse: MetierContent = {
+  ...refonte,
+  whatsappLabel: "analyse gratuite de site internet",
+  form: {
+    slug: "analyse-site",
+    offerId: "refonte",
+    secondField: { label: "Votre site actuel", placeholder: "https://votresite.fr", key: "website" },
+  },
+  hero: { title: "Analyse gratuite de votre site internet", image: "LP/restaurant/realisation-1.png", alt: "Site internet affiché sur un smartphone" },
+  badges: [
+    [
+      { label: "Gratuit", dot: "bg-[#f70046]", icon: "price" },
+      { label: "Vitesse et Google", dot: "bg-[#30041b]", icon: "ai" },
+      { label: "Moins de 2 minutes", dot: "bg-[#b50f66]", icon: "time" },
+    ],
+    [{ label: "Conseils concrets", dot: "bg-[#f70046]", icon: "quote" }],
+  ],
+  constat: "Un site peut être en ligne et ne rien rapporter : trop lent sur téléphone, introuvable sur Google ou sans moyen simple de vous contacter. Le bilan vous dit lequel de ces freins touche le vôtre, en clair.",
+  stats: [
+    { value: 53, prefix: "", text: "des visites sur mobile risquent d'être abandonnées quand une page met plus de 3 secondes à charger.", source: "Google, The Need for Mobile Speed, 2016" },
+    { value: 43, prefix: "", text: "des sites seulement ont de bons Core Web Vitals sur mobile, les signaux de vitesse de Google.", source: "HTTP Archive, Web Almanac 2024" },
+    { value: 29, prefix: "", text: "des sites seulement ont un contraste suffisant entre leurs textes et leur fond, sur mobile.", source: "HTTP Archive, Web Almanac 2024 (test Lighthouse)" },
+  ],
+  formules: {
+    ...refonte.formules,
+    title: "Le bilan pointe un frein ? Voici la formule qui le règle",
+  },
+  etapes: {
+    title: "Du bilan à un site qui vous fait appeler",
+    items: [
+      {
+        title: "L'analyse",
+        text: "Vous lancez l'analyse ici, gratuitement : vitesse sur mobile, visibilité sur Google, confort de lecture et prise de contact.",
+      },
+      {
+        title: "L'appel découverte",
+        text: "30 minutes, gratuites et sans engagement, pour reprendre le bilan ensemble : ce qui freine, ce qui compte pour vos clients, ce qu'il faut garder.",
+      },
+      {
+        title: "Les corrections",
+        text: "Refonte en 7 jours ouvrés, ou suivi mensuel si votre site tient la route : on règle les points du bilan et on vous montre le résultat.",
+      },
+    ],
+  },
+  commander: {
+    title: "Parlons de votre bilan",
+    text: "Laissez vos coordonnées : on vous rappelle pour un appel découverte de 30 minutes, gratuit et sans engagement, et on reprend le bilan avec vous.",
   },
 };
 

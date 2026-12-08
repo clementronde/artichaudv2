@@ -41,6 +41,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/creation-site-internet-restaurant',
     '/creation-site-internet-artisan',
     '/creation-site-internet-7-jours',
+    // Outil gratuit d'analyse de site (landing de conversion)
+    '/analyse-site-internet-gratuite',
     // Boulogne-Billancourt : ancienne adresse du studio, page reformulée en studio à distance (déc. 2026)
     '/creation-site-internet-boulogne-billancourt',
     // Hub et landings locales Loire-Atlantique (src/data/villes.ts)

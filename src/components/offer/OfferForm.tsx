@@ -32,9 +32,11 @@ type OfferFormPage = Pick<OfferPage, 'slug' | 'offerId'> & { form: Pick<OfferPag
 
 // messageOptional : le message n'est plus exigé (landings métier) ; l'API en reçoit un par défaut.
 // onLead : appelé une fois la demande bien reçue (conversion Google Ads des landings), avec les coordonnées si le consentement marketing est donné
-type OfferFormProps = { page: OfferFormPage; messageOptional?: boolean; onLead?: (userData?: AdsUserData) => void }
+// prefill : valeurs proposées au visiteur (ex. adresse du site analysé) ; elles ne remplacent jamais ce qu'il a tapé lui-même
+export type FormPrefill = { second?: string; message?: string }
+type OfferFormProps = { page: OfferFormPage; messageOptional?: boolean; onLead?: (userData?: AdsUserData) => void; prefill?: FormPrefill }
 
-export default function OfferForm({ page, messageOptional = false, onLead }: OfferFormProps) {
+export default function OfferForm({ page, messageOptional = false, onLead, prefill }: OfferFormProps) {
   const offer = offers[page.offerId]
   const { consent } = useConsent()
   const { secondField } = page.form
@@ -57,6 +59,25 @@ export default function OfferForm({ page, messageOptional = false, onLead }: Off
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+
+  // Pré-remplissage : un champ vide, ou encore égal à la proposition précédente, prend la nouvelle valeur
+  const lastPrefill = useRef<FormPrefill>({})
+  useEffect(() => {
+    const previous = lastPrefill.current
+    const next = prefill?.second
+    if (next !== undefined && next !== previous.second) {
+      setSecond((current) => (!current || current === previous.second ? next : current))
+    }
+    lastPrefill.current = { ...lastPrefill.current, second: next }
+  }, [prefill?.second])
+  useEffect(() => {
+    const previous = lastPrefill.current
+    const next = prefill?.message
+    if (next !== undefined && next !== previous.message) {
+      setMessage((current) => (!current || current === previous.message ? next : current))
+    }
+    lastPrefill.current = { ...lastPrefill.current, message: next }
+  }, [prefill?.message])
 
   useEffect(() => {
     // Capture ici aussi : l'effet du tracker global s'exécute après celui de la page
