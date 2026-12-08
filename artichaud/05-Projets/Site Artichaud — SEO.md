@@ -310,12 +310,64 @@ Méthode : [[Stratégie éditoriale d'un site vitrine]]. Rapport complet dans le
 - **Années dans les titres.** 12 articles sur 18 ont « 2026 » dans leur titre. Ne passer à 2027 que ceux qui sont
   vraiment mis à jour.
 
+## Outil d'analyse gratuite de site (8 décembre 2026)
+
+Page `/analyse-site-internet-gratuite`, route `POST /api/analyse-site`. Branche `claude/analyse-site-gratuite` du
+dépôt du site, commit `3df4f27`, **poussée avec l'accord de Clément le 08/12 : PR #40, pas encore fusionnée**. Calcul des notes et du verdict :
+`docs/analyse-site-scores.md` dans le dépôt.
+
+- **Ce que fait l'outil.** Le prospect tape son adresse et obtient un bilan en mots simples : note sur 100, réponse à
+  « Votre site vous sert-il ? » (4 niveaux), quatre piliers (Rapidité 30, Visibilité sur Google 25, Prise de contact
+  25, Confort sur mobile 20), recommandations par priorité, chacune reliée à la formule qui la règle (Suivi Présence
+  350 €/mois ou Refresh 1 500 €), puis le formulaire de rappel pré-rempli avec l'adresse et la note.
+- **Sources des mesures.** Google PageSpeed Insights v5 (Lighthouse mobile, données CrUX des vrais visiteurs,
+  capture d'écran) et le HTML de la page lu par notre serveur. L'outil ne juge pas l'esthétique : le pilier mobile
+  ne contient que des tests mesurables (viewport, zoom, contraste, taille des boutons et du texte).
+- **Gabarit.** `MetierLanding`, comme toutes les landings : l'outil est dans le hero (`heroAction`), le bilan s'affiche
+  juste en dessous (`afterHero`), puis formules, étapes, avis et formulaire. Textes SEO dans `analyseSeo`
+  (`landingSeoContent.ts`) : « Quatre questions sur votre site », « Comment lire votre bilan », « Ce que l'outil ne
+  fait pas », FAQ.
+- **URL.** Choisie pour dire l'intention en clair (analyse + site internet + gratuite). Aucun volume de recherche
+  vérifié : à mesurer dans Search Console après la mise en ligne.
+- **Données structurées.** `WebApplication` (`applicationCategory` BusinessApplication, prix 0 €, `provider` =
+  l'organisation) et fil d'Ariane.
+- **Liens internes.** Footer (liste des landings) et sitemap. IndexNow suit sans rien faire : la liste est générée
+  depuis le sitemap et envoyée après chaque mise en ligne en production.
+- **Chiffres cités, tous vérifiés à la source.**
+  - 53 % des visites mobiles abandonnées au-delà de 3 s (Google, *The Need for Mobile Speed*, 2016,
+    blog.google) ;
+  - 43 % des sites ont de bons Core Web Vitals sur mobile (HTTP Archive, Web Almanac 2024, Performance) ;
+  - 29 % des sites passent le test de contraste sur mobile (Web Almanac 2024, Accessibilité).
+  - Écartés, faute de pouvoir les lire à la source : les chiffres Think with Google « +32 % / +90 % / +123 % de
+    rebond » et l'étude Deloitte « Milliseconds Make Millions ».
+- **À retenir pour d'autres outils gratuits** (a-reproduire) :
+  - le bilan finit sur une offre précise et un formulaire pré-rempli, pas sur un « contactez-nous » ;
+  - rien n'est stocké sans consentement (ni adresse ni bilan, pas d'adresse dans les journaux ni dans GA4) ;
+    l'adresse part chez Google PageSpeed, et la page le dit ;
+  - sans clé, l'API PageSpeed tourne sur un quota partagé, vite épuisé : prévoir `PAGESPEED_API_KEY` ;
+  - un outil qui va chercher une adresse tapée par un inconnu doit être protégé contre le SSRF (adresses privées
+    refusées à chaque connexion, redirections comprises), limité en nombre et protégé par Turnstile.
+- **Mesure.** Événement GA4 `analyse_site` (`step` : start, done, error), `select_formule` avec `source: 'bilan'`,
+  et les demandes du formulaire `analyse-site`.
+- **Reste à faire.**
+  - Clément : relire et fusionner la PR #40 ; créer la clé PageSpeed (Google Cloud) et l'ajouter dans Vercel
+    (`PAGESPEED_API_KEY`) ; vérifier que `TURNSTILE_SECRET_KEY` est bien en production (sans elle, l'outil refuse
+    d'analyser).
+  - Ajouter l'outil dans `llms.txt` et `llms-full.txt` (fichiers tenus par la session des prix).
+  - Un identifiant d'offre `analyse` dans `src/data/offers.ts` : le formulaire de la page part pour l'instant avec
+    l'offre `refonte` par défaut.
+  - Mentions légales : dire que l'adresse analysée est transmise à Google PageSpeed Insights.
+  - Choix à valider : une vitesse moyenne (50 à 89) renvoie vers le suivi mensuel, pas vers la refonte.
+  - Lier l'outil depuis les articles vitesse, refonte et « prix d'un site », et depuis la landing Refonte.
+
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,
 les clics des articles délai et Webflow, les impressions des landings, la cannibalisation « clé en main artisan ».
 Côté Bing : citations par semaine (AI Performance), `bing.py weekly` sur le guide restaurant et la landing
 restaurant, `bing.py url` sur les landings (découvertes ou non).
+Outil d'analyse : impressions de `/analyse-site-internet-gratuite`, nombre d'événements `analyse_site` « done »
+et demandes du formulaire `analyse-site`.
 Ajouter une ligne au tableau d'historique ci-dessus.
 
 Liens : [[Compétences — SEO]] · [[Règles chiffrées SEO]] · [[Outils SEO]]
