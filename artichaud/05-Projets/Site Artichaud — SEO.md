@@ -382,7 +382,7 @@ Next.js de 16.4.3 à 16.4.6 (failles de sécurité). Calcul des notes et du verd
 
 Prix et stratégie publiés : commit `002a2ae` sur `main`, en ligne, IndexNow passé.
 
-Maillage codé (section 9 de la stratégie), build validé, **non commité** à cette date :
+Maillage codé (section 9 de la stratégie), build validé, poussé sur `main` le 09/12 (commit `c18740a`) :
 - `src/lib/blogLinks.ts` : 6 sujets (site, artisan, restaurant, refonte, SEO, branding).
 - Bandeau de fin : il renvoie à la landing du sujet et non plus à `/contact`.
   - SEO : vers l'outil d'analyse gratuite ;
