@@ -232,6 +232,11 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
   - Le `sameAs` de l'organisation pointe vers la fiche Google Maps de Boulogne (coordonnées rue d'Aguesseau) :
     la fiche Google Business Profile n'est pas encore alignée sur le travail à distance.
   - `robots.txt` ouvre le site aux robots IA (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended).
+  - **Décision de Clément (08/12/2026) : site vitrine 1 000 à 2 000 €, en 1 à 2 semaines.** Appliqué partout
+    (`llms.txt`, `llms-full.txt`, `/tarifs`, `/faq`, pages services, simulateur, offre `pack-vitrine`, articles délai,
+    prix, créer un site, cahier des charges, agence web Boulogne). `llms.txt` liste désormais les formules à prix fixe
+    et toutes les landings. Restent à confirmer : e-commerce, sur-mesure, branding complet, maintenance, SEO avancé
+    (deux prix différents sur le site : 2 400 € les 3 mois et 800 €/mois), options du simulateur.
 - Gain d'information sur les guides artisan puis restaurant : entretien de 30 min (projet Destiny Carnets, questions
   des artisans, délais et prix réels, erreurs vues). Une section par métier recherché (menuisier).
 - Demander une place dans les comparatifs qui rankent (La Fabrique du Net : relation existante ; Codeur).
