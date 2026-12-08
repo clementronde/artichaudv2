@@ -153,6 +153,7 @@ const Footer: React.FC = () => {
               { href: '/creation-site-internet-artisan', label: 'Site internet pour artisan' },
               { href: '/creation-site-internet-restaurant', label: 'Site internet pour restaurant' },
               { href: '/creation-site-internet-7-jours', label: 'Site internet en 7 jours' },
+              { href: '/analyse-site-internet-gratuite', label: 'Analyse gratuite de votre site' },
             ].map((item) => (
               <Link
                 key={item.href}

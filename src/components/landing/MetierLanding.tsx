@@ -10,7 +10,7 @@ import { useStepsProgress } from "@/hooks/useStepsProgress";
 import { useHeroIntro } from "@/hooks/useHeroIntro";
 import { useRevealOnScroll } from "@/hooks/useRevealOnScroll";
 import { useLocale } from "@/context/LocaleContext";
-import OfferForm from "@/components/offer/OfferForm";
+import OfferForm, { type FormPrefill } from "@/components/offer/OfferForm";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { whatsappHref } from "@/data/offerPages";
 import { offers, type OfferId } from "@/data/offers";
@@ -275,8 +275,22 @@ const Avis = ({ title }: { title: [string, string] }) => {
 
 // --- PAGE ---
 
-// `children` : contenu propre à la page (ex. bloc local des landings villes), inséré après les avis
-export default function MetierLanding({ content, children }: { content: MetierContent; children?: React.ReactNode }) {
+type MetierLandingProps = {
+  content: MetierContent;
+  // Contenu propre à la page (ex. bloc local des landings villes), inséré après les avis
+  children?: React.ReactNode;
+  // Remplace les deux boutons du hero (ex. champ de l'outil d'analyse)
+  heroAction?: React.ReactNode;
+  // Section insérée juste après le hero (ex. bilan de l'outil d'analyse)
+  afterHero?: React.ReactNode;
+  // Champs pré-remplis du formulaire (ex. adresse du site analysé)
+  formPrefill?: FormPrefill;
+  // Formule choisie pilotée par la page (sinon gérée ici)
+  formuleId?: OfferId | null;
+  onFormuleChange?: (id: OfferId) => void;
+};
+
+export default function MetierLanding({ content, children, heroAction, afterHero, formPrefill, formuleId: controlledFormuleId, onFormuleChange }: MetierLandingProps) {
   const { assets, hero, badges, stats, realisations, specialites, formules, etapes, commander } = content;
   const whatsappLink = whatsappHref(content.whatsappLabel);
 
@@ -286,11 +300,13 @@ export default function MetierLanding({ content, children }: { content: MetierCo
   const realisationsRef = useRef<HTMLElement>(null);
   const etapesRef = useRef<HTMLElement>(null);
   // Formule choisie dans la section Formules, rappelée à côté du formulaire et transmise avec la demande
-  const [formuleId, setFormuleId] = useState<OfferId | null>(null);
+  const [ownFormuleId, setOwnFormuleId] = useState<OfferId | null>(null);
+  const formuleId = controlledFormuleId !== undefined ? controlledFormuleId : ownFormuleId;
   const formule = formules.items.find((f) => f.offerId === formuleId) ?? null;
   // Choix d'une formule (carte ou rappel du formulaire) : signal intermédiaire envoyé à GTM avec la valeur de l'offre
   const selectFormule = (id: OfferId, source: "carte" | "rappel") => {
-    setFormuleId(id);
+    setOwnFormuleId(id);
+    onFormuleChange?.(id);
     trackEvent("select_formule", { offer: id, source, value: offers[id].value, currency: "EUR", page_path: window.location.pathname });
   };
   useHeroIntro(heroRef);
@@ -330,14 +346,18 @@ export default function MetierLanding({ content, children }: { content: MetierCo
                 </span>
               ))}
             </h1>
-            <div data-hero-fade className="flex flex-wrap items-center gap-[10px]">
-              <PillLink href={`#${FORM_ANCHOR}`} className="bg-white px-[30px] text-[#30041b]">
-                {CTA_LABEL}
-              </PillLink>
-              <PillLink href={`#${OFFRES_ANCHOR}`} className="border border-white px-[30px] text-white">
-                Voir nos offres
-              </PillLink>
-            </div>
+            {heroAction ? (
+              <div data-hero-fade>{heroAction}</div>
+            ) : (
+              <div data-hero-fade className="flex flex-wrap items-center gap-[10px]">
+                <PillLink href={`#${FORM_ANCHOR}`} className="bg-white px-[30px] text-[#30041b]">
+                  {CTA_LABEL}
+                </PillLink>
+                <PillLink href={`#${OFFRES_ANCHOR}`} className="border border-white px-[30px] text-white">
+                  Voir nos offres
+                </PillLink>
+              </div>
+            )}
           </div>
 
           {/* VIGNETTES : celle du message ouvre une conversation WhatsApp */}
@@ -384,6 +404,7 @@ export default function MetierLanding({ content, children }: { content: MetierCo
       </section>
 
       <div className="flex flex-col gap-24 pt-28 md:gap-[150px] md:pt-[120px]">
+        {afterHero}
 
         {/* CHIFFRES CLÉS : les cartes s'empilent au scroll, liste simple sans animation.
             Le bloc reste collé sous le menu pendant que la section défile sur la hauteur de la cale, puis repart avec elle :
@@ -408,7 +429,7 @@ export default function MetierLanding({ content, children }: { content: MetierCo
                   <div data-stack-content className="flex flex-col gap-4 leading-[1.4] md:flex-row md:items-center md:justify-between">
                     <p className="whitespace-nowrap text-[64px] md:text-[100px]">
                       <span>
-                        {`+${stat.value} %`}
+                        {`${stat.prefix ?? "+"}${stat.value} %`}
                       </span>
                     </p>
                     <div className="flex flex-col gap-2 md:w-[464px]">
@@ -616,6 +637,7 @@ export default function MetierLanding({ content, children }: { content: MetierCo
           <div className="rounded-[16px] bg-white p-6 md:col-span-7 md:col-start-6 md:p-10">
             <OfferForm
               messageOptional
+              prefill={formPrefill}
               onLead={trackAdsLead}
               page={{
                 slug: content.form.slug,

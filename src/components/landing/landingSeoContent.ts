@@ -214,3 +214,81 @@ export const refonteSeo: LandingSeoBlock[] = [
     ],
   },
 ];
+
+// Landing de l'outil d'analyse (/analyse-site-internet-gratuite) : ce qui est mesuré, comment lire la note, les limites.
+// Pondérations et paliers repris de src/lib/analyse/report.ts : les garder alignés.
+export const analyseSeo: LandingSeoBlock[] = [
+  {
+    type: "cards",
+    label: "Ce que l'analyse mesure",
+    title: "Quatre questions sur votre site",
+    items: [
+      {
+        title: "Est-il rapide sur téléphone ?",
+        text: "Google PageSpeed Insights charge votre page sur un téléphone simulé et lui donne son score Lighthouse. Quand votre site a assez de visites, on ajoute les Core Web Vitals mesurés chez vos vrais visiteurs.",
+      },
+      {
+        title: "Google le comprend-il ?",
+        text: "Titre et description qui s'affichent dans Google, titre principal (H1), volume de texte, images décrites, données structurées, HTTPS, et aucune consigne qui demande à Google d'ignorer la page.",
+      },
+      {
+        title: "Se lit-il bien sur mobile ?",
+        text: "Affichage réglé pour les petits écrans, zoom autorisé, contraste des textes et taille des boutons, testés par Lighthouse. L'outil ne juge pas l'esthétique : seulement ce qui se mesure.",
+      },
+      {
+        title: "Peut-on vous contacter facilement ?",
+        text: "Un bouton qui invite à vous contacter, réserver ou demander un devis, un numéro cliquable sur mobile, un formulaire ou un module de réservation.",
+      },
+    ],
+  },
+  {
+    type: "text",
+    label: "La note",
+    title: "Comment lire votre bilan",
+    paragraphs: [
+      "Chaque partie est notée sur 100, avec les paliers de Lighthouse, l'outil de Google : de 90 à 100 c'est bon, de 50 à 89 c'est à améliorer, sous 50 c'est faible.",
+      "La note globale combine les quatre : la rapidité compte pour 30 %, la visibilité sur Google et la prise de contact pour 25 % chacune, le confort sur mobile pour 20 %. Un point bloquant (page exclue de Google, site sans HTTPS, page non adaptée aux téléphones, aucun moyen de vous contacter) empêche le meilleur verdict, même avec une bonne note.",
+      "Les recommandations sont classées par priorité, et chacune indique la formule qui la règle.",
+    ],
+  },
+  {
+    type: "text",
+    label: "Les limites",
+    title: "Ce que l'outil ne fait pas",
+    paragraphs: [
+      "Il ne dit pas si votre site est beau : un robot ne sait pas en juger. Il mesure l'affichage sur mobile, les contrastes, la taille des boutons et la vitesse.",
+      "Il analyse une seule page, celle dont vous donnez l'adresse, au moment de l'analyse. Pour un regard sur l'ensemble de votre site et de votre activité, l'appel découverte de 30 minutes est gratuit.",
+    ],
+  },
+  {
+    type: "faq",
+    label: "Questions fréquentes",
+    title: "L'analyse en questions",
+    items: [
+      {
+        q: "L'analyse est-elle vraiment gratuite ?",
+        a: "Oui, sans inscription et sans engagement. Si le bilan vous parle, vous pouvez demander à être rappelé ; rien ne vous y oblige.",
+      },
+      {
+        q: "Gardez-vous l'adresse de mon site ou le bilan ?",
+        a: "Non. Le bilan s'affiche dans votre navigateur et disparaît quand vous quittez la page. L'adresse est transmise à Google PageSpeed Insights, qui mesure la vitesse. Elle ne nous parvient que si vous remplissez le formulaire de rappel.",
+      },
+      {
+        q: "Pourquoi ma note change-t-elle d'une analyse à l'autre ?",
+        a: "La vitesse est mesurée en chargeant vraiment votre page : le réseau et les contenus du moment font varier le résultat de quelques points. Les mesures de vos vrais visiteurs, quand Google en a, varient moins.",
+      },
+      {
+        q: "Que sont les mesures de vos vrais visiteurs ?",
+        a: "Ce sont les Core Web Vitals que Google relève chez les utilisateurs de Chrome qui partagent leurs statistiques. Elles n'existent que pour les sites assez visités ; sinon, le bilan s'appuie sur le test de Google.",
+      },
+      {
+        q: "Mon site est fait avec Wix, WordPress ou Webflow : l'analyse fonctionne-t-elle ?",
+        a: "Oui. L'outil lit n'importe quelle page publique, quel que soit l'outil qui l'a construite.",
+      },
+      {
+        q: "Que faire après le bilan ?",
+        a: "Chaque point renvoie à la formule qui le règle : le suivi mensuel à 350 € par mois, sans engagement, quand votre site tient la route ; la refonte à 1 500 €, en ligne en 7 jours ouvrés, quand il freine votre activité. On en parle pendant l'appel découverte, gratuit.",
+      },
+    ],
+  },
+];
