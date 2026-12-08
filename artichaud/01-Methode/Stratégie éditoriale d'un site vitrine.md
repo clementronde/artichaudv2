@@ -132,6 +132,19 @@ Règles :
    bouche-à-oreille), clics du blog vers les landings dans GA4, source notée au CRM. Indicateur principal : les
    projets signés, pas le trafic.
 
+**Mise en œuvre (Next.js + MDX, fait sur artichaud-studio.fr le 09/12/2026)**
+- Un seul fichier de données (`src/lib/blogLinks.ts`) :
+  - slug → sujet ; un article absent de la liste tombe dans le sujet générique ;
+  - sujet → landing, texte du bandeau de fin avec son lien, outil du sujet (simulateur pour les sujets prix et
+    création, outil d'analyse pour refonte et SEO), liste ordonnée des articles à recommander (pilier en premier).
+- **Rotation** : le bloc du bas montre le pilier et l'article qui suit celui-ci dans la liste. Chaque article du sujet
+  reçoit ainsi au moins un lien, alors qu'un choix fixe donnerait toujours les deux mêmes.
+- **Articles locaux** : la landing de la ville remplace celle du sujet (Boulogne, Paris).
+- **Trouver les orphelins** : chercher `/blog/<slug>` dans les autres articles. Un lien depuis un bloc commun (pied de
+  page, liste générique) ne compte pas : il faut des liens dans le texte.
+- **Vérifier** : après le build, lire le HTML généré de chaque article et lister la destination du bandeau et les
+  liens du bloc. On repère tout de suite un sujet mal rattaché.
+
 ## 6. Écrire pour les IA (GEO)
 
 - Un chiffre qui répond à la question dans le résumé du haut, avec le nom de l'entreprise à côté de **son** chiffre.

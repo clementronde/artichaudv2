@@ -378,6 +378,30 @@ Next.js de 16.4.3 à 16.4.6 (failles de sécurité). Calcul des notes et du verd
   - Choix à valider : une vitesse moyenne (50 à 89) renvoie vers le suivi mensuel, pas vers la refonte.
   - Lier l'outil depuis les articles vitesse, refonte et « prix d'un site », et depuis la landing Refonte.
 
+## Maillage du blog (9 décembre 2026)
+
+Prix et stratégie publiés : commit `002a2ae` sur `main`, en ligne, IndexNow passé.
+
+Maillage codé (section 9 de la stratégie), build validé, **non commité** à cette date :
+- `src/lib/blogLinks.ts` : 6 sujets (site, artisan, restaurant, refonte, SEO, branding).
+- Bandeau de fin : il renvoie à la landing du sujet et non plus à `/contact`.
+  - SEO : vers l'outil d'analyse gratuite ;
+  - branding : reste sur `/contact`, faute de landing.
+- Bloc du bas : le pilier, l'article suivant du sujet, la landing et l'outil, au lieu de la même liste sur les 18 articles.
+- Orphelins : 2 liens dans le texte pour chacun.
+  - « Créer un site d'entreprise » ← délai, prix ;
+  - « 5 erreurs Paris » ← 10 erreurs, design et confiance ;
+  - « Agence web Boulogne » ← créer un site, cahier des charges ;
+  - « Rebranding » ← design et confiance, nom de domaine.
+- Simulateur lié depuis l'article prix ; outil d'analyse depuis l'article « 10 erreurs ».
+
+Reste :
+- liens des landings vers leurs guides (sens retour, bloc `LandingSeo`) ;
+- encadré Artichaud placé selon le type d'article ;
+- question « Comment nous avez-vous connus ? » dans les formulaires.
+
+Point à vérifier : l'article nom de domaine donne `artichaud-studio.com` en exemple, alors que le site est en `.fr`.
+
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,
