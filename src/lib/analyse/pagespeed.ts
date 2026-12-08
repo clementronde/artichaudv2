@@ -1,4 +1,5 @@
-// Google PageSpeed Insights API v5 : scores Lighthouse sur mobile, Core Web Vitals réels (CrUX) et capture d'écran.
+// Google PageSpeed Insights API v5 : scores Lighthouse, Core Web Vitals réels (CrUX) et capture d'écran.
+// Le bilan repose sur la version mobile ; la version ordinateur ne sert qu'à la capture regardée pour le design.
 // La clé vient de PAGESPEED_API_KEY ; sans clé l'API répond quand même, avec un quota partagé bien plus bas.
 
 const ENDPOINT = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed'
@@ -32,6 +33,7 @@ export class PageSpeedError extends Error {
 const AUDIT_IDS = [
   'color-contrast', 'target-size', 'tap-targets', 'font-size', 'viewport', 'meta-viewport', 'image-alt',
   'document-title', 'meta-description', 'is-crawlable', 'is-on-https', 'link-text', 'html-has-lang', 'http-status-code',
+  'image-size-responsive', 'image-aspect-ratio', 'errors-in-console',
 ]
 
 type RawAudit = {
@@ -92,9 +94,10 @@ function readLab(audit: RawAudit | undefined): LabMetric | undefined {
   return { value: audit.numericValue, display: audit.displayValue ?? '', score: typeof audit.score === 'number' ? audit.score : null }
 }
 
-export async function runPageSpeed(url: string): Promise<PageSpeedData> {
-  const params = new URLSearchParams({ url, strategy: 'MOBILE', locale: 'fr' })
-  for (const category of ['PERFORMANCE', 'ACCESSIBILITY', 'BEST_PRACTICES', 'SEO']) params.append('category', category)
+export async function runPageSpeed(url: string, strategy: 'MOBILE' | 'DESKTOP' = 'MOBILE'): Promise<PageSpeedData> {
+  const params = new URLSearchParams({ url, strategy, locale: 'fr' })
+  const requested = strategy === 'MOBILE' ? ['PERFORMANCE', 'ACCESSIBILITY', 'BEST_PRACTICES', 'SEO'] : ['PERFORMANCE']
+  for (const category of requested) params.append('category', category)
   const key = process.env.PAGESPEED_API_KEY
   if (key) params.set('key', key)
 

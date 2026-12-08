@@ -22,6 +22,14 @@ export type HtmlSignals = {
   bookingEmbeds: number
   ctas: string[]
   cms: string | null
+  // Année la plus récente d'une mention « © 2015 » / « copyright 2015-2019 », s'il y en a une
+  copyrightYear: number | null
+  // Briques techniques d'une autre époque repérées dans le code (libellés prêts à afficher)
+  datedTech: string[]
+  // Lien ou texte « mentions légales »
+  legalNotice: boolean
+  // Liens de la page, en adresses complètes (sans ancre), pour vérifier qu'ils mènent quelque part
+  links: { internal: string[]; external: string[] }
 }
 
 type Tag = { name: string; attrs: Record<string, string>; start: number; end: number }
@@ -185,6 +193,88 @@ function collectTypes(value: unknown, types: Set<string>, depth = 0): void {
   if (record['@graph']) collectTypes(record['@graph'], types, depth + 1)
 }
 
+// Briques d'une autre époque : bibliothèques et modules que plus aucun site récent n'embarque.
+// Lu dans le code source avec ses commentaires (les commentaires conditionnels pour Internet Explorer en sont).
+const DATED_MARKERS: [RegExp, string][] = [
+  [/revslider|themepunch\.revolution/, 'Revolution Slider (carrousel animé)'],
+  [/layerslider/, 'LayerSlider (carrousel animé)'],
+  [/\.swf["'?]|swfobject|application\/x-shockwave-flash/, 'Flash'],
+  [/<!--\[if (lt |lte )?ie|html5shiv|respond\.min\.js/, 'Code prévu pour Internet Explorer'],
+  [/cufon/, 'Cufón (polices remplacées par des images)'],
+  [/mootools|prototype\.js|scriptaculous/, 'MooTools ou Prototype'],
+  [/<(marquee|blink|frameset|center)[\s>]|<font\s/, 'Balises HTML abandonnées (<font>, <center>…)'],
+]
+
+const version = (match: RegExpExecArray) => match.slice(1, 4).filter(Boolean).map(Number)
+const isOlder = (a: number[], b: number[]) => {
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) < (b[i] ?? 0)
+  }
+  return false
+}
+
+// Version la plus récente trouvée pour un motif (plusieurs copies d'une bibliothèque peuvent coexister)
+function newestVersion(source: string, patterns: RegExp[]): number[] | null {
+  let newest: number[] | null = null
+  for (const pattern of patterns) {
+    const global = new RegExp(pattern.source, 'g')
+    let match: RegExpExecArray | null
+    let seen = 0
+    while ((match = global.exec(source)) && seen++ < 50) {
+      const found = version(match)
+      if (!newest || isOlder(newest, found)) newest = found
+    }
+  }
+  return newest
+}
+
+function detectDatedTech(raw: string, generator: string | null): string[] {
+  const source = raw.slice(0, 600_000).toLowerCase()
+  const found: string[] = []
+
+  const jquery = newestVersion(source, [
+    /jquery[.-](\d)\.(\d{1,2})(?:\.(\d{1,2}))?(?:\.min|\.slim)*\.js/,
+    /jquery(?:\.min)?\.js\?ver=(\d)\.(\d{1,2})(?:\.(\d{1,2}))?/,
+    /libs\/jquery\/(\d)\.(\d{1,2})(?:\.(\d{1,2}))?\//,
+  ])
+  if (jquery && jquery[0] < 3) found.push(`jQuery ${jquery.join('.')} (bibliothèque JavaScript ancienne)`)
+
+  const bootstrap = newestVersion(source, [
+    /bootstrap(?:\.min)?\.(?:css|js)\?ver=(\d)\.(\d{1,2})(?:\.(\d{1,2}))?/,
+    /bootstrap\/(\d)\.(\d{1,2})\.(\d{1,2})\//,
+  ])
+  if (bootstrap && bootstrap[0] < 4) found.push(`Bootstrap ${bootstrap.join('.')}`)
+
+  // Version de WordPress : balise generator, sinon le numéro accroché aux fichiers du cœur (hors jQuery)
+  if (source.includes('/wp-includes/') || (generator ?? '').toLowerCase().startsWith('wordpress')) {
+    const fromGenerator = /wordpress\s+(\d)\.(\d{1,2})(?:\.(\d{1,2}))?/i.exec(generator ?? '')
+    const wordpress = fromGenerator ? version(fromGenerator)
+      : newestVersion(source, [/\/wp-includes\/(?:css|js\/(?!jquery))[^"'\s?]{1,120}\?ver=(\d)\.(\d{1,2})(?:\.(\d{1,2}))?/])
+    if (wordpress && wordpress[0] < 6) found.push(`WordPress ${wordpress.join('.')}`)
+  }
+
+  for (const [pattern, label] of DATED_MARKERS) if (pattern.test(source)) found.push(label)
+  return found
+}
+
+// « © 2015 », « &copy; 2012-2019 », « Copyright 2018 » : l'année la plus récente, entre 1995 et l'an prochain
+function findCopyrightYear(text: string): number | null {
+  const pattern = /(?:©|\(c\)|copyright)[^\d<]{0,40}?((?:19|20)\d{2})(?:\s{0,3}[-–—\/à]\s{0,3}((?:19|20)\d{2}))?/gi
+  const maxYear = new Date().getFullYear() + 1
+  let newest: number | null = null
+  let match: RegExpExecArray | null
+  let seen = 0
+  while ((match = pattern.exec(text)) && seen++ < 20) {
+    for (const value of [match[1], match[2]]) {
+      const year = value ? Number(value) : NaN
+      if (year >= 1995 && year <= maxYear && (newest === null || year > newest)) newest = year
+    }
+  }
+  return newest
+}
+
+const LEGAL_PATTERN = /mentions?[\s_-]*l[ée]gales?|informations?[\s_-]*l[ée]gales?|legal[\s_-]*notice|impressum/i
+
 // Outil qui a construit le site : marqueurs propres à chacun (un simple mot « WordPress » dans un texte ne suffit pas)
 function detectCms(html: string, generator: string | null): string | null {
   const gen = (generator ?? '').toLowerCase()
@@ -202,7 +292,7 @@ function detectCms(html: string, generator: string | null): string | null {
   return generator ? generator.split(/[\s;]/)[0].slice(0, 30) : null
 }
 
-export function parseHtml(raw: string): HtmlSignals {
+export function parseHtml(raw: string, pageUrl?: string): HtmlSignals {
   const withoutComments = stripComments(raw)
   const lowerRaw = withoutComments.toLowerCase()
 
@@ -231,6 +321,29 @@ export function parseHtml(raw: string): HtmlSignals {
     lang: null, title: null, metaDescription: null, viewport: null, zoomBlocked: false, noindex: false, h1: [],
     wordCount: 0, images: 0, imagesWithoutAlt: 0, structuredData: [], hasMicrodata: false, telLinks: 0,
     mailtoLinks: 0, whatsappLinks: 0, contactPageLink: false, forms: 0, bookingEmbeds: 0, ctas: [], cms: null,
+    copyrightYear: null, datedTech: [], legalNotice: false, links: { internal: [], external: [] },
+  }
+  let base: URL | null = null
+  try {
+    base = pageUrl ? new URL(pageUrl) : null
+  } catch {}
+  const host = base?.hostname.replace(/^www\./, '')
+  const internalLinks = new Set<string>()
+  const externalLinks = new Set<string>()
+  // Lien http(s) de la page, rangé selon qu'il reste sur le site ou non
+  const addLink = (href: string) => {
+    if (!base || !href || /^(#|javascript:|mailto:|tel:|data:|sms:)/i.test(href)) return
+    let url: URL
+    try {
+      url = new URL(href, base)
+    } catch {
+      return
+    }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return
+    url.hash = ''
+    const internal = url.hostname.replace(/^www\./, '') === host
+    const bucket = internal ? internalLinks : externalLinks
+    if (bucket.size < (internal ? 60 : 30) && url.href !== base.href) bucket.add(url.href)
   }
   let generator: string | null = null
   const ctas = new Set<string>()
@@ -291,6 +404,8 @@ export function parseHtml(raw: string): HtmlSignals {
         else if (href.startsWith('mailto:')) signals.mailtoLinks++
         else if (/wa\.me\/|api\.whatsapp\.com|whatsapp:\/\//.test(href)) signals.whatsappLinks++
         if (/contact|devis|rendez-vous|reserv/.test(href)) signals.contactPageLink = true
+        if (LEGAL_PATTERN.test(href)) signals.legalNotice = true
+        addLink((attrs.href ?? '').trim())
         addCta(() => innerText(html, lower, tag, 300) || attrs['aria-label'] || attrs.title || '')
         break
       }
@@ -317,6 +432,11 @@ export function parseHtml(raw: string): HtmlSignals {
   const body = bodyStart === -1 ? html : html.slice(bodyStart)
   const text = decodeEntities(stripTags(body))
   signals.wordCount = text.split(/\s+/).filter((word) => /\p{L}/u.test(word)).length
+  const shortText = text.slice(0, 300_000)
+  if (!signals.legalNotice && LEGAL_PATTERN.test(shortText)) signals.legalNotice = true
+  signals.copyrightYear = findCopyrightYear(shortText)
+  signals.datedTech = detectDatedTech(raw, generator)
+  signals.links = { internal: [...internalLinks], external: [...externalLinks] }
 
   signals.structuredData = [...structured].slice(0, 8)
   signals.ctas = [...ctas]

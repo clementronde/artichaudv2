@@ -221,8 +221,12 @@ export const analyseSeo: LandingSeoBlock[] = [
   {
     type: "cards",
     label: "Ce que l'analyse mesure",
-    title: "Quatre questions sur votre site",
+    title: "Cinq questions sur votre site",
     items: [
+      {
+        title: "Donne-t-il envie ?",
+        text: "Une IA (Claude, d'Anthropic) regarde le premier écran de votre page, sur téléphone et sur ordinateur, et le note selon une grille fixe : modernité, clarté du message, lisibilité, mise en page, finition, appel à l'action. L'outil repère aussi les signes d'un site laissé à l'abandon : année du bas de page, technique dépassée, liens cassés, mentions légales absentes.",
+      },
       {
         title: "Est-il rapide sur téléphone ?",
         text: "Google PageSpeed Insights charge votre page sur un téléphone simulé et lui donne son score Lighthouse. Quand votre site a assez de visites, on ajoute les Core Web Vitals mesurés chez vos vrais visiteurs.",
@@ -233,7 +237,7 @@ export const analyseSeo: LandingSeoBlock[] = [
       },
       {
         title: "Se lit-il bien sur mobile ?",
-        text: "Affichage réglé pour les petits écrans, zoom autorisé, contraste des textes et taille des boutons, testés par Lighthouse. L'outil ne juge pas l'esthétique : seulement ce qui se mesure.",
+        text: "Affichage réglé pour les petits écrans, zoom autorisé, contraste des textes et taille des boutons, testés par Lighthouse.",
       },
       {
         title: "Peut-on vous contacter facilement ?",
@@ -247,7 +251,7 @@ export const analyseSeo: LandingSeoBlock[] = [
     title: "Comment lire votre bilan",
     paragraphs: [
       "Chaque partie est notée sur 100, avec les paliers de Lighthouse, l'outil de Google : de 90 à 100 c'est bon, de 50 à 89 c'est à améliorer, sous 50 c'est faible.",
-      "La note globale combine les quatre : la rapidité compte pour 30 %, la visibilité sur Google et la prise de contact pour 25 % chacune, le confort sur mobile pour 20 %. Un point bloquant (page exclue de Google, site sans HTTPS, page non adaptée aux téléphones, aucun moyen de vous contacter) empêche le meilleur verdict, même avec une bonne note.",
+      "La note globale combine les cinq : le design et la finition comptent pour 25 %, la rapidité, la visibilité sur Google et la prise de contact pour 20 % chacune, le confort sur mobile pour 15 %. Un point bloquant (page exclue de Google, site sans HTTPS, page non adaptée aux téléphones, aucun moyen de vous contacter, design jugé très daté) empêche le meilleur verdict, même avec une bonne note.",
       "Les recommandations sont classées par priorité, et chacune indique la formule qui la règle.",
     ],
   },
@@ -256,7 +260,8 @@ export const analyseSeo: LandingSeoBlock[] = [
     label: "Les limites",
     title: "Ce que l'outil ne fait pas",
     paragraphs: [
-      "Il ne dit pas si votre site est beau : un robot ne sait pas en juger. Il mesure l'affichage sur mobile, les contrastes, la taille des boutons et la vitesse.",
+      "L'avis sur le design est celui d'une IA, à partir du premier écran : un regard extérieur et argumenté, pas un verdict définitif. On le reprend volontiers avec vous, de vive voix.",
+      "Il vérifie un échantillon des liens de la page (25 vers votre site, 10 vers d'autres sites), pas l'ensemble de votre site.",
       "Il analyse une seule page, celle dont vous donnez l'adresse, au moment de l'analyse. Pour un regard sur l'ensemble de votre site et de votre activité, l'appel découverte de 30 minutes est gratuit.",
     ],
   },
@@ -271,7 +276,11 @@ export const analyseSeo: LandingSeoBlock[] = [
       },
       {
         q: "Gardez-vous l'adresse de mon site ou le bilan ?",
-        a: "Non. Le bilan s'affiche dans votre navigateur et disparaît quand vous quittez la page. L'adresse est transmise à Google PageSpeed Insights, qui mesure la vitesse. Elle ne nous parvient que si vous remplissez le formulaire de rappel.",
+        a: "Non. Le bilan s'affiche dans votre navigateur et disparaît quand vous quittez la page. L'adresse est transmise à Google PageSpeed Insights, qui mesure la vitesse, et les captures de votre page à Anthropic, dont l'IA Claude donne l'avis sur le design. Elle ne nous parvient que si vous remplissez le formulaire de rappel.",
+      },
+      {
+        q: "Comment l'IA juge-t-elle le design ?",
+        a: "Elle regarde les captures du premier écran, sur téléphone et sur ordinateur, avec une grille fixe et la même échelle pour tous les sites : modernité, clarté du message, lisibilité, mise en page, finition, appel à l'action. Sa consigne est d'être juste : un site simple mais soigné obtient une bonne note.",
       },
       {
         q: "Pourquoi ma note change-t-elle d'une analyse à l'autre ?",

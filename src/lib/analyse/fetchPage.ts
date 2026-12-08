@@ -35,16 +35,16 @@ export type FetchedPage = {
   robotsHeader: string
 }
 
-function requestOnce(url: URL, signal: AbortSignal): Promise<IncomingMessage> {
+function requestOnce(url: URL, signal: AbortSignal, method: 'GET' | 'HEAD' = 'GET'): Promise<IncomingMessage> {
   return new Promise((resolve, reject) => {
     const client = url.protocol === 'https:' ? https : http
     const request = client.request(
       url,
       {
-        method: 'GET',
+        method,
         headers: {
           'User-Agent': USER_AGENT,
-          Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1',
+          Accept: method === 'GET' ? 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1' : '*/*',
           'Accept-Language': 'fr-FR,fr;q=0.9,en;q=0.5',
           'Accept-Encoding': 'gzip, deflate, br',
         },
@@ -172,6 +172,48 @@ export async function fetchPage(start: URL): Promise<FetchedPage> {
     throw new FetchPageError('TOO_MANY_REDIRECTS')
   } catch (error) {
     throw toFetchError(error, controller.signal)
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+export type ProbeResult = { status: number } | { error: FetchErrorCode }
+
+const PROBE_TIMEOUT_MS = 6_000
+
+// Vérifie qu'un lien mène quelque part, sans lire la page : en-têtes seulement (HEAD, ou GET coupé dès la réponse).
+// Mêmes verrous que fetchPage : adresse vérifiée à chaque connexion, redirections revérifiées.
+export async function probeUrl(start: URL): Promise<ProbeResult> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS)
+  let current = start
+  let method: 'HEAD' | 'GET' = 'HEAD'
+  try {
+    assertAllowedUrl(current)
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      const response = await requestOnce(current, controller.signal, method)
+      const status = response.statusCode ?? 0
+      const location = response.headers.location
+      response.destroy()
+      if (REDIRECT_STATUSES.has(status) && location) {
+        const next = new URL(location, current)
+        next.hash = ''
+        assertAllowedUrl(next)
+        current = next
+        continue
+      }
+      // Des serveurs répondent mal à HEAD : une erreur est confirmée en GET avant d'être retenue
+      if (method === 'HEAD' && status >= 400) {
+        method = 'GET'
+        hop--
+        continue
+      }
+      return { status }
+    }
+    return { error: 'TOO_MANY_REDIRECTS' }
+  } catch (error) {
+    const failure = toFetchError(error, controller.signal)
+    return { error: failure instanceof FetchPageError ? failure.code : 'BLOCKED' }
   } finally {
     clearTimeout(timer)
   }

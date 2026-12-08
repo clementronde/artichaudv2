@@ -9,8 +9,8 @@ import { OG_IMAGE_URL, SITE_NAME, SITE_URL, pageTitle } from "@/lib/seo";
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-dm-sans", display: "swap" });
 
 const url = `${SITE_URL}/analyse-site-internet-gratuite`;
-const title = "Analyse gratuite de site internet : vitesse, SEO, mobile";
-const description = "Analysez gratuitement votre site : vitesse sur mobile, visibilité sur Google, lisibilité et prise de contact. Un bilan en français clair et des conseils concrets.";
+const title = "Analyse gratuite de site internet : design, vitesse, SEO";
+const description = "Analysez gratuitement votre site : design, vitesse sur mobile, visibilité sur Google, liens cassés et prise de contact. Un bilan en français clair et des conseils concrets.";
 
 export const metadata: Metadata = {
   title: pageTitle(title),
@@ -42,7 +42,7 @@ const appSchema = {
   "@id": `${url}#outil`,
   name: "Analyse gratuite de site internet",
   url,
-  description: "Bilan gratuit d'un site internet : vitesse sur mobile (Google PageSpeed Insights), visibilité sur Google, confort de lecture sur mobile et prise de contact, avec des recommandations classées par priorité.",
+  description: "Bilan gratuit d'un site internet : avis sur le design, vitesse sur mobile (Google PageSpeed Insights), visibilité sur Google, confort de lecture sur mobile, liens et prise de contact, avec des recommandations classées par priorité.",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Navigateur web",
   inLanguage: "fr",

@@ -560,12 +560,12 @@ export const analyse: MetierContent = {
   badges: [
     [
       { label: "Gratuit", dot: "bg-[#f70046]", icon: "price" },
-      { label: "Vitesse et Google", dot: "bg-[#30041b]", icon: "ai" },
+      { label: "Design, vitesse, Google", dot: "bg-[#30041b]", icon: "ai" },
       { label: "Moins de 2 minutes", dot: "bg-[#b50f66]", icon: "time" },
     ],
     [{ label: "Conseils concrets", dot: "bg-[#f70046]", icon: "quote" }],
   ],
-  constat: "Un site peut être en ligne et ne rien rapporter : trop lent sur téléphone, introuvable sur Google ou sans moyen simple de vous contacter. Le bilan vous dit lequel de ces freins touche le vôtre, en clair.",
+  constat: "Un site peut être en ligne et ne rien rapporter : daté, trop lent sur téléphone, introuvable sur Google ou sans moyen simple de vous contacter. Le bilan vous dit lequel de ces freins touche le vôtre, en clair.",
   stats: [
     { value: 53, prefix: "", text: "des visites sur mobile risquent d'être abandonnées quand une page met plus de 3 secondes à charger.", source: "Google, The Need for Mobile Speed, 2016" },
     { value: 43, prefix: "", text: "des sites seulement ont de bons Core Web Vitals sur mobile, les signaux de vitesse de Google.", source: "HTTP Archive, Web Almanac 2024" },
@@ -580,7 +580,7 @@ export const analyse: MetierContent = {
     items: [
       {
         title: "L'analyse",
-        text: "Vous lancez l'analyse ici, gratuitement : vitesse sur mobile, visibilité sur Google, confort de lecture et prise de contact.",
+        text: "Vous lancez l'analyse ici, gratuitement : design, vitesse sur mobile, visibilité sur Google, confort de lecture et prise de contact.",
       },
       {
         title: "L'appel découverte",

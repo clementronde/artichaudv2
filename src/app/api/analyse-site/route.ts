@@ -3,15 +3,18 @@ import { AnalyseUrlError, assertPublicHost, normalizeUrl } from '@/lib/analyse/s
 import { fetchPage, FetchPageError, type FetchedPage } from '@/lib/analyse/fetchPage'
 import { parseHtml, type HtmlSignals } from '@/lib/analyse/html'
 import { runPageSpeed, PageSpeedError, type PageSpeedData } from '@/lib/analyse/pagespeed'
+import { checkLinks, type LinkReport } from '@/lib/analyse/links'
+import { reviewDesign } from '@/lib/analyse/design'
 import { buildReport } from '@/lib/analyse/report'
 import { enter, leave, takeSlot, verifyTurnstile } from '@/lib/analyse/guard'
 
 // Analyse gratuite d'un site (landing /analyse-site-internet-gratuite).
 // Rien n'est conservé : ni l'adresse analysée, ni le bilan, ni l'IP (seulement une empreinte en mémoire, pour la limite).
-// Aucune trace de l'adresse dans les journaux non plus.
+// Aucune trace de l'adresse dans les journaux non plus. L'adresse part chez Google (PageSpeed), les captures chez Anthropic (avis design).
 
-// Lecture de la page (12 s au plus, 24 s avec le repli en http) puis mesure Google (50 s au plus)
-export const maxDuration = 90
+// Lecture de la page (12 s au plus, 24 s avec le repli en http), puis mesures Google mobile et ordinateur en parallèle
+// avec la vérification des liens (50 s au plus), puis avis sur le design (45 s au plus, une nouvelle tentative)
+export const maxDuration = 180
 
 const MAX_BODY = 4096
 
@@ -28,6 +31,11 @@ const FETCH_NOTES: Record<string, string> = {
   TLS: 'Notre outil n’a pas pu vérifier la connexion sécurisée (HTTPS) de votre site.',
   TOO_MANY_REDIRECTS: 'Votre page redirige trop de fois de suite.',
   UNREADABLE: 'Votre site a renvoyé une page illisible.',
+}
+
+const DESIGN_NOTES: Record<string, string> = {
+  NO_SCREENSHOT: 'Google n’a pas fourni de capture de votre page : le design n’a pas pu être regardé, la note Design repose sur les vérifications de finition.',
+  UNAVAILABLE: 'L’avis sur le design n’est pas disponible pour le moment : la note Design repose sur les vérifications de finition.',
 }
 
 const PSI_NOTES: Record<string, string> = {
@@ -124,7 +132,7 @@ export async function POST(request: NextRequest) {
       if (page.status >= 400) notes.push(`Votre site a répondu à notre outil par une erreur ${page.status} : le contenu et la prise de contact n’ont pas pu être lus.`)
       else if (!page.isHtml) notes.push('Cette adresse ne renvoie pas une page web : le contenu et la prise de contact n’ont pas pu être lus.')
       else {
-        html = parseHtml(page.html)
+        html = parseHtml(page.html, page.finalUrl)
         if (page.truncated) notes.push('Votre page est très lourde : notre outil n’en a lu que le début.')
       }
     } else if (fetchCode) {
@@ -135,12 +143,19 @@ export async function POST(request: NextRequest) {
     const target = page && page.status < 400 ? page.finalUrl : url.href
     let psi: PageSpeedData | null = null
     let psiCode: string | null = null
-    try {
-      psi = await runPageSpeed(target)
-    } catch (error) {
-      psiCode = error instanceof PageSpeedError ? error.code : 'FAILED'
+    // Mobile pour le bilan, ordinateur pour la capture du design, liens de la page : les trois en même temps
+    const [mobile, desktop, linkCheck] = await Promise.allSettled([
+      runPageSpeed(target),
+      runPageSpeed(target, 'DESKTOP'),
+      html ? checkLinks(html.links) : Promise.resolve(null),
+    ])
+    if (mobile.status === 'fulfilled') psi = mobile.value
+    else {
+      psiCode = mobile.reason instanceof PageSpeedError ? mobile.reason.code : 'FAILED'
       notes.push(PSI_NOTES[psiCode] ?? PSI_NOTES.FAILED)
     }
+    const desktopScreenshot = desktop.status === 'fulfilled' ? desktop.value.screenshot : null
+    const links: LinkReport | null = linkCheck.status === 'fulfilled' ? linkCheck.value : null
 
     if (!html && !psi) {
       // Ni notre outil ni Google n'ont pu ouvrir la page : c'est en soi le constat
@@ -150,6 +165,10 @@ export async function POST(request: NextRequest) {
     }
 
     const finalUrl = page?.finalUrl ?? psi?.finalUrl ?? url.href
+    const host = new URL(finalUrl).hostname.replace(/^www\./, '')
+    const designResult = await reviewDesign(host, psi?.screenshot ?? null, desktopScreenshot)
+    const design = 'review' in designResult ? designResult.review : null
+    if ('error' in designResult) notes.push(DESIGN_NOTES[designResult.error === 'NO_SCREENSHOT' ? 'NO_SCREENSHOT' : 'UNAVAILABLE'])
     // Certificat refusé par notre outil mais page ouverte en HTTPS par le Chrome de Google : pas d'alerte pour le visiteur
     const tlsError = fetchCode === 'TLS' && !psi?.finalUrl?.startsWith('https:')
     const report = buildReport({
@@ -159,6 +178,9 @@ export async function POST(request: NextRequest) {
       html,
       robotsHeader: page?.robotsHeader ?? '',
       psi,
+      desktopScreenshot,
+      design,
+      links,
       notes,
     })
     return json(report)
