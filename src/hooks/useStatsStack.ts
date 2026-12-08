@@ -27,12 +27,17 @@ export function useStatsStack(scope: RefObject<HTMLElement | null>) {
       // Le bloc colle à `top` (variante CSS) ; il se décolle quand le bas de la section atteint son bas
       const pinTop = () => parseFloat(getComputedStyle(pin).top) || 0
 
-      // Texte du constat : les mots passent d'estompés à pleins en suivant le scroll (comme l'intro de la home)
+      // Texte du constat : les mots passent d'estompés à pleins en suivant le scroll (comme l'intro de la home).
+      // - On anime la couleur, pas l'opacité : des mots en ligne semi-transparents se chevauchent au bord des lettres
+      //   et laissent des filets plus foncés pendant l'animation.
+      // - Le déclencheur est la section, qui défile normalement : les mots sont dans le bloc collé (sticky), et leur
+      //   position mesurée pendant qu'il est collé fausse le départ (le texte s'éteint puis se rallume).
+      // - L'état de départ est aussi posé en CSS (motion-safe) : pas de texte plein avant le chargement du script.
       gsap.fromTo('[data-stack-word]',
-        { opacity: 0.12 },
+        { color: "rgba(48, 4, 27, 0.15)" },
         {
-          opacity: 1, stagger: 0.05, ease: "power2.out",
-          scrollTrigger: { trigger: '[data-stack-word]', start: "top 80%", endTrigger: section, end: () => `top+=300 ${pinTop()}px`, scrub: 0.5, invalidateOnRefresh: true },
+          color: "rgba(48, 4, 27, 1)", stagger: 0.05, ease: "power2.out",
+          scrollTrigger: { trigger: section, start: "top 80%", end: () => `top+=300 ${pinTop()}px`, scrub: 0.5, invalidateOnRefresh: true },
         }
       )
 

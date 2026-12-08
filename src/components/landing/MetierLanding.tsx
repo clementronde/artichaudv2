@@ -415,7 +415,7 @@ export default function MetierLanding({ content, children, heroAction, afterHero
               <p className="mb-4 text-[16px] md:absolute md:left-0 md:top-[20px] md:mb-0">Le constat</p>
               <p className="max-w-[1423px] text-[28px] md:text-[45px] leading-[1.4] md:indent-[362px]">
                 {content.constat.split(" ").map((word, i) => (
-                  <span key={i} data-stack-word>{word} </span>
+                  <span key={i} data-stack-word className="motion-safe:text-[#30041b]/15">{word} </span>
                 ))}
               </p>
             </div>
