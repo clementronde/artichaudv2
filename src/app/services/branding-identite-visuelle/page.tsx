@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BrandingIdentiteVisuelleClient from "./BrandingIdentiteVisuelleClient";
 import RelatedLinks from "@/components/seo/RelatedLinks";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 import { relatedLinkGroups } from "@/components/seo/relatedLinksData";
 import { OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
 
@@ -46,6 +47,12 @@ export const metadata: Metadata = {
 export default function BrandingIdentiteVisuellePage() {
   return (
     <>
+      <ServiceJsonLd
+        path="/services/branding-identite-visuelle"
+        name="Branding et identité visuelle"
+        serviceType="Branding"
+        description="Création d'identité visuelle : logo, charte graphique, typographies et stratégie de marque."
+      />
       <BrandingIdentiteVisuelleClient />
       <RelatedLinks
         title="Faire vivre l’identité sur tous les supports"

@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
     return [
       // Page de l'offre Flash retirée : remplacée par la landing générale « site en 7 jours »
       { source: '/offre/site-flash', destination: '/creation-site-internet-7-jours', permanent: true },
+      // Ancienne page « tissu économique de Boulogne » (statistiques de la ville, aucune conversion) : renvoyée vers la landing Boulogne
+      { source: '/boulogne-billancourt', destination: '/creation-site-internet-boulogne-billancourt', permanent: true },
     ]
   },
   async headers() {

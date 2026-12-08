@@ -6,7 +6,7 @@ import VilleSeo, { villeFaq } from "@/components/landing/VilleSeo";
 import { villeLanding } from "@/components/landing/metiers";
 import BreadcrumbsJsonLd from "@/components/seo/BreadcrumbsJsonLd";
 import { villeBySlug, villes } from "@/data/villes";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { OG_IMAGE_URL, SITE_NAME, SITE_URL, pageTitle } from "@/lib/seo";
 
 const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-dm-sans", display: "swap" });
 
@@ -21,13 +21,21 @@ const url = (slug: string) => `${SITE_URL}/creation-site-internet/${slug}`;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ville = villeBySlug((await params).ville);
   if (!ville) return {};
-  const title = `Création de site internet ${ville.in}, prêt en 7 jours`;
-  const description = `Création de site internet ${ville.in} (${ville.postalCode}) pour artisans, commerçants et TPE : design sur mesure dès 1 500 €, en ligne en 7 jours, référencé sur Google et les IA.`;
+  const title = `Création de site internet ${ville.in} en 7 jours`;
+  const description = `Création de site internet ${ville.in} (${ville.postalCode}) pour artisans, commerçants et TPE : sur mesure dès 1 500 €, en ligne en 7 jours, visible sur Google et les IA.`;
   return {
-    title,
+    title: pageTitle(title),
     description,
     alternates: { canonical: url(ville.slug) },
-    openGraph: { title, description, url: url(ville.slug), siteName: SITE_NAME, locale: "fr_FR", type: "website" },
+    openGraph: {
+      title,
+      description,
+      url: url(ville.slug),
+      siteName: SITE_NAME,
+      locale: "fr_FR",
+      type: "website",
+      images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: title }],
+    },
   };
 }
 

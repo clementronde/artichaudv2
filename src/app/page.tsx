@@ -51,8 +51,23 @@ export default async function Home() {
   // getAllPosts retourne maintenant directement le format attendu (sans .meta)
   const posts = getAllPosts();
 
+  // Nom du site affiché par Google au-dessus de l'URL dans les résultats
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: SITE_URL,
+    name: SITE_NAME,
+    alternateName: ["Artichaud", "artichaud-studio.fr"],
+    inLanguage: "fr-FR",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+
   // 2. On envoie les données directement au Client Component
   return (
-    <HomeClient posts={posts} />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+      <HomeClient posts={posts} />
+    </>
   );
 }

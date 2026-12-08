@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import BoulogneClient from "./BoulogneClient";
-import RelatedLinks from "@/components/seo/RelatedLinks";
-import { relatedLinkGroups } from "@/components/seo/relatedLinksData";
-import { SITE_URL } from "@/lib/seo";
+import { DM_Sans } from "next/font/google";
+import MetierLanding from "@/components/landing/MetierLanding";
+import BoulogneSeo from "@/components/landing/BoulogneSeo";
+import { boulogne } from "@/components/landing/metiers";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
+
+const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Création site internet Boulogne-Billancourt (92)",
-  description: "Agence web basée à Boulogne-Billancourt. Site vitrine, refonte et SEO local pour TPE, PME et indépendants du 92. Devis gratuit et sans engagement.",
+  description: "Site sur mesure pour les entreprises de Boulogne-Billancourt et du 92 : prix fixe dès 1 500 €, en ligne en 7 jours. Studio web à distance, devis gratuit.",
   keywords: [
     "création site internet Boulogne-Billancourt",
     "agence web Boulogne-Billancourt",
@@ -21,7 +24,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Création de site internet Boulogne-Billancourt | Artichaud Studio",
-    description: "Agence web à Boulogne-Billancourt pour sites vitrines, refontes, SEO local et design sur mesure.",
+    description: "Site sur mesure pour les entreprises de Boulogne-Billancourt et du 92 : prix fixe dès 1 500 €, en ligne en 7 jours ouvrés.",
     url: `${SITE_URL}/creation-site-internet-boulogne-billancourt`,
     siteName: "Artichaud Studio",
     locale: "fr_FR",
@@ -30,67 +33,32 @@ export const metadata: Metadata = {
   },
 };
 
-const localBusinessSchema = {
+// Le studio n'est plus à Boulogne (siège à La Baule-Escoublac) : un Service avec la ville en zone desservie,
+// rattaché à l'organisation de JsonLD.tsx, plutôt qu'un LocalBusiness avec une adresse sur place.
+const serviceSchema = {
   "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "ProfessionalService"],
-  "name": "Artichaud Studio",
-  "description": "Agence web à Boulogne-Billancourt. Création de sites vitrines, refontes, SEO local et design sur mesure pour TPE, PME et indépendants du 92.",
+  "@type": "Service",
+  "@id": `${SITE_URL}/creation-site-internet-boulogne-billancourt#service`,
+  "name": "Création de site internet à Boulogne-Billancourt",
+  "serviceType": "Création de site internet",
+  "description": "Site internet sur mesure pour les TPE, PME et indépendants de Boulogne-Billancourt et du 92, à prix fixe et en ligne en 7 jours ouvrés. Studio web à distance.",
   "url": `${SITE_URL}/creation-site-internet-boulogne-billancourt`,
-  "telephone": "+33766489982",
-  "email": "hello@artichaud-studio.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "18 rue d'Aguesseau",
-    "addressLocality": "Boulogne-Billancourt",
-    "addressRegion": "Île-de-France",
-    "postalCode": "92100",
-    "addressCountry": "FR"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "48.8396",
-    "longitude": "2.2400"
-  },
+  "provider": { "@id": `${SITE_URL}/#organization`, "name": SITE_NAME },
   "areaServed": [
     { "@type": "City", "name": "Boulogne-Billancourt" },
-    { "@type": "AdministrativeArea", "name": "Hauts-de-Seine" },
-    { "@type": "City", "name": "Paris" }
+    { "@type": "AdministrativeArea", "name": "Hauts-de-Seine" }
   ],
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Création de site internet Boulogne-Billancourt",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Création de site vitrine",
-          "description": "Site vitrine professionnel pour artisans, commerçants et PME à Boulogne-Billancourt."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Création de site WordPress",
-          "description": "Site WordPress sur mesure, facile à gérer en autonomie."
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Création de site Webflow",
-          "description": "Site Webflow performant avec un design unique et sans code."
-        }
-      }
-    ]
-  }
+  "availableLanguage": "fr",
+  "offers": [
+    { "@type": "Offer", "name": "Site web", "price": "1500", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Pack complet (identité et site)", "price": "2000", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Identité graphique", "price": "1000", "priceCurrency": "EUR" }
+  ]
 };
 
 // Note SEO : pas de schema FAQPage émis — restreint par Google aux sites
 // gouvernementaux/santé depuis août 2023, aucun rich snippet possible ici.
-// Le contenu FAQ visible reste inchangé plus bas dans BoulogneClient.
+// La FAQ visible est dans BoulogneSeo.
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -101,22 +69,21 @@ const breadcrumbSchema = {
   ]
 }
 
+// Landing de conversion (même gabarit que les landings métier et villes) : formulaire, formules et rappel
 export default function Page() {
   return (
-    <>
+    <div className={dmSans.variable}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <BoulogneClient />
-      <RelatedLinks
-        title="Compléter votre projet web à Boulogne"
-        links={relatedLinkGroups.localSite}
-      />
-    </>
+      <MetierLanding content={boulogne}>
+        <BoulogneSeo />
+      </MetierLanding>
+    </div>
   );
 }

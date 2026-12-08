@@ -5,7 +5,7 @@ import type { Ville } from "@/data/villes";
 // Fichier placé dans components pour que Tailwind voie les classes qu'il contient (pastilles, grille des spécialités)
 
 // Pages servies par MetierLanding : le menu du site y est masqué (Navbarv2) au profit du menu réduit de la landing
-export const LANDING_PATHS = ["/creation-site-internet-restaurant", "/creation-site-internet-artisan", "/creation-site-internet-7-jours"];
+export const LANDING_PATHS = ["/creation-site-internet-restaurant", "/creation-site-internet-artisan", "/creation-site-internet-7-jours", "/creation-site-internet-boulogne-billancourt"];
 // Landings locales (/creation-site-internet/saint-nazaire…) : même menu réduit ; le hub /creation-site-internet garde le menu du site
 const VILLE_LANDING_PREFIX = "/creation-site-internet/";
 
@@ -412,6 +412,25 @@ export const express: MetierContent = {
   commander: {
     title: "Votre site internet prêt en 7 jours",
     text: "Parlez-nous de votre activité : on vous rappelle pour un appel découverte de 30 minutes, gratuit et sans engagement.",
+  },
+};
+
+// Landing Boulogne-Billancourt : la landing « site en 7 jours », recentrée sur la ville. Le studio n'y est plus
+// (siège à La Baule-Escoublac) : la page vise les entreprises de Boulogne sans affirmer d'adresse sur place.
+export const boulogne: MetierContent = {
+  ...express,
+  whatsappLabel: "offre site internet à Boulogne-Billancourt",
+  form: { ...express.form, slug: "site-7-jours-boulogne-billancourt" },
+  hero: { ...express.hero, title: "Création de site internet à Boulogne-Billancourt en 7 jours" },
+  constat: "À Boulogne comme ailleurs, vos clients vous cherchent sur leur téléphone avant de vous contacter. Votre site est votre première impression : il doit présenter votre activité, inspirer confiance et donner envie de vous appeler.",
+  specialites: express.specialites.map((item) =>
+    item.title === "Visible sur Google & les IA"
+      ? { ...item, text: "Référencement local, fiche Google soignée, site rapide : vous sortez quand on cherche votre métier à Boulogne, sur Google comme sur ChatGPT." }
+      : item,
+  ),
+  commander: {
+    title: "Votre site à Boulogne-Billancourt prêt en 7 jours",
+    text: "Parlez-nous de votre activité à Boulogne : on vous rappelle pour un appel découverte de 30 minutes, gratuit et sans engagement.",
   },
 };
 
