@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import type { Formule } from '@/components/landing/metiers'
-import type { AnalyseError, AnalyseReport, Band, Check, CheckStatus, OfferChoice, PillarId } from '@/lib/analyse/types'
+import type { AnalyseError, AnalyseReport, Band, Check, CheckStatus, DesignReview, OfferChoice, PillarId } from '@/lib/analyse/types'
 
 // Bilan de l'outil d'analyse, affiché sous le hero : chargement, erreur ou résultat.
 // Même palette et mêmes cartes que MetierLanding (bordeaux #30041b, rose #f70046, gris #f2f2f2).
@@ -29,6 +29,7 @@ const PRIORITY_LABEL = { 1: 'Urgent', 2: 'Important', 3: 'Bonus' } as const
 // Pastilles posées sur le fond bordeaux des priorités
 const PRIORITY_CLASS = { 1: 'bg-[#f70046] text-white', 2: 'bg-white text-[#30041b]', 3: 'border border-white/40 text-white' } as const
 const PILLAR_HINT: Record<PillarId, string> = {
+  design: 'Apparence, liens, finition',
   speed: 'Score Lighthouse sur mobile',
   seo: 'Titre, textes, images, indexation',
   mobile: 'Affichage, contrastes, boutons',
@@ -113,8 +114,9 @@ const CheckRow = ({ check }: { check: Check }) => {
 const STEPS = [
   { at: 0, label: 'Ouverture de votre page' },
   { at: 3, label: 'Lecture des titres, des textes, des images et des boutons' },
-  { at: 6, label: 'Google teste la vitesse sur un téléphone simulé' },
-  { at: 40, label: 'Calcul du bilan' },
+  { at: 6, label: 'Google teste la page sur téléphone et sur ordinateur ; vérification des liens' },
+  { at: 40, label: 'Regard sur le design, à partir des captures' },
+  { at: 65, label: 'Calcul du bilan' },
 ]
 
 function Loading({ url, startedAt }: { url: string; startedAt: number }) {
@@ -148,7 +150,7 @@ function Loading({ url, startedAt }: { url: string; startedAt: number }) {
         ))}
       </ol>
       <p className="max-w-[620px] font-[family-name:var(--font-dm-sans)] text-[15px] leading-[1.4] text-[#30041b]/70">
-        Comptez jusqu’à une minute : Google charge vraiment votre page sur un téléphone simulé avant de la noter.
+        Comptez une à deux minutes : Google charge vraiment votre page sur un téléphone et un ordinateur simulés, puis une IA regarde le résultat.
       </p>
       <style>{`@keyframes analyse-progress { 0% { transform: translateX(-100%) } 100% { transform: translateX(300%) } }`}</style>
     </div>
@@ -180,6 +182,80 @@ function ErrorPanel({ url, error, onCallback, onEditUrl }: { url: string; error:
   )
 }
 
+// --- DESIGN ---
+
+const SEVERITY_LABEL = { 1: 'Gênant', 2: 'À revoir', 3: 'Détail' } as const
+const SEVERITY_CLASS = { 1: 'bg-[#d4003c] text-white', 2: 'bg-[#30041b] text-white', 3: 'border border-[#30041b]/40' } as const
+const criterionBand = (score: number): Band => (score >= 9 ? 'good' : score >= 5 ? 'average' : 'poor')
+
+function DesignPanel({ design, host, desktopScreenshot }: { design: DesignReview; host: string; desktopScreenshot: string | null }) {
+  return (
+    <div className="grid grid-cols-1 gap-10 bg-[#f2f2f2] px-[22px] py-[32px] md:grid-cols-12 md:gap-8 md:px-[38px] md:py-[48px]">
+      <div className="flex flex-col gap-8 md:col-span-7">
+        <div className="flex flex-col gap-3">
+          <p className="text-[16px]">L’avis sur le design</p>
+          <h2 className="text-[26px] leading-[1.25] md:text-[32px]">{design.firstImpression}</h2>
+        </div>
+        <ul className="flex flex-col">
+          {design.criteria.map((criterion) => {
+            const color = BAND_COLOR[criterionBand(criterion.score)]
+            return (
+              <li key={criterion.id} className="flex flex-col gap-2 border-b border-[#30041b]/10 py-3 last:border-b-0">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-[16px] font-medium">{criterion.label}</span>
+                  <span className="shrink-0 text-[18px] font-medium" style={{ color }}>{criterion.score}<span className="text-[14px] text-[#30041b]/50"> / 10</span></span>
+                </div>
+                <div className="h-[4px] w-full bg-white" aria-hidden>
+                  <div className="h-full" style={{ width: `${criterion.score * 10}%`, background: color }} />
+                </div>
+                <p className="text-[15px] leading-[1.4] text-[#30041b]/70">{criterion.comment}</p>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+      <div className="flex flex-col gap-8 md:col-span-5">
+        {desktopScreenshot && (
+          <figure className="flex flex-col gap-3">
+            <div className="relative aspect-[1350/940] w-full overflow-hidden rounded-[10px] border-[6px] border-[#30041b] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.15)]">
+              <Image src={desktopScreenshot} alt={`Page d’accueil de ${host} vue sur ordinateur par Google`} fill unoptimized sizes="(min-width: 768px) 40vw, 90vw" className="object-cover object-top" />
+            </div>
+            <figcaption className="text-[14px] text-[#30041b]/60">Votre page sur ordinateur, vue par Google</figcaption>
+          </figure>
+        )}
+        {design.problems.length > 0 && (
+          <div className="flex flex-col gap-3">
+            <h3 className="text-[20px] font-medium">Ce qui peut faire partir un client</h3>
+            <ul className="flex flex-col gap-4">
+              {design.problems.map((problem, i) => (
+                <li key={i} className="flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className={`rounded-full px-3 py-[2px] text-[13px] ${SEVERITY_CLASS[problem.severity]}`}>{SEVERITY_LABEL[problem.severity]}</span>
+                    <span className="text-[16px] font-medium">{problem.title}</span>
+                  </div>
+                  <p className="text-[15px] leading-[1.4] text-[#30041b]/70">{problem.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {design.strengths.length > 0 && (
+          <div className="flex flex-col gap-3">
+            <h3 className="text-[20px] font-medium">Ce qui fonctionne</h3>
+            <ul className="flex flex-col gap-2 text-[15px] leading-[1.4] text-[#30041b]/70">
+              {design.strengths.map((strength, i) => <li key={i}>✓ {strength}</li>)}
+            </ul>
+          </div>
+        )}
+        <p className="font-[family-name:var(--font-dm-sans)] text-[14px] leading-[1.5] text-[#30041b]/60">
+          Avis donné par une IA (Claude, d’Anthropic) à partir des captures du premier écran, sur téléphone et sur ordinateur :
+          un regard extérieur, pas une mesure. On en parle volontiers de vive voix.
+        </p>
+      </div>
+    </div>
+  )
+}
+
 // --- BILAN ---
 
 function Report({ report, formules, onChooseOffer, onCallback }: { report: AnalyseReport; formules: Formule[]; onChooseOffer: (id: OfferChoice) => void; onCallback: () => void }) {
@@ -196,7 +272,7 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
         <div className="flex flex-col gap-8 md:col-span-8">
           <div className="flex flex-col gap-2">
             <p className="text-[16px]">Bilan de {report.host}</p>
-            <p className="text-[14px] text-[#30041b]/60">Analysé sur mobile le {date}{report.cms ? ` · Site repéré : ${report.cms}` : ''}</p>
+            <p className="text-[14px] text-[#30041b]/60">Analysé le {date}{report.cms ? ` · Site repéré : ${report.cms}` : ''}</p>
           </div>
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
             <Gauge score={report.score} band={report.band} />
@@ -226,9 +302,9 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
       </div>
 
       {/* PILIERS */}
-      <div className="grid grid-cols-2 gap-[5px] md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-[5px] md:grid-cols-3 lg:grid-cols-5">
         {report.pillars.map((pillar) => (
-          <div key={pillar.id} className="flex flex-col justify-between gap-6 bg-[#f2f2f2] px-[22px] py-[26px] md:px-[30px]">
+          <div key={pillar.id} className="flex flex-col justify-between gap-6 bg-[#f2f2f2] px-[22px] py-[26px] first:col-span-2 md:px-[26px] md:first:col-span-1">
             <div className="flex flex-col gap-1">
               <h3 className="text-[18px] font-medium md:text-[22px]">{pillar.label}</h3>
               <p className="text-[14px] text-[#30041b]/60">{PILLAR_HINT[pillar.id]}</p>
@@ -248,6 +324,8 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
           {report.notes.map((note) => <li key={note}>{note}</li>)}
         </ul>
       )}
+
+      {report.design && <DesignPanel design={report.design} host={report.host} desktopScreenshot={report.desktopScreenshot} />}
 
       {/* PRIORITÉS */}
       <div className="flex flex-col gap-8 bg-[#30041b] px-[22px] py-[32px] text-white md:px-[38px] md:py-[48px]">
@@ -352,8 +430,8 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
       )}
 
       {/* DÉTAIL */}
-      <div className="grid grid-cols-1 gap-[5px] md:grid-cols-3">
-        {(['seo', 'mobile', 'contact'] as PillarId[]).map((pillarId) => {
+      <div className="grid grid-cols-1 gap-[5px] md:grid-cols-2">
+        {(['design', 'seo', 'mobile', 'contact'] as PillarId[]).map((pillarId) => {
           const checks = report.checks.filter((check) => check.pillar === pillarId)
           if (!checks.length) return null
           return (
@@ -386,8 +464,8 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
 
       <p className="bg-white px-[22px] pt-4 font-[family-name:var(--font-dm-sans)] text-[14px] leading-[1.5] text-[#30041b]/60 md:px-[38px]">
         Mesures automatiques, sur cette page seulement et au moment de l’analyse : elles peuvent varier d’une analyse à l’autre.
-        Le design ne se juge pas avec un robot : l’outil regarde ce qui se mesure (affichage sur mobile, contrastes, taille des boutons).
-        Vitesse et tests mobiles : Google PageSpeed Insights (Lighthouse). Rien n’est conservé : ce bilan disparaît quand vous quittez la page.
+        Vitesse et tests mobiles : Google PageSpeed Insights (Lighthouse). Avis sur le design : une IA (Claude, d’Anthropic), à partir des captures.
+        Rien n’est conservé : ce bilan disparaît quand vous quittez la page.
       </p>
     </div>
   )

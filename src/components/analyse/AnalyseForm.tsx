@@ -142,7 +142,7 @@ export default function AnalyseForm({ busy, onSubmit, inputRef }: Props) {
       )}
       <div ref={containerRef} />
       <p id="analyse-url-note" className="max-w-[560px] font-[family-name:var(--font-dm-sans)] text-[14px] leading-[1.4] text-white/60">
-        Gratuit et sans inscription. On ne garde ni l’adresse ni le bilan. La vitesse est mesurée par Google PageSpeed Insights, à qui l’adresse est transmise.
+        Gratuit et sans inscription. On ne garde ni l’adresse ni le bilan. L’adresse est transmise à Google PageSpeed Insights, qui mesure la vitesse, et les captures de votre page à Anthropic, dont l’IA Claude donne l’avis sur le design.
       </p>
     </form>
   )

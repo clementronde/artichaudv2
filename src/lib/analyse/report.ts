@@ -1,8 +1,9 @@
 import type { HtmlSignals } from './html'
+import type { LinkReport } from './links'
 import type { FieldCategory, LabMetric, PageSpeedData } from './pagespeed'
-import type { AnalyseReport, Band, Check, CheckStatus, Metric, OfferChoice, Pillar, PillarId, Recommendation } from './types'
+import type { AnalyseReport, Band, Check, CheckStatus, DesignReview, Metric, OfferChoice, Pillar, PillarId, Recommendation } from './types'
 
-// Calcul du bilan : quatre piliers notés sur 100, une note globale, un verdict et des recommandations reliées aux
+// Calcul du bilan : cinq piliers notés sur 100, une note globale, un verdict et des recommandations reliées aux
 // formules. Règles détaillées dans docs/analyse-site-scores.md : toute modification ici doit y être reportée.
 
 export type ReportInput = {
@@ -12,19 +13,26 @@ export type ReportInput = {
   html: HtmlSignals | null
   robotsHeader: string
   psi: PageSpeedData | null
+  // Capture du premier écran sur ordinateur (PageSpeed en mode ordinateur), regardée pour le design
+  desktopScreenshot: string | null
+  design: DesignReview | null
+  links: LinkReport | null
   notes: string[]
 }
 
 // Poids des piliers dans la note globale
-const PILLAR_WEIGHTS: Record<PillarId, number> = { speed: 30, seo: 25, mobile: 20, contact: 25 }
+const PILLAR_WEIGHTS: Record<PillarId, number> = { design: 25, speed: 20, seo: 20, contact: 20, mobile: 15 }
 const PILLAR_LABELS: Record<PillarId, string> = {
+  design: 'Design et finition',
   speed: 'Rapidité',
   seo: 'Visibilité sur Google',
-  mobile: 'Confort sur mobile',
   contact: 'Prise de contact',
+  mobile: 'Confort sur mobile',
 }
 // Part du score Lighthouse de la catégorie dans le pilier, le reste venant de nos vérifications
-const LIGHTHOUSE_SHARE: Partial<Record<PillarId, number>> = { seo: 0.3, mobile: 0.3 }
+const LIGHTHOUSE_SHARE: Partial<Record<PillarId, number>> = { seo: 0.3, mobile: 0.3, design: 0.3 }
+// Part de l'avis de Claude dans le pilier design, le reste venant des vérifications de finition
+const DESIGN_REVIEW_SHARE = 0.6
 
 const POINTS: Record<CheckStatus, number> = { ok: 1, warn: 0.5, ko: 0 }
 
@@ -132,6 +140,45 @@ function buildChecks(input: ReportInput): WeightedCheck[] {
           : html.contactPageLink ? 'Pas de formulaire sur cette page, mais un lien vers une page de contact.'
             : 'Aucun formulaire ni module de réservation.')
   }
+
+  // --- Design et finition : signes d'un site laissé à l'abandon, mesurables ---
+  const year = new Date().getFullYear()
+  if (html?.copyrightYear) {
+    const age = year - html.copyrightYear
+    add('design', 'updated', 'Site tenu à jour', 20, age <= 1 ? 'ok' : age <= 3 ? 'warn' : 'ko',
+      age <= 1 ? `Bas de page à jour (« © ${html.copyrightYear} »).`
+        : `Le bas de page affiche « © ${html.copyrightYear} » : ${age <= 3 ? 'pensez à le tenir à jour' : 'le site semble ne plus être suivi depuis'}.`)
+  }
+  if (html) {
+    const dated = html.datedTech
+    add('design', 'tech', 'Technique à jour', 15, dated.length === 0 ? 'ok' : dated.length === 1 && !dated.includes('Flash') ? 'warn' : 'ko',
+      dated.length ? `Briques d’une autre époque : ${dated.slice(0, 4).join(', ')}.` : 'Aucune brique technique ancienne repérée.')
+    add('design', 'legal', 'Mentions légales', 20, html.legalNotice ? 'ok' : 'ko',
+      html.legalNotice ? 'Lien ou texte « mentions légales » présent.' : 'Aucun lien vers des mentions légales sur cette page.')
+  }
+  if (input.links && input.links.checked > 0) {
+    const internal = input.links.broken.filter((link) => !link.external)
+    const external = input.links.broken.filter((link) => link.external)
+    const show = (link: LinkReport['broken'][number]) => {
+      const url = new URL(link.url)
+      return `${link.external ? url.hostname : url.pathname || '/'} (${link.reason})`
+    }
+    add('design', 'links', 'Liens qui fonctionnent', 25, internal.length ? 'ko' : external.length ? 'warn' : 'ok',
+      input.links.broken.length
+        ? `${plural(input.links.broken.length, 'lien mène', 'liens mènent')} à une erreur, sur ${input.links.checked} vérifiés : ${input.links.broken.slice(0, 3).map(show).join(', ')}.`
+        : `${plural(input.links.checked, 'lien vérifié', 'liens vérifiés')}, aucun ne mène à une erreur.`)
+  }
+  const imagesBlurry = auditStatus(psi, 'image-size-responsive')
+  const imagesStretched = auditStatus(psi, 'image-aspect-ratio')
+  if (imagesBlurry || imagesStretched) {
+    const issues = [imagesBlurry === 'ko' && 'floues', imagesStretched === 'ko' && 'déformées'].filter(Boolean)
+    add('design', 'images', 'Images nettes et bien proportionnées', 10, issues.length ? 'ko' : 'ok',
+      issues.length ? `Des images s’affichent ${issues.join(' et ')} (test Lighthouse).` : 'Images nettes et bien proportionnées (test Lighthouse).')
+  }
+  const consoleErrors = auditStatus(psi, 'errors-in-console')
+  add('design', 'errors', 'Page sans erreur technique', 10, consoleErrors,
+    consoleErrors === 'ok' ? 'Aucune erreur pendant le chargement (test Lighthouse).'
+      : 'Des erreurs surviennent pendant le chargement : fichier introuvable ou script en échec (test Lighthouse).')
   return checks
 }
 
@@ -233,6 +280,46 @@ function buildRecommendations(input: ReportInput, checks: WeightedCheck[], speed
       'Votre site empêche d’agrandir la page sur téléphone : les personnes qui voient mal ne peuvent pas lire vos textes.')
   }
 
+  // Design et finition
+  const design = input.design
+  if (design && design.score < 50) {
+    add('design', 1, 'refonte', 'Moderniser l’apparence de votre site',
+      `${design.firstImpression} C’est la première chose que voit un client : un site qui paraît ${design.looksDated ? 'daté' : 'peu soigné'} peut le faire douter avant même qu’il lise vos textes.`)
+  } else if (design && design.score < 70) {
+    add('design', 2, 'refonte', 'Rafraîchir l’apparence de votre site',
+      `${design.firstImpression} Les détails de cet avis sont plus bas dans le bilan.`)
+  }
+  if (status('links') === 'ko') {
+    add('links', 1, 'presence', 'Réparer les liens cassés',
+      'Des liens de votre page mènent à une page d’erreur. Un visiteur qui clique et tombe sur une erreur a toutes les raisons de partir. La liste est dans le détail du bilan.')
+  } else if (status('links') === 'warn') {
+    add('links', 3, 'presence', 'Mettre à jour les liens vers d’autres sites',
+      'Un lien de votre page mène vers un site qui n’existe plus. Rien de grave, mais c’est un signe de site peu suivi.')
+  }
+  if (status('legal') === 'ko') {
+    add('legal', 2, 'presence', 'Ajouter vos mentions légales',
+      'Aucun lien vers des mentions légales sur cette page. Le site d’une entreprise doit les afficher (nom, adresse, contact, numéro d’immatriculation…) : l’amende peut atteindre 75 000 € pour une entreprise individuelle et 375 000 € pour une société. Elles rassurent aussi vos visiteurs.')
+  }
+  if (status('updated') === 'ko' && html?.copyrightYear) {
+    add('updated', 2, 'presence', 'Montrer que votre site est suivi',
+      `Votre bas de page affiche « © ${html.copyrightYear} ». Un visiteur en déduit que le site n’est plus suivi, et peut se demander si l’entreprise l’est encore. Une année à jour et des informations récentes le rassurent.`)
+  } else if (status('updated') === 'warn' && html?.copyrightYear) {
+    add('updated', 3, 'presence', 'Mettre à jour l’année du bas de page',
+      `Votre bas de page affiche encore « © ${html.copyrightYear} ». Un détail, mais c’est l’un des premiers signes qu’un visiteur remarque.`)
+  }
+  if (status('tech') === 'ko' || status('tech') === 'warn') {
+    add('tech', status('tech') === 'ko' ? 2 : 3, 'refonte', 'Remettre la technique de votre site à niveau',
+      `Votre site repose sur des briques d’une autre époque (${html?.datedTech.slice(0, 2).join(', ')}). Elles alourdissent la page, ne sont plus mises à jour et peuvent poser des problèmes de sécurité.`)
+  }
+  if (status('images') === 'ko') {
+    add('images', 3, 'presence', 'Remplacer les images floues ou déformées',
+      'Certaines images s’affichent floues ou étirées. Sur un écran récent, cela donne une impression de site bricolé.')
+  }
+  if (status('errors') === 'ko') {
+    add('errors', 3, 'presence', 'Corriger les erreurs techniques de la page',
+      'Des fichiers manquent ou des scripts échouent pendant le chargement. Le visiteur ne le voit pas toujours, mais une partie de la page peut ne pas marcher.')
+  }
+
   // Visibilité sur Google
   const title = html?.title ?? ''
   if (status('title') === 'ko') {
@@ -272,15 +359,17 @@ function buildRecommendations(input: ReportInput, checks: WeightedCheck[], speed
   return recos.sort((a, b) => a.priority - b.priority)
 }
 
-function buildVerdict(score: number | null, blocked: boolean): AnalyseReport['verdict'] {
+function buildVerdict(score: number | null, blocked: boolean, poorDesign: boolean): AnalyseReport['verdict'] {
   let level: 1 | 2 | 3 | 4 = score === null ? 3 : score >= 80 ? 1 : score >= 60 ? 2 : score >= 40 ? 3 : 4
   // Un bloquant (Google exclu, pas de HTTPS, pas d'affichage mobile, aucun moyen de contact) interdit le meilleur verdict
   if (blocked && level === 1) level = 2
+  // Un design jugé très daté ou peu soigné fait fuir avant tout le reste : au mieux « Pas assez »
+  if (poorDesign && level < 3) level = 3
   const verdicts = {
     1: { answer: 'Oui, il fait bien son travail', text: 'Il est rapide, lisible sur mobile et invite vos visiteurs à vous contacter. Les points ci-dessous sont des réglages, pas des urgences.' },
     2: { answer: 'En partie : il vous fait perdre des contacts', text: 'Les bases sont là, mais certains points freinent vos visiteurs ou Google. Commencez par les priorités ci-dessous.' },
     3: { answer: 'Pas assez : il freine votre activité', text: 'Plusieurs points font partir des visiteurs avant qu’ils vous contactent. Votre site a besoin d’une vraie remise à niveau.' },
-    4: { answer: 'Pas vraiment : en l’état, il joue contre vous', text: 'Lenteur, affichage sur mobile ou prise de contact : trop de points bloquent vos visiteurs. Une refonte en réglera la plupart d’un coup.' },
+    4: { answer: 'Pas vraiment : en l’état, il joue contre vous', text: 'Apparence, lenteur, affichage sur mobile ou prise de contact : trop de points bloquent vos visiteurs. Une refonte en réglera la plupart d’un coup.' },
   } as const
   return { level, ...verdicts[level] }
 }
@@ -290,11 +379,17 @@ export function buildReport(input: ReportInput): AnalyseReport {
   const checks = buildChecks(input)
   const byPillar = (id: PillarId) => checks.filter((check) => check.pillar === id)
 
+  // Design : l'avis de Claude, complété par les vérifications de finition (et le score Bonnes pratiques de Lighthouse)
+  const finish = pillarScore(byPillar('design'), psi?.scores.bestPractices ?? null, LIGHTHOUSE_SHARE.design ?? 0)
+  const designScore = input.design
+    ? finish === null ? input.design.score : Math.round(DESIGN_REVIEW_SHARE * input.design.score + (1 - DESIGN_REVIEW_SHARE) * finish)
+    : finish
   const scores: Record<PillarId, number | null> = {
+    design: designScore,
     speed: psi?.scores.performance ?? null,
     seo: pillarScore(byPillar('seo'), psi?.scores.seo ?? null, LIGHTHOUSE_SHARE.seo ?? 0),
-    mobile: pillarScore(byPillar('mobile'), psi?.scores.accessibility ?? null, LIGHTHOUSE_SHARE.mobile ?? 0),
     contact: pillarScore(byPillar('contact'), null, 0),
+    mobile: pillarScore(byPillar('mobile'), psi?.scores.accessibility ?? null, LIGHTHOUSE_SHARE.mobile ?? 0),
   }
   const pillars: Pillar[] = (Object.keys(PILLAR_WEIGHTS) as PillarId[]).map((id) => ({
     id, label: PILLAR_LABELS[id], score: scores[id], band: bandOf(scores[id]),
@@ -308,7 +403,7 @@ export function buildReport(input: ReportInput): AnalyseReport {
   const status = (id: string) => checks.find((check) => check.id === id)?.status
   const blocked = status('indexable') === 'ko' || status('https') === 'ko' || status('viewport') === 'ko'
     || (scores.contact !== null && scores.contact < 40)
-  const verdict = buildVerdict(score, blocked)
+  const verdict = buildVerdict(score, blocked, input.design !== null && input.design.score < 40)
   const recommendations = buildRecommendations(input, checks, scores.speed)
 
   // Formule conseillée : le suivi mensuel quand le site tient la route, la refonte sinon
@@ -357,6 +452,8 @@ export function buildReport(input: ReportInput): AnalyseReport {
     field: fieldMetrics.length && field ? { scope: field.scope, metrics: fieldMetrics } : null,
     lab,
     screenshot: psi?.screenshot ?? null,
+    desktopScreenshot: input.desktopScreenshot,
+    design: input.design,
     technical,
     cms: html?.cms ?? null,
     notes: input.notes,
