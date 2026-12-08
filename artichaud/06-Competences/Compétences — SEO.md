@@ -10,13 +10,17 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
 [[Skill artichaud-seo]] ; compléter à chaque nouveau problème résolu.
 
 ## 1. Priorités
+- **Avant de réécrire une page, partir des requêtes qu'elle reçoit déjà** ([[Requêtes manquantes d'une page]]) :
+  sur le guide artisan, les manques étaient les étapes, le choix de solution et les métiers, pas la requête de tête.
+- En position 50 et plus, le titre pèse peu : changer le contenu d'abord, le titre ensuite.
 - **Le D tier ne fait pas remonter un site.** Balises, données structurées et images de partage sont de l'hygiène.
   Ce qui compte d'abord : les requêtes d'achat, la page qui leur répond, les liens et prix au bon endroit
   ([[Playbook SEO par priorité]]).
 - **Regarder le format des résultats Google avant de choisir la page à pousser.** « création site internet artisan »
   montre surtout des guides et comparatifs : pousser le guide, pas la landing.
-- **Vérifier la cohérence des prix entre articles et offre.** Les guides annonçaient « 3 000 à 6 000 € en studio »
-  alors que l'offre Artichaud est à 1 500 € : le lecteur concluait qu'on était trop cher.
+- **Vérifier la cohérence des prix entre articles et offre**, y compris le résumé en tête d'article (`summary` du
+  front matter). Les guides annonçaient « 3 000 à 6 000 € en studio » alors que l'offre Artichaud est à 1 500 € :
+  le lecteur concluait qu'on était trop cher.
 - **Une landing sans aucun lien entrant ne ressort pas**, même indexée. Footer + liens depuis les articles du sujet.
 
 ## 2. Next.js (App Router)
@@ -39,6 +43,12 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
 - Application OAuth « en test » → *Erreur 403 access_denied* pour tout compte non listé. La publier (sans logo).
 - Requêtes anonymisées : ne pas additionner les requêtes pour retrouver le total de la propriété.
 - La version `www.` peut garder des impressions des mois après la redirection 301 (1 093 → 313 en trois mois).
+- Search Console ne dit pas quand une page est citée par une IA ; le rapport AI Performance de **Bing Webmaster
+  Tools** le fait pour Copilot ([[Outils SEO]]).
+- Des requêtes de navigation vers d'autres sites (« site internet artisan-conseils.fr ») gonflent les impressions
+  d'une page : les écarter avant d'analyser.
+- L'outil de recherche web de Claude n'est pas localisé en France : recouper sur google.fr en navigation privée
+  avant de choisir le format d'une page.
 
 ## 4. Poste Windows (Git Bash)
 - Git Bash réécrit les arguments qui commencent par `/` (`/creation-site-internet` → `C:/Program Files/Git/…`).

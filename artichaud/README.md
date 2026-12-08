@@ -39,6 +39,7 @@ S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comm
 | Faire le point SEO d'un site avec Search Console (commande `/artichaud-seo`) | [[Skill artichaud-seo]] |
 | Savoir quoi faire en premier en SEO (S → D) | [[Playbook SEO par priorité]] |
 | Trancher vite : cannibalisation, CTR, titres, maillage, preuves | [[Règles chiffrées SEO]] |
+| Mettre à jour une page à partir de ses requêtes Google et Bing | [[Requêtes manquantes d'une page]] |
 | Mesurer si les IA (ChatGPT, Perplexity…) recommandent un site | [[Suivi de la visibilité IA]] |
 | Brancher Search Console, choisir un outil SEO | [[Google Search Console (mcp-gsc)]], [[Outils SEO]] |
 | Savoir ce qu'on a appris en SEO (pièges, solutions) | [[Compétences — SEO]] |

@@ -28,6 +28,8 @@ déjà présente : `git clone --branch claude/serene-hopper-oo0762 https://githu
 - Les scripts de ce dossier tournent sans installation :
   `uvx --from mcp-search-console python -X utf8 scripts/gsc.py …` (connexion de mcp-gsc réutilisée) et
   `node scripts/crawl.mjs https://exemple.fr crawl.json`. Sous Git Bash, préfixer par `MSYS_NO_PATHCONV=1`.
+- Facultatif : Bing Webmaster Tools (site importé depuis Search Console). L'utilisateur exporte en CSV les requêtes
+  d'une page ; ne jamais demander de clé API dans le chat.
 - Résultats intermédiaires dans le dossier temporaire de la session, jamais dans le dépôt du site.
 
 ## Étapes
@@ -44,6 +46,10 @@ déjà présente : `git clone --branch claude/serene-hopper-oo0762 https://githu
 4. **Format attendu** : pour chaque grand groupe d'achat, regarder les résultats Google (WebSearch) et noter le format
    dominant (guide, comparatif, page offre, annuaire). La page qu'on pousse doit avoir ce format.
 5. **Indexation** : `gsc.py inspect <site> <url> …` sur les pages offre, landings et pages récentes.
+5 bis. **Page à mettre à jour** (la plus grosse en impressions sans clic, ou celle que l'utilisateur désigne) :
+   `gsc.py page <site> <url> requetes.csv [--bing export.csv]`, puis la méthode et le prompt de
+   `artichaud/01-Methode/Requêtes manquantes d'une page.md` (parties A à E dans le dossier d'audit du site).
+   N'appliquer que les corrections factuelles ; les nouvelles sections et les cas clients reviennent à l'humain.
 6. **Technique** : `node scripts/crawl.mjs <url du site> crawl.json` (titres, descriptions, canonical, og:image, H1,
    mots, fil d'Ariane, liens entrants depuis le contenu). C'est du D tier : le corriger, mais après le reste.
 7. **Prioriser** avec le playbook : S (requêtes d'achat, pages proches de la page 1, prix et liens à côté des

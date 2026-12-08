@@ -75,6 +75,23 @@ Fichiers dans le dépôt du site :
   - JSON-LD `WebSite`, `Service` (`ServiceJsonLd`), fil d'Ariane séparé de `BlogPosting` ;
   - titres trop longs sans suffixe (`pageTitle()`).
 
+## Analyse du guide artisan (8 décembre 2026)
+
+Méthode [[Requêtes manquantes d'une page]], données Google seulement (Bing pas encore branché). Résultat complet :
+`artichaud-studio.fr-audit/ANALYSE-guide-artisan-2026-12-08.md`, export `requetes-guide-artisan-2026-12-08.csv`.
+
+- 118 requêtes, 5 228 impressions, 0 clic, position 57.
+- Manques : étapes pour créer le site (62 impressions), choix de solution (231 impressions, Google montre des
+  comparatifs d'outils ; « solution site internet artisan » en position 26), métiers (270 impressions, Google montre
+  des pages par métier), cas client réel et exemples de sites.
+- Mauvaise intention : « clé en main » / « tout compris » → landing (proposer le titre « Site internet clé en main
+  pour artisan, prêt en 7 jours »).
+- À corriger : cas pratique hypothétique (électricien à Boulogne), deux chiffres non sourcés, mentions de Boulogne et
+  de la région parisienne.
+- Fait le jour même : le résumé en tête d'article cite le prix fixe Artichaud (il annonçait « 3 000 à 6 000 € en
+  studio »).
+- Prochaine étape : entretien de 30 min (Destiny Carnets), puis rédaction des sections C1 à C5 de l'analyse.
+
 ## Décisions et points ouverts
 
 - **Page Boulogne** (groupe le plus proche de la page 1) : la reformuler en « studio à distance qui travaille avec
@@ -86,6 +103,8 @@ Fichiers dans le dépôt du site :
 - Liens « réalisé par Artichaud » sur les sites clients en ligne.
 - Images de partage `.avif` des articles et projets à convertir en JPG.
 - Suivi de la visibilité IA avec une liste fixe de prompts ([[Suivi de la visibilité IA]]).
+- Brancher Bing Webmaster Tools (import depuis Search Console) : requêtes en plus et citations dans Copilot.
+  **À faire par Clément.** Ensuite, refaire l'analyse du guide artisan avec `--bing`.
 
 ## Prochain relevé
 

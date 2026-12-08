@@ -13,6 +13,7 @@ d'un outil, c'est souvent sa méthode : elle est recopiée dans les notes de mé
 |---|---|---|---|
 | [claude-seo](https://github.com/AgriciDaniel/claude-seo) | **Installé** (skills `claude-seo:*`) | gratuit ; certains sous-skills demandent DataForSEO ou des clés API | audits, schéma, SEO local, analyse des résultats Google |
 | [mcp-gsc](https://github.com/AminForou/mcp-gsc) | **Installé**, lecture seule | gratuit | toutes les données Search Console → [[Google Search Console (mcp-gsc)]] |
+| [Bing Webmaster Tools](https://www.bing.com/webmasters) | **À brancher** (par Clément : compte Microsoft, import depuis Search Console) | gratuit | requêtes que Google masque, rapport AI Performance (citations Copilot) → [[Requêtes manquantes d'une page]] |
 | [open-seo](https://github.com/every-app/open-seo) | Écarté | clé DataForSEO payante + application à héberger | rien pour l'instant |
 | [Illyism/seo-skills](https://github.com/Illyism/seo-skills) (32 skills, MIT) | Méthode reprise, **ne pas installer** | gratuit, mais la plupart finissent sur les offres payantes de l'auteur | seuils Search Console, format attendu, page, titres, maillage, preuves → [[Règles chiffrées SEO]] |
 | [graphed-inc/marketing-skills `ai-search`](https://github.com/graphed-inc/marketing-skills) (MIT) | Méthode reprise, **ne pas utiliser l'outil** | compte Graphed obligatoire + crédits | suivi des réponses des IA → [[Suivi de la visibilité IA]] |
@@ -34,6 +35,21 @@ d'un outil, c'est souvent sa méthode : elle est recopiée dans les notes de mé
 | Pages par ville ou par métier | `seo-programmatic` | seulement avec des faits propres à chaque page |
 | Audit complet noté | `seo-audit` | utile pour un prospect ; pour nos sites, [[Skill artichaud-seo]] part des données |
 | Payants ou avec clé | `seo-dataforseo`, `seo-maps`, `seo-backlinks`, `seo-google` | `seo-google` fait doublon avec mcp-gsc |
+
+## Bing Webmaster Tools
+
+- Ajout du site : « Ajouter un site » → « Importer depuis Google Search Console » ; données au bout d'environ un jour.
+- **AI Performance** (préversion depuis février 2026, enrichie en juin 2026 : intentions, thèmes, part de citation,
+  comparaison) : citations dans Copilot, les résumés IA de Bing et certains partenaires, avec les requêtes qui
+  déclenchent la citation (« grounding queries ») et les pages citées, sur environ 3 mois. Il n'y a ni clics, ni
+  trafic, ni filtre par canal, et ChatGPT n'est pas couvert.
+- Export : Performances de recherche filtrées sur une page → CSV → `gsc.py page … --bing export.csv`.
+- API : une clé par utilisateur (Paramètres → Accès API) ou OAuth. Les anciennes API SOAP et POX ont été retirées
+  le 31/08/2026 : vérifier la référence REST de Microsoft Learn avant de scripter. Pour l'instant, l'export CSV
+  suffit. Ne jamais coller la clé dans le chat ; la ranger dans un fichier de configuration local, hors dépôt.
+- Sources : [annonce Bing (février 2026)](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview),
+  [mise à jour de juin 2026](https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare),
+  [accès à l'API](https://learn.microsoft.com/en-ca/bingwebmaster/getting-access).
 
 ## Illyism/seo-skills : détail du verdict
 

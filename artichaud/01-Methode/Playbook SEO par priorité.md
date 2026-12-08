@@ -12,6 +12,7 @@ partage et des données structurées (D) a moins pesé que trois liens et deux p
 
 Outils : [[Google Search Console (mcp-gsc)]], [[Outils SEO]], commande [[Skill artichaud-seo]].
 Seuils pour trier : [[Règles chiffrées SEO]]. Mesure des réponses des IA : [[Suivi de la visibilité IA]].
+Mettre à jour une page à partir de ses requêtes (Google + Bing) : [[Requêtes manquantes d'une page]].
 Pièges connus : [[Compétences — SEO]]. Exemple complet : [[Site Artichaud — SEO]].
 
 ## S — ce qui amène des clients

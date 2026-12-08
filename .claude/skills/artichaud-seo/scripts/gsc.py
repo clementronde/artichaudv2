@@ -16,6 +16,9 @@ Commandes :
   longtail <site> [--start DATE --end DATE --top N]
                                           requêtes de 5 mots ou plus (regex ^(\\S+\\s){4,}\\S+$)
   inspect <site> <url> [<url> ...]        état d'indexation (API URL Inspection, ~2 000/jour)
+  page <site> <url> <sortie.csv> [--bing export.csv] [--start DATE --end DATE]
+                                          requêtes d'UNE page (90 jours par défaut) ; avec --bing, fusion avec
+                                          l'export Bing Webmaster Tools de la même page, source GSC / Bing / les deux
 
 <site> s'écrit comme dans Search Console : sc-domain:exemple.fr ou https://www.exemple.fr/
 Sous Git Bash, préfixer par MSYS_NO_PATHCONV=1 (sinon les chemins /page sont réécrits).
@@ -35,13 +38,18 @@ def service():
     return gsc_server.get_gsc_service()
 
 
-def query(svc, site, start, end, dims, regex=None):
+def query(svc, site, start, end, dims, regex=None, page=None):
     rows, start_row = [], 0
     while True:
         body = {'startDate': str(start), 'endDate': str(end), 'dimensions': dims, 'rowLimit': 25000,
                 'startRow': start_row, 'dataState': 'all'}
+        filters = []
         if regex:
-            body['dimensionFilterGroups'] = [{'filters': [{'dimension': 'query', 'operator': 'includingRegex', 'expression': regex}]}]
+            filters.append({'dimension': 'query', 'operator': 'includingRegex', 'expression': regex})
+        if page:
+            filters.append({'dimension': 'page', 'operator': 'equals', 'expression': page})
+        if filters:
+            body['dimensionFilterGroups'] = [{'filters': filters}]
         batch = svc.searchanalytics().query(siteUrl=site, body=body).execute().get('rows', [])
         rows += batch
         if len(batch) < 25000:
@@ -181,6 +189,64 @@ def cmd_inspect(a):
             print(f"  {url} ERREUR {str(e)[:90]}")
 
 
+def read_bing(path):
+    """Export CSV de Bing Webmaster Tools (Performances de recherche, filtré sur la page).
+    Colonnes reconnues par leur nom (anglais ou français) : requête/mot-clé, impressions, clics, position."""
+    import csv
+    text = open(path, encoding='utf-8-sig').read()
+    dialect = csv.Sniffer().sniff(text.splitlines()[0], delimiters=',;\t')
+    rows = list(csv.reader(text.splitlines(), dialect))
+    head = [h.strip().lower() for h in rows[0]]
+
+    def col(*names):
+        return next((i for i, h in enumerate(head) if any(n in h for n in names)), None)
+
+    qi, ii, ci, pi = col('query', 'keyword', 'requ', 'mot'), col('impression'), col('click', 'clic'), col('position')
+    if qi is None or ii is None:
+        sys.exit(f"Colonnes non reconnues dans {path} : {rows[0]}")
+
+    def num(v):
+        v = (v or '').replace(' ', '').replace(' ', '').replace('%', '').replace(',', '.')
+        try:
+            return float(v)
+        except ValueError:
+            return 0.0
+
+    out = {}
+    for r in rows[1:]:
+        if len(r) > qi and r[qi].strip():
+            out[r[qi].strip().lower()] = {'impressions': num(r[ii]), 'clicks': num(r[ci]) if ci is not None else 0,
+                                          'position': num(r[pi]) if pi is not None else 0}
+    return out
+
+
+def cmd_page(a):
+    import csv
+    end = date.fromisoformat(a.end) if a.end else date.today() - timedelta(days=2)
+    start = date.fromisoformat(a.start) if a.start else end - timedelta(days=90)
+    gsc = {r['keys'][0].lower(): r for r in query(service(), a.site, start, end, ['query'], page=a.url)}
+    bing = read_bing(a.bing) if a.bing else {}
+    merged = []
+    for q in set(gsc) | set(bing):
+        g, b = gsc.get(q), bing.get(q)
+        merged.append({
+            'requete': q, 'source': 'les deux' if g and b else ('GSC' if g else 'Bing'),
+            'gsc_impressions': g['impressions'] if g else 0, 'gsc_clics': g['clicks'] if g else 0,
+            'gsc_position': round(g['position'], 1) if g else '',
+            'bing_impressions': b['impressions'] if b else 0, 'bing_clics': b['clicks'] if b else 0,
+            'bing_position': round(b['position'], 1) if b else '',
+        })
+    merged.sort(key=lambda r: -(r['gsc_impressions'] + r['bing_impressions']))
+    with open(a.out, 'w', encoding='utf-8-sig', newline='') as f:  # « ; » : s'ouvre tel quel dans Excel en français
+        w = csv.DictWriter(f, fieldnames=list(merged[0]) if merged else ['requete'], delimiter=';')
+        w.writeheader()
+        w.writerows(merged)
+    print(f"{a.url} : {len(gsc)} requêtes GSC ({start} → {end}), {len(bing)} requêtes Bing → {a.out}")
+    for r in merged[:40]:
+        print(f"  {r['requete'][:55]:55} [{r['source']}] Google {r['gsc_impressions']:5.0f} imp pos {r['gsc_position'] or '-':>5}"
+              + (f" | Bing {r['bing_impressions']:5.0f} imp pos {r['bing_position'] or '-':>5}" if bing else ''))
+
+
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 sub = p.add_subparsers(dest='cmd', required=True)
 sub.add_parser('sites').set_defaults(f=cmd_sites)
@@ -188,5 +254,7 @@ s = sub.add_parser('pull'); s.add_argument('site'); s.add_argument('out'); s.add
 s = sub.add_parser('analyze'); s.add_argument('data'); s.add_argument('--brand', required=True); s.add_argument('--groups'); s.add_argument('--min', type=int, default=30); s.set_defaults(f=cmd_analyze)
 s = sub.add_parser('longtail'); s.add_argument('site'); s.add_argument('--start'); s.add_argument('--end'); s.add_argument('--top', type=int, default=40); s.set_defaults(f=cmd_longtail)
 s = sub.add_parser('inspect'); s.add_argument('site'); s.add_argument('urls', nargs='+'); s.set_defaults(f=cmd_inspect)
+s = sub.add_parser('page'); s.add_argument('site'); s.add_argument('url'); s.add_argument('out'); s.add_argument('--bing')
+s.add_argument('--start'); s.add_argument('--end'); s.set_defaults(f=cmd_page)
 a = p.parse_args()
 a.f(a)

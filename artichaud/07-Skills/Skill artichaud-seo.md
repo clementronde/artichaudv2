@@ -18,7 +18,8 @@ aucune décision et **enregistre tout dans le vault**.
 - Fichier du skill : `.claude/skills/artichaud-seo/SKILL.md` (branche du vault `claude/serene-hopper-oo0762` du dépôt
   `artichaudv2`)
 - Scripts :
-  - `scripts/gsc.py` : Search Console en lecture seule, commandes `sites`, `pull`, `analyze`, `longtail`, `inspect` ;
+  - `scripts/gsc.py` : Search Console en lecture seule, commandes `sites`, `pull`, `analyze`, `longtail`, `inspect`,
+    `page` (requêtes d'une page, fusion facultative avec un export Bing Webmaster Tools) ;
   - `scripts/crawl.mjs` : crawl du sitemap en ligne (titres, descriptions, canonical, og:image, H1, mots, fil
     d'Ariane, liens entrants depuis le contenu).
 - Prérequis : [[Google Search Console (mcp-gsc)]] connecté (identifiant OAuth « Application de bureau »).
@@ -40,6 +41,7 @@ MSYS_NO_PATHCONV=1 uvx --from mcp-search-console python -X utf8 scripts/gsc.py p
 MSYS_NO_PATHCONV=1 uvx --from mcp-search-console python -X utf8 scripts/gsc.py analyze data.json --brand "marque|client" --groups groups.json --min 30
 MSYS_NO_PATHCONV=1 uvx --from mcp-search-console python -X utf8 scripts/gsc.py longtail sc-domain:exemple.fr
 MSYS_NO_PATHCONV=1 uvx --from mcp-search-console python -X utf8 scripts/gsc.py inspect sc-domain:exemple.fr https://exemple.fr/page
+MSYS_NO_PATHCONV=1 uvx --from mcp-search-console python -X utf8 scripts/gsc.py page sc-domain:exemple.fr https://exemple.fr/page requetes.csv --bing export-bing.csv
 node scripts/crawl.mjs https://exemple.fr crawl.json
 ```
 
@@ -61,6 +63,7 @@ Notes : <métier, offre, prix, zone, décisions déjà prises…>
 |---|---|
 | Données | Totaux 3 mois contre 3 mois, requêtes d'achat hors marque, groupes de besoin, seuils de [[Règles chiffrées SEO]] |
 | Format | Le format dominant dans Google (guide, comparatif, page offre) est vérifié avant de choisir la page à pousser |
+| Page | Requêtes manquantes de la page à mettre à jour (Google + Bing), recommandations A à E ([[Requêtes manquantes d'une page]]) |
 | Priorités | Plan S → D écrit dans le dépôt du site (`PLAN-SEO-<date>.md`), avec qui fait quoi |
 | Code | Liens internes, prix réels, titres, footer, données structurées appliqués ; build lancé |
 | Vault | Fiche du site dans `05-Projets/`, nouveaux pièges dans [[Compétences — SEO]], outils évalués dans [[Outils SEO]], skill amélioré |
