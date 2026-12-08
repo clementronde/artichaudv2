@@ -96,7 +96,7 @@ const AccordionItem = ({ question, answer }: { question: string, answer: string 
 // --- 2. LOGIQUE SIMULATEUR ---
 
 const SIMULATOR_DATA = {
-    baseRates: { vitrine: 2000, ecommerce: 5000, custom: 8000 },
+    baseRates: { vitrine: 1000, ecommerce: 5000, custom: 8000 },
     pagePrice: { vitrine: 150, ecommerce: 250, custom: 400 },
     features: [
       { id: 'design', label: 'Branding & Logo', price: 1500, type: 'all' },
@@ -380,7 +380,7 @@ export default function SimulatorPage() {
             <div className="space-y-4">
               {[
                   { type: "Site One-Page", price: "1 500€ - 3 000€", desc: "Idéal pour lancer une offre ou un événement." },
-                  { type: "Site Vitrine (5-10 pages)", price: "2 000€ - 8 000€", desc: "Le standard pour les PME et artisans." },
+                  { type: "Site Vitrine (5-10 pages)", price: "1 000€ - 2 000€", desc: "Le standard pour les PME et artisans." },
                   { type: "Site E-commerce", price: "8 000€ - 20 000€+", desc: "Pour des boutiques sous Shopify ou WooCommerce." }
               ].map((row, i) => (
                   <div key={i} className="flex flex-col md:flex-row md:items-center justify-between p-4 rounded-xl hover:bg-white transition-colors border-b border-gray-200 last:border-0">

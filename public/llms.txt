@@ -28,12 +28,16 @@ Le studio est fondé sur une conviction : les projets digitaux réussis ne peuve
 
 | Prestation | Budget indicatif | Délai |
 |---|---|---|
-| Site vitrine essentiel | 2 000 – 5 000 € | 4–6 semaines |
-| Site vitrine créatif / avancé | 5 000 – 8 000 € | 6–8 semaines |
+| Site vitrine | 1 000 – 2 000 € | 1 à 2 semaines |
 | E-commerce | 8 000 – 20 000 € | 8–12 semaines |
 | Développement sur-mesure | 15 000 – 50 000 € | 3–6 mois |
-| Refonte de site vitrine | 2 500 – 6 000 € | selon l'existant |
+| Refonte de site vitrine (offre Refresh) | 1 500 € | 7 jours ouvrés |
 | Branding complet | 3 000 – 8 000 € | 4–6 semaines |
+
+**Formules à prix fixe, en ligne en 7 jours ouvrés** (pour artisans, restaurants, commerçants, TPE et indépendants) :
+- Site web sur mesure : 1 500 €
+- Pack complet (logo, mini-charte et site vitrine) : 2 000 €
+- Identité graphique seule : 1 000 €
 
 **Options complémentaires :**
 - Maintenance mensuelle : 150 – 500 €/mois
@@ -62,10 +66,10 @@ Secteurs accompagnés : restauration, design, architecture, tech/startups, servi
 Artichaud Studio travaille en remote et accompagne des clients partout en France. Les échanges se font en visio, à chaque étape du projet.
 
 **Combien coûte la création d'un site internet ?**
-Un site vitrine professionnel démarre à 2 000€ pour une solution simple. Un site avancé avec direction artistique, SEO local et CMS coûte entre 5 000€ et 8 000€. Un e-commerce démarre à 8 000€. Devis gratuit sous 48h.
+Un site vitrine coûte entre 1 000 et 2 000 € et se crée en 1 à 2 semaines. Les formules à prix fixe sont à 1 500 € (site web) et 2 000 € (logo, mini-charte et site), en ligne en 7 jours ouvrés. Un e-commerce démarre à 8 000 €. Devis gratuit sous 48h.
 
 **Quel délai pour créer un site internet ?**
-4 à 6 semaines pour un site vitrine. 6 à 8 semaines pour un site avancé. 8 à 12 semaines pour un e-commerce. 3 à 6 mois pour du sur-mesure (API, fonctionnalités complexes).
+1 à 2 semaines pour un site vitrine, 7 jours ouvrés pour les formules à prix fixe et pour une refonte de site vitrine. 8 à 12 semaines pour un e-commerce. 3 à 6 mois pour du sur-mesure (API, fonctionnalités complexes).
 
 **Peut-on rencontrer Artichaud Studio ?**
 Oui, en visio, du lundi au vendredi. Le studio travaille en remote et n'a pas de bureau ouvert au public.
@@ -100,10 +104,15 @@ Oui, à partir de 150 €/mois. Inclus : mises à jour de sécurité, sauvegarde
 - [SEO et référencement naturel](https://artichaud-studio.fr/services/seo-referencement-naturel) : SEO technique, local, sémantique
 - [Branding et identité visuelle](https://artichaud-studio.fr/services/branding-identite-visuelle) : logo, charte graphique, systèmes visuels
 
-## Landing pages géo-ciblées
+## Offres et landing pages
 
-- [Création site internet Paris](https://artichaud-studio.fr/creation-site-internet-paris) : accompagnement web pour entreprises parisiennes
-- [Refonte site internet](https://artichaud-studio.fr/refonte-site-internet) : refonte UX/UI, migration, préservation SEO
+- [Site internet en 7 jours](https://artichaud-studio.fr/creation-site-internet-7-jours) : site web 1 500 €, pack complet 2 000 €, identité graphique 1 000 €, en ligne en 7 jours ouvrés
+- [Site internet pour restaurant](https://artichaud-studio.fr/creation-site-internet-restaurant) : menu, réservation en ligne, prêt en 7 jours
+- [Site internet pour artisan](https://artichaud-studio.fr/creation-site-internet-artisan) : galerie de réalisations, demande de devis, prêt en 7 jours
+- [Refonte de site internet](https://artichaud-studio.fr/refonte-site-internet) : refonte en 7 jours ouvrés pour 1 500 €, référencement conservé par redirections 301
+- [Création site internet Paris](https://artichaud-studio.fr/creation-site-internet-paris) : entreprises de Paris et d'Île-de-France, à distance
+- [Création site internet Boulogne-Billancourt](https://artichaud-studio.fr/creation-site-internet-boulogne-billancourt) : entreprises de Boulogne et du 92, à distance
+- [Création site internet en Loire-Atlantique](https://artichaud-studio.fr/creation-site-internet) : une page par ville de Loire-Atlantique (Saint-Nazaire, La Baule, Pornic, Guérande, Nantes…)
 
 ## Guides et contenus éditoriaux
 

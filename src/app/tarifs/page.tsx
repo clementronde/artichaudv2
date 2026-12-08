@@ -6,8 +6,8 @@ const pricingPlans = [
     id: 'vitrine',
     name: 'Site Vitrine',
     tagline: 'Pour présenter votre activité',
-    price: '2 000 - 8 000 €',
-    priceDetail: 'à partir de 2 000€',
+    price: '1 000 - 2 000 €',
+    priceDetail: 'à partir de 1 000€',
     description: 'Un site élégant pour valoriser votre entreprise et convertir vos visiteurs en clients.',
     features: [
       '5 à 10 pages',
@@ -21,7 +21,7 @@ const pricingPlans = [
     ],
     highlight: false,
     cta: 'Demander un devis',
-    timeline: '4-6 semaines'
+    timeline: '1-2 semaines'
   },
   {
     id: 'ecommerce',
@@ -80,7 +80,7 @@ const addons = [
 const faqsPricing = [
   {
     question: 'Pourquoi une telle fourchette de prix ?',
-    answer: 'Le prix dépend de la complexité du projet : nombre de pages, fonctionnalités spécifiques, design custom, intégrations tierces. Un site vitrine de 5 pages sera à 2000€, tandis qu\'un site de 20 pages avec animations avancées sera à 8000€.'
+    answer: 'Le prix dépend de la complexité du projet : nombre de pages, fonctionnalités spécifiques, design custom, intégrations tierces. Un site vitrine coûte entre 1 000 et 2 000 € selon le nombre de pages et les fonctionnalités ; un e-commerce ou un développement sur mesure demande un budget plus important.'
   },
   {
     question: 'Le prix inclut-il l\'hébergement ?',

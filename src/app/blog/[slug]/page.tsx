@@ -77,7 +77,7 @@ function getEndCta(tags: string[]) {
   }
   return {
     title: 'Un projet de site internet ?',
-    text: 'On en parle 30 minutes, gratuitement, et vous recevez un devis détaillé sous 24h. Un site vitrine démarre à 2 000 €.',
+    text: 'On en parle 30 minutes, gratuitement, et vous recevez un devis détaillé sous 24h. Un site vitrine coûte entre 1 000 et 2 000 €.',
     cta: 'Demander mon devis gratuit',
   };
 }

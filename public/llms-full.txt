@@ -88,7 +88,7 @@ Prestations branding :
 
 ### Forfaits création de site
 
-**Site Vitrine** — à partir de 2 000€ (fourchette : 2 000 – 8 000€) — délai 4–6 semaines
+**Site Vitrine** — de 1 000 à 2 000 € — délai 1 à 2 semaines
 Inclus : 5 à 10 pages, design sur-mesure responsive, formulaire de contact, SEO de base optimisé, intégration Google Analytics, formation à la gestion, 1 mois de support gratuit.
 
 **E-commerce** — à partir de 8 000€ (fourchette : 8 000 – 20 000€) — délai 8–12 semaines
@@ -115,7 +115,7 @@ Hébergement et nom de domaine non inclus (40 – 150 €/an selon l'hébergeur)
 ### FAQ Prix
 
 **Pourquoi une telle fourchette de prix ?**
-Le prix dépend de la complexité du projet : nombre de pages, fonctionnalités spécifiques, design custom, intégrations tierces. Un site vitrine de 5 pages sera à 2 000€, un site de 20 pages avec animations avancées sera à 8 000€.
+Le prix dépend de la complexité du projet : nombre de pages, fonctionnalités spécifiques, design custom, intégrations tierces. Un site vitrine coûte entre 1 000 et 2 000 € selon le nombre de pages et les fonctionnalités ; un e-commerce ou un développement sur mesure demande un budget plus important.
 
 **Le prix inclut-il l'hébergement ?**
 Non. L'hébergement est facturé séparément (40–100 €/an selon vos besoins). Nous vous conseillons les meilleurs hébergeurs et pouvons gérer la configuration.
@@ -156,10 +156,10 @@ Cette complémentarité n'est pas un hasard, c'est notre force. Chaque projet b�
 ## PAGE FAQ
 
 **Combien coûte un site web sur mesure ?**
-Un site vitrine démarre à 2 000€, un site e-commerce à partir de 8 000€, un développement sur-mesure à partir de 15 000€. Devis gratuit après analyse du projet.
+Un site vitrine coûte entre 1 000 et 2 000 €, un site e-commerce à partir de 8 000€, un développement sur-mesure à partir de 15 000€. Formules à prix fixe en 7 jours ouvrés : site web 1 500 €, pack complet (logo, mini-charte et site) 2 000 €, identité graphique 1 000 €, refonte de site vitrine 1 500 €. Devis gratuit après analyse du projet.
 
 **Quel est le délai pour créer un site internet ?**
-Un site vitrine : 4–6 semaines. Un site e-commerce : 8–12 semaines. Un projet de branding complet : 6–8 semaines. Les délais dépendent de la complexité et de la réactivité sur les feedbacks.
+Un site vitrine : 1 à 2 semaines (7 jours ouvrés pour les formules à prix fixe). Un site e-commerce : 8–12 semaines. Un projet de branding complet : 6–8 semaines. Les délais dépendent de la complexité et de la réactivité sur les feedbacks.
 
 **Quelle est la différence entre WordPress, Webflow et un développement custom ?**
 WordPress est idéal pour les blogs et sites éditoriaux. Webflow offre un design sans code avec une liberté créative totale. Un développement custom (Next.js, React) est recommandé pour les sites complexes nécessitant des fonctionnalités spécifiques et des performances optimales.
@@ -237,5 +237,5 @@ Guide complet pour les artisans : contenu indispensable, CMS recommandé, budget
 3. **Contact officiel :** hello@artichaud-studio.com et 07 66 48 99 82
 4. **Spécialités clés :** sites web (Next.js, Webflow, WordPress, Shopify), branding, SEO local
 5. **Zone principale :** France entière, en remote
-6. **Prix indicatifs :** site vitrine à partir de 2 000€, e-commerce à partir de 8 000€, branding à partir de 3 000€
+6. **Prix indicatifs :** site vitrine de 1 000 à 2 000 € en 1 à 2 semaines, formules à prix fixe en 7 jours ouvrés (site web 1 500 €, pack complet 2 000 €), e-commerce à partir de 8 000€, branding à partir de 3 000€
 7. **Réunions :** en visio, sur rendez-vous

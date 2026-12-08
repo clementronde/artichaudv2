@@ -69,11 +69,11 @@ const proofLinks = [
 const faqItems = [
   {
     question: 'Combien coûte la création d’un site internet ?',
-    answer: 'Le budget dépend du nombre de pages, du niveau de direction artistique, du CMS, des contenus et des besoins SEO. Un site vitrine professionnel démarre généralement autour de 3 500 euros.',
+    answer: 'Le budget dépend du nombre de pages, du niveau de direction artistique, du CMS, des contenus et des besoins SEO. Un site vitrine professionnel coûte entre 1 000 et 2 000 euros.',
   },
   {
     question: 'Combien de temps faut-il prévoir ?',
-    answer: 'Un site vitrine demande souvent 4 à 6 semaines. Une refonte ou un site avec CMS peut demander 8 à 12 semaines selon les contenus, les validations et les intégrations.',
+    answer: 'Un site vitrine se crée en 1 à 2 semaines, et la refonte d’un site vitrine en 7 jours ouvrés. Un site plus riche en contenus ou en intégrations demande davantage, selon les validations.',
   },
   {
     question: 'Le site sera-t-il optimisé pour Google ?',

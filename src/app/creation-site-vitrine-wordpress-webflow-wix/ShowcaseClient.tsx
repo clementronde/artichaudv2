@@ -384,7 +384,7 @@ export default function ShowcaseClient() {
             />
             <AccordionItem 
                 question="Combien coûte un site vitrine chez Artichaud ?" 
-                answer="Nos packs démarrent à partir de 2000€ pour une solution vitrine essentielle. Pour un site sur-mesure avec stratégie de marque et développement complexe, les budgets se situent généralement entre 4000€ et 8000€. Contactez-nous pour un devis précis." 
+                answer="Un site vitrine coûte entre 1 000 et 2 000 € et se crée en 1 à 2 semaines. Pour une boutique en ligne ou un développement sur mesure, le budget est plus important : contactez-nous pour un devis précis." 
             />
           </div>
         </div>

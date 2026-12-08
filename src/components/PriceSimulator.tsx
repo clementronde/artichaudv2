@@ -6,7 +6,7 @@ import Link from 'next/link'
 
 // --- CONFIGURATION DES PRIX ---
 const BASE_RATES = {
-  vitrine: 2000,
+  vitrine: 1000,
   ecommerce: 5000,
   custom: 8000
 }

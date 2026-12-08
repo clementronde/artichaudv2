@@ -70,8 +70,8 @@ export const offers: Record<OfferId, Offer> = {
     budget: 'small',
   },
   'pack-vitrine': {
-    label: { fr: 'Pack Vitrine — dès 2 000 €', en: 'Vitrine pack — from €2,000' },
-    value: 2000,
+    label: { fr: 'Pack Vitrine — 1 000 à 2 000 €', en: 'Vitrine pack — €1,000 to €2,000' },
+    value: 1000,
     services: ['webdesign', 'webdev'],
     budget: 'small',
   },
