@@ -335,11 +335,12 @@ Next.js de 16.4.3 à 16.4.6 (failles de sécurité). Calcul des notes et du verd
 
 - **Ce que fait l'outil.** Le prospect tape son adresse et obtient un bilan en mots simples : note sur 100, réponse à
   « Votre site vous sert-il ? » (4 niveaux), quatre piliers (Rapidité 30, Visibilité sur Google 25, Prise de contact
-  25, Confort sur mobile 20), recommandations par priorité, chacune reliée à la formule qui la règle (Suivi Présence
+  25, Confort sur mobile 20 ; cinq avec le design, voir plus bas), recommandations par priorité, chacune reliée à la formule qui la règle (Suivi Présence
   350 €/mois ou Refresh 1 500 €), puis le formulaire de rappel pré-rempli avec l'adresse et la note.
 - **Sources des mesures.** Google PageSpeed Insights v5 (Lighthouse mobile, données CrUX des vrais visiteurs,
-  capture d'écran) et le HTML de la page lu par notre serveur. L'outil ne juge pas l'esthétique : le pilier mobile
-  ne contient que des tests mesurables (viewport, zoom, contraste, taille des boutons et du texte).
+  capture d'écran) et le HTML de la page lu par notre serveur. Le pilier mobile ne contient que des tests mesurables
+  (viewport, zoom, contraste, taille des boutons et du texte). L'esthétique n'était pas jugée dans la PR #40 :
+  c'est l'objet de la PR #42 (section suivante).
 - **Gabarit.** `MetierLanding`, comme toutes les landings : l'outil est dans le hero (`heroAction`), le bilan s'affiche
   juste en dessous (`afterHero`), puis formules, étapes, avis et formulaire. Textes SEO dans `analyseSeo`
   (`landingSeoContent.ts`) : « Quatre questions sur votre site », « Comment lire votre bilan », « Ce que l'outil ne
@@ -377,6 +378,48 @@ Next.js de 16.4.3 à 16.4.6 (failles de sécurité). Calcul des notes et du verd
   - Mentions légales : dire que l'adresse analysée est transmise à Google PageSpeed Insights.
   - Choix à valider : une vitesse moyenne (50 à 89) renvoie vers le suivi mensuel, pas vers la refonte.
   - Lier l'outil depuis les articles vitesse, refonte et « prix d'un site », et depuis la landing Refonte.
+
+### Avis sur le design et qualité du site (9 décembre 2026)
+
+Demande de Clément après un test sur draxintegrations.fr (site de 2015, très daté) : le bilan ne proposait qu'une
+refonte « pour la vitesse » et ne disait rien de l'apparence, qui est pourtant ce qui fait partir un client.
+Branche `claude/analyse-site-design`, commit `ee2f39a`, **PR #42 ouverte, pas encore fusionnée**.
+
+- **Choix de Clément.** Design jugé par une IA, **Claude Sonnet 5.5**, payée par une clé API Anthropic
+  (`ANTHROPIC_API_KEY`). Coût estimé : environ 2 centimes par analyse, au tarif de 2 $ / 10 $ le million de jetons
+  en entrée / sortie.
+- **Pilier « Design et finition », 25 % de la note.** Nouveaux poids : design 25, rapidité 20, Google 20,
+  contact 20, mobile 15. Le pilier vaut 60 % avis de Claude + 40 % vérifications de finition ; sans clé, la
+  finition seule, et le bilan le signale.
+- **Avis de Claude.** Il regarde les captures du premier écran, sur téléphone et sur ordinateur (PageSpeed lancé
+  en mobile et en ordinateur). Six critères notés de 0 à 10 sur une échelle fixe : modernité, clarté du message,
+  lisibilité, mise en page, finition et confiance, appel à l'action. Il donne aussi une première impression, les
+  problèmes qui peuvent faire partir un client et les points forts. Consigne d'être juste, de dire « daté » et
+  jamais « moche », et de ne pas vendre de refonte. Le bilan présente l'avis comme celui d'une IA, pas comme une
+  mesure.
+- **Vérifications de finition, sans IA.** Année « © » du bas de page, briques techniques anciennes (jQuery < 3,
+  Bootstrap < 4, WordPress < 6, Revolution Slider, Flash, code pour Internet Explorer…), mentions légales, liens
+  cassés (25 vers le site, 10 vers d'autres sites), images floues ou déformées, erreurs de chargement.
+- **Verdict.** Un avis design sous 40 limite le verdict à « Pas assez ». Sous 50, la première recommandation est
+  « Moderniser l'apparence de votre site » (refonte).
+- **Test sur draxintegrations.fr, sans l'IA.** « © 2015 », quatre briques anciennes (jQuery 1.12, WordPress 5.0,
+  Revolution Slider, code pour Internet Explorer), pas de mentions légales, un lien vers un site disparu : pilier
+  design à 16 sur 100.
+- **Chiffre ajouté, vérifié à la source.** Mentions obligatoires sur le site d'une entreprise, amende jusqu'à
+  75 000 € pour une entreprise individuelle et 375 000 € pour une société (entreprendre.service-public.gouv.fr,
+  fiche F37351). Il sert dans la recommandation « Ajouter vos mentions légales ».
+- **Textes mis à jour.** Titre et description de la page (« design, vitesse, SEO »), « Cinq questions sur votre
+  site », poids de la note, « Ce que l'outil ne fait pas », FAQ (« Comment l'IA juge-t-elle le design ? »), note
+  sous le formulaire : les captures partent chez Anthropic.
+- **À retenir pour d'autres outils gratuits** (a-reproduire) : quand une IA donne un avis, le dire clairement, lui
+  donner une grille et une échelle fixes, et compléter son avis par des vérifications mesurables qui tiennent seules
+  si l'IA n'est pas disponible. Borner la dépense (limite par jour dans le code et limite mensuelle dans la console).
+- **Reste à faire.**
+  - Clément : ajouter `ANTHROPIC_API_KEY` dans Vercel (Production et Preview), puis tester l'aperçu de la PR #42 sur
+    draxintegrations.fr. Aucun vrai appel à Claude n'a encore été testé.
+  - Clément : fixer une limite de dépense mensuelle dans la console Anthropic.
+  - Mentions légales du site : dire aussi que les captures sont transmises à Anthropic.
+  - Chaque analyse lance deux tests PageSpeed au lieu d'un : surveiller le quota dans Google Cloud.
 
 ## Maillage du blog (9 décembre 2026)
 
