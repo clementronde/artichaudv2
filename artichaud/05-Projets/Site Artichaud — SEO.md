@@ -261,6 +261,55 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
 - **Guide restaurant** : écrire les sections C1 (quelle solution) et C2 (étapes) du rapport, puis changer le
   titre.
 
+## Stratégie éditoriale (8 décembre 2026)
+
+Méthode : [[Stratégie éditoriale d'un site vitrine]]. Rapport complet dans le dépôt du site :
+`artichaud-studio.fr-audit/STRATEGIE-EDITORIALE-2026-12-08.md`.
+
+- **Constat.**
+  - Le blog porte 8 974 des 12 912 impressions de pages, mais seulement 10 clics.
+  - Requêtes en forme de question : 686 impressions, 0 clic.
+  - « Faut-il un site » : environ 20 impressions en 3 mois.
+  - Actualité Google, IA, tutos SEO : environ 0. L'article « piliers SEO 2026 » n'a eu aucune impression.
+- **CRM Notion** (66 prospects, tous en prospection directe) :
+
+  | Secteur | Prospects |
+  |---|---|
+  | Restauration | 19 |
+  | Santé / bien-être | 14 |
+  | Services B2B | 11 |
+  | Artisanat | 8 |
+
+- **Niches, par ordre de priorité.**
+  1. Artisans du bâtiment (menuisier d'abord : 172 impressions sans page dédiée).
+  2. Restaurants.
+  3. Refonte.
+  4. Visibilité locale et IA, vers `/offre/presence-en-ligne` (page non indexée, 350 €/mois).
+
+  Santé / bien-être plus tard, avec un article test.
+- **Positionnement.** Les prix affichés ne suffisent plus : Kacz Web (dès 490 €) et Lucas Fonseque (800 à 5 000 € HT),
+  indépendants à distance, le font déjà. À répéter dans chaque article :
+  - le délai de 7 jours ouvrés, contre 14 à 15 jours chez les moins chers ;
+  - un studio de design (identité et site dans le pack à 2 000 €) ;
+  - deux personnes nommées.
+- **Rythme.** Une action par semaine, en alternant un nouvel article et une vraie mise à jour. Calendrier du 14/12 au
+  01/02 dans le rapport.
+- **Articles à reprendre.**
+  - « Prix site vitrine Île-de-France » : 27 impressions. Le reprendre en angle national (le studio travaille à
+    distance).
+  - « Refonte, quand et comment » : 0 impression, alors que « quand refaire son site » est l'une des meilleures cibles.
+  - « Créer un site internet pour son entreprise » : 618 impressions, position 14, aucun lien entrant.
+- **Correction GEO faite le 08/12 (non commitée).** Un résumé IA attribuait à Artichaud « 5 à 8 semaines », la moyenne
+  du marché citée dans l'article délai. Corrigé : description, résumé, titre de colonne « Délai moyen du marché », lien
+  vers le délai Artichaud, conclusion.
+- **À coder ensuite** (pas fait) :
+  - `getEndCta` (`src/app/blog/[slug]/page.tsx`) doit renvoyer à la landing du sujet, pas à `/contact` ;
+  - le bloc `relatedLinkGroups.editorial` doit être remplacé par un bloc propre à chaque groupe ;
+  - les 4 articles orphelins doivent être reliés ;
+  - un encadré prix et délai en tête d'article.
+- **Années dans les titres.** 12 articles sur 18 ont « 2026 » dans leur titre. Ne passer à 2027 que ceux qui sont
+  vraiment mis à jour.
+
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,

@@ -1,0 +1,125 @@
+---
+tags: [methode, seo, geo, contenu, blog, maillage, a-reproduire]
+maj: 2026-12-08
+source: analyse du 2026-12-08 pour le site Artichaud (Search Console 3 mois, inventaire du blog, CRM, résultats de recherche sur 30 requêtes, benchmark de 12 concurrents, études sur les aperçus IA, consignes Google) — rapport complet dans le dépôt du site, `artichaud-studio.fr-audit/STRATEGIE-EDITORIALE-2026-12-08.md`
+---
+
+# Stratégie éditoriale d'un site vitrine
+
+Méthode pour décider **sur quoi écrire, à quel rythme et vers quelles pages**, quand le blog doit amener des clients
+à un studio ou à un client qui vend un service (artisan, restaurant, TPE). Elle complète le
+[[Playbook SEO par priorité]] (les mises à jour passent avant les nouveaux articles) et les
+[[Règles chiffrées SEO]].
+
+## 1. Choisir les sujets : écrire pour celui qui va acheter
+
+Un sujet vaut la peine si les trois conditions sont réunies :
+1. **c'est une question d'achat** : combien, en combien de temps, avec qui, quelle solution, pour mon métier ;
+2. **le top 10 est accessible** : petites agences, freelances, pas seulement des médias, des éditeurs ou des
+   plateformes ;
+3. **on a un chiffre ou un cas à nous** : prix, délai, projet réel, erreur vue chez un client.
+
+| Famille de sujets | Verdict | Pourquoi (constaté le 08/12/2026) |
+|---|---|---|
+| Actualité Google (core update, algorithme) | **non** | médias SEO en tête, lecteurs SEO, sujet périmé en quelques semaines ; aucune agence française pour TPE ne sort ; article « SEO en 2026 » d'Artichaud : 0 impression |
+| Tutos de référencement | **non** | Google, plateformes de formation, éditeurs ; le lecteur veut faire seul et gratuitement ; aperçus IA très présents |
+| « Pourquoi / faut-il avoir un site » | **en section, pas en article** | Wix, banques, juridique en tête ; demande quasi nulle dans Search Console ; à mettre dans les guides métier |
+| Comparatif d'outils générique (« wix ou wordpress ») | **non** | sites anglophones et éditeurs ; garder seulement l'angle métier (« quelle solution pour un artisan ») |
+| Sujets de designer (rebranding, UI, stack) | **non** | 0 impression ; utiles comme preuves, pas comme source de trafic |
+| Prix, délai, « soi-même ou agence », « quand refaire son site » | **oui** | petites structures en tête (10 sur 10 pour « soi-même ou agence », 9 sur 9 pour « quand refaire ») |
+| Site internet + métier (plombier, électricien, menuisier) | **oui, en landing** | requête d'achat, Google montre des pages d'offre → page de conversion par métier, pas un article |
+| Visibilité locale (fiche Google, Maps, fiche ChatGPT) | **oui** | mène à une offre de suivi ; résultats accessibles |
+
+La seule actualité à couvrir : une nouveauté qui change quelque chose pour le client final **et** mène à une offre.
+Exemple : « Businesses in ChatGPT », bêta lancée vers le 10/11/2026. On peut revendiquer sa fiche en France, alors que
+des pages bien placées disent encore que c'est impossible.
+
+## 2. Choisir les niches
+
+Croiser trois sources et ne garder que ce qui revient au moins deux fois :
+- **la demande déjà reçue** : Search Console, par groupe de requêtes et par intention ;
+- **les secteurs prospectés à la main** : le CRM, en agrégats seulement ;
+- **l'accessibilité des résultats** (tableau ci-dessus).
+
+Pages métier : 3 à 5 au plus, ajoutées une par une après mesure. Chacune doit avoir un contenu propre au métier, pas
+le même gabarit avec un autre nom : c'est le cas type de la règle de Google sur le contenu à grande échelle.
+
+## 3. Ce qui relie l'article à l'offre (schéma des concurrents qui y arrivent)
+
+1. **Le prix et le délai dès le début**, dans un encadré : formule, prix, délai, lien vers la landing.
+2. **Une question d'acheteur** comme sujet, pas un sujet SEO.
+3. **Des données propres** que d'autres pourront citer : prix réels, délais réels, résultats d'un client.
+4. **Un récit de projet réel**, pas de cas inventé ni de prénom seul.
+5. **Un contact déjà qualifié** : formulaire de la landing ou formulaire pré-rempli par offre, pas un `/contact`
+   générique.
+6. **Un auteur nommé**, à la première personne.
+7. **Des liens vers les pages métier.**
+8. **Un aimant léger lié à la décision** : modèle de cahier des charges, simulateur de prix, audit du site.
+
+Erreurs vues chez les concurrents :
+- volume sur gabarit (pages ville identiques, budgets en FCFA dans un article sur Toulouse) ;
+- blog hors cible (actualité tech, IA) ;
+- année dans le titre sans mise à jour ;
+- preuves invérifiables ;
+- pages ville sans preuve locale.
+
+## 4. Le rythme
+
+- **Une action de contenu par semaine**, en alternant un nouvel article et la mise à jour réelle d'un article qui a
+  déjà des impressions.
+- Rien ne prouve qu'une fréquence plus élevée aide un petit site.
+  - Google dit que la fréquence n'est pas un critère (John Mueller, 2023).
+  - Le chiffre « 16 articles par mois = 3,5 fois plus de trafic » vient de HubSpot (2015) : une corrélation, publiée
+    par un éditeur.
+  - Kacz Web, indépendant, sort sur les requêtes artisan avec 1 article en 3 mois.
+- Google cite comme signaux d'alerte :
+  - beaucoup de sujets en espérant que certains percent ;
+  - un nombre de mots visé ;
+  - une date changée sans vraie mise à jour ;
+  - un sujet choisi parce qu'il est tendance.
+- **L'année dans le titre** ne change qu'avec une vraie mise à jour.
+
+## 5. Le maillage
+
+Pour chaque niche, trois niveaux reliés entre eux :
+- en haut, la landing (conversion) ;
+- au milieu, le guide pilier ;
+- en dessous, les articles satellites.
+
+Règles :
+1. **Chaque article a une destination principale : la landing de son sujet.** Le bandeau de fin et l'encadré du début
+   y renvoient.
+2. **Le bloc « à lire aussi » est propre au groupe** : le pilier, un satellite, la landing. Jamais la même liste sur
+   tous les articles.
+3. **Pas d'article orphelin** : à la publication, au moins 2 liens depuis des articles du même groupe, dans le texte,
+   avec une ancre qui décrit la page cible.
+4. **La landing renvoie au pilier** par un seul lien. Son menu réduit reste tel quel.
+
+## 6. Écrire pour les IA (GEO)
+
+- Un chiffre qui répond à la question dans le résumé du haut, avec le nom de l'entreprise à côté de **son** chiffre.
+- **Tableaux sans ambiguïté.** Un résumé IA a attribué à Artichaud « 5 à 8 semaines », la moyenne du marché citée dans
+  son article. Il faut écrire « moyenne du marché » dans le titre de colonne, la description et le résumé.
+- Chiffres sourcés, auteur nommé, date de mise à jour réelle.
+- Être cité dans l'aperçu IA vaut mieux qu'être en dessous : selon Seer Interactive (2025), +35 % de clics naturels
+  quand la marque est citée.
+- Sous un aperçu IA, le taux de clic d'une requête d'information s'effondre :
+  - Ahrefs : environ −58 % en position 1 entre décembre 2023 et décembre 2025 ;
+  - Seer : −61 % ;
+  - Pew : 8 % de clics avec résumé, 15 % sans.
+
+  Raison de plus pour viser les requêtes d'achat.
+
+## Sources
+
+- Google, contenu à grande échelle :
+  https://developers.google.com/search/docs/essentials/spam-policies?hl=fr#scaled-content
+- Google, contenu utile : https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=fr
+- John Mueller sur la fréquence : https://www.seroundtable.com/google-publishing-frequency-spam-34744.html
+- Ahrefs : https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/
+- Seer Interactive : https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update
+- Pew Research :
+  https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+- OpenAI, fiches entreprises : https://help.openai.com/fr-fr/articles/20001635
+
+Application au site Artichaud : [[Site Artichaud — SEO]] · pièges : [[Compétences — SEO]].

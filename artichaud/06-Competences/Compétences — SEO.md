@@ -10,6 +10,11 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
 [[Skill artichaud-seo]] ; compléter à chaque nouveau problème résolu.
 
 ## 1. Priorités
+- **Blog : écrire pour l'acheteur, pas pour le curieux** ([[Stratégie éditoriale d'un site vitrine]]). Sur le site
+  Artichaud, les sujets actualité Google, tutos SEO et « faut-il un site » ont eu ~0 impression en 3 mois. Les
+  requêtes d'achat (métier, prix, délai) en ont eu des milliers.
+- **Un tableau de moyennes du marché doit le dire** dans le titre de colonne, la description et le résumé. Sinon les
+  IA attribuent la moyenne à l'entreprise : « 5 à 8 semaines selon Artichaud Studio », vu le 08/12/2026.
 - **Avant de réécrire une page, partir des requêtes qu'elle reçoit déjà** ([[Requêtes manquantes d'une page]]) :
   sur le guide artisan, les manques étaient les étapes, le choix de solution et les métiers, pas la requête de tête.
 - En position 50 et plus, le titre pèse peu : changer le contenu d'abord, le titre ensuite.
