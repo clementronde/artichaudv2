@@ -47,6 +47,11 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
   Tools** le fait pour Copilot ([[Outils SEO]]).
 - Des requêtes de navigation vers d'autres sites (« site internet artisan-conseils.fr ») gonflent les impressions
   d'une page : les écarter avant d'analyser.
+- **Être cité par une IA ne suit pas le classement Google** : le guide restaurant, en position 42 sur Google, fait
+  25 % des citations de Copilot sur « site internet pour restaurant » (Bing AI Performance, déc. 2026). Mesurer les
+  deux.
+- La propriété Bing d'Artichaud porte le `www.` alors que le site canonique n'en a pas : utiliser l'adresse exacte
+  de la propriété dans l'API et les URL de rapports.
 - L'outil de recherche web de Claude n'est pas localisé en France : recouper sur google.fr en navigation privée
   avant de choisir le format d'une page.
 

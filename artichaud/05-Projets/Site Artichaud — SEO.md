@@ -96,6 +96,37 @@ Méthode [[Requêtes manquantes d'une page]], données Google seulement (Bing pa
 - Reste : C3 (cas Destiny Carnets, après l'entretien de 30 min), C4 (métiers), C5 (FAQ bâtiment, maintenance, SEO),
   C6 (chiffres non sourcés), C7 (mentions de Boulogne), puis le titre. Relever les positions vers le 8 janvier.
 
+## Bing Webmaster Tools (relevé du 8 décembre 2026, 08/09 → 06/12)
+
+Connexion par le compte Google du studio. La propriété Bing est **`https://www.artichaud-studio.fr/`** (avec www),
+mais les pages citées sont bien les URL sans www. À passer tel quel à `bing.py`.
+
+- Recherche Bing : 324 impressions, 12 clics (CTR 3,7 %, contre 0,6 % sur Google).
+- **AI Performance : 157 citations** dans Copilot et les résumés IA de Bing.
+
+| Page citée | Citations |
+|---|---|
+| /blog/site-internet-restaurant-guide | 114 |
+| /blog/delai-creation-site-internet | 25 |
+| /blog/site-vitrine-ou-ecommerce-quelle-difference | 12 |
+| /blog/site-internet-artisan-guide-complet | 4 |
+| /blog/creer-site-internet-entreprise | 2 |
+
+| Requête qui déclenche la citation | Intention (Bing) | Citations | Part de citation |
+|---|---|---|---|
+| creation site internet pour restaurant | Creation | 18 | 25 % |
+| site internet pour restaurant | Informational | 18 | 25 % |
+| temps moyen création site web | Informational | 9 | 13 % |
+| création site internet restaurant | Learn and Solve | 7 | 24 % |
+| temps création site web basique | Learn and Solve | 7 | 15 % |
+
+- Le guide restaurant est en position 42 sur Google, mais il fait **un quart des citations** de Copilot sur sa
+  requête : être cité par une IA ne suit pas le classement Google.
+- Les citations s'arrêtent presque après le 3 novembre (2 le 19/11, 2 le 02/12) : **à surveiller**. Regarder
+  l'exploration de Bingbot et les pages citées au prochain relevé.
+- Conséquence : le guide restaurant mérite la même analyse que le guide artisan ([[Requêtes manquantes d'une page]]),
+  et l'article délai, déjà cité, doit garder ses durées en tête de réponse.
+
 ## Décisions et points ouverts
 
 - **Page Boulogne** (groupe le plus proche de la page 1) : la reformuler en « studio à distance qui travaille avec
@@ -107,8 +138,8 @@ Méthode [[Requêtes manquantes d'une page]], données Google seulement (Bing pa
 - Liens « réalisé par Artichaud » sur les sites clients en ligne.
 - Images de partage `.avif` des articles et projets à convertir en JPG.
 - Suivi de la visibilité IA avec une liste fixe de prompts ([[Suivi de la visibilité IA]]).
-- Bing Webmaster Tools : connexion en cours le 8/12 (compte Google artichaud.studio). Ensuite : clé API rangée en
-  local par Clément, test de `bing.py`, lecture du rapport AI Performance, analyse du guide artisan avec `--bing`.
+- Bing : clé API à générer par Clément (Paramètres → API access → Generate Key), puis test de `bing.py` et analyse
+  du guide artisan avec `--bing`.
 
 ## Prochain relevé
 

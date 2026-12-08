@@ -53,6 +53,12 @@ d'un outil, c'est souvent sa méthode : elle est recopiée dans les notes de mé
   `%USERPROFILE%\.config\bing-webmaster\api_key.txt` (commande PowerShell dans la fiche du skill). Hors dépôt,
   hors OneDrive.
 - AI Performance n'a pas d'API connue : le lire dans l'interface (navigateur intégré de Claude, session connectée).
+  Adresses directes :
+  - `https://www.bing.com/webmasters/aiperformance?siteUrl=<propriété>` (onglets Grounding Queries / Pages,
+    bouton Download all) ;
+  - `https://www.bing.com/webmasters/searchperf?siteUrl=<propriété>` (performances de recherche).
+- La propriété peut porter le `www.` même si le site canonique n'en a pas (cas d'Artichaud) : copier l'adresse exacte
+  depuis l'interface.
 - Sources : [annonce Bing (février 2026)](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview),
   [mise à jour de juin 2026](https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare),
   [accès à l'API](https://learn.microsoft.com/en-ca/bingwebmaster/getting-access).
