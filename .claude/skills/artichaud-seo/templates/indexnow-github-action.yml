@@ -1,0 +1,55 @@
+# Modèle : copier dans .github/workflows/indexnow.yml du site, puis remplacer SITE, HOST et KEY.
+# Prérequis : site déployé par Vercel depuis GitHub (Vercel crée les déploiements GitHub, environnement
+# « Production » : le vérifier avec gh api repos/<owner>/<repo>/deployments), fichier <KEY>.txt servi à la
+# racine du site, sitemap.xml en ligne. Écrit pour artichaud-studio.fr le 08/12/2026.
+
+# Après chaque mise en ligne réussie sur Vercel (production), envoie toutes les URL
+# du sitemap à IndexNow (Bing, Yandex, Seznam…). La clé IndexNow est publique par
+# conception (servie à la racine du site) : aucun secret n'est nécessaire.
+# Lancement manuel possible depuis l'onglet Actions de GitHub (« Run workflow »).
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  indexnow:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://exemple.fr
+      HOST: exemple.fr
+      KEY: <clé IndexNow du site>
+    steps:
+      - name: Envoyer les URL du sitemap à IndexNow
+        run: |
+          set -euo pipefail
+          curl -fsSL "$SITE/sitemap.xml" \
+            | grep -o '<loc>[^<]*</loc>' \
+            | sed -e 's#<loc>##' -e 's#</loc>##' > urls.txt
+          count=$(wc -l < urls.txt)
+          if [ "$count" -eq 0 ]; then
+            echo "::error::Aucune URL trouvée dans $SITE/sitemap.xml"
+            exit 1
+          fi
+          jq -R . urls.txt | jq -s \
+            --arg host "$HOST" --arg key "$KEY" --arg keyLocation "$SITE/$KEY.txt" \
+            '{host: $host, key: $key, keyLocation: $keyLocation, urlList: .}' > body.json
+          code=$(curl -sS -o response.txt -w '%{http_code}' \
+            -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data @body.json)
+          echo "IndexNow : HTTP $code pour $count URL"
+          cat response.txt
+          # 200 = reçu, 202 = reçu, clé en cours de vérification
+          if [ "$code" != "200" ] && [ "$code" != "202" ]; then
+            echo "::error::IndexNow a refusé l'envoi (HTTP $code)"
+            exit 1
+          fi

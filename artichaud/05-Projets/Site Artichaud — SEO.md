@@ -1,0 +1,251 @@
+---
+tags: [projet, seo, artichaud, a-reproduire]
+client: Artichaud Studio (site du studio)
+statut: en cours
+maj: 2026-12-08
+---
+
+# Site Artichaud — SEO
+
+Référencement du site du studio, **artichaud-studio.fr** : Next.js 16 sur Vercel, branche `main` du dépôt
+`artichaudv2`, blog en MDX. Propriété Search Console : `sc-domain:artichaud-studio.fr`, lue avec
+[[Google Search Console (mcp-gsc)]]. Méthode : [[Playbook SEO par priorité]] · commande : [[Skill artichaud-seo]].
+
+Fichiers dans le dépôt du site :
+- `SEO-TRACKING.md` : indicateurs et journal des actions ;
+- `artichaud-studio.fr-audit/FULL-AUDIT-REPORT.md` et `ACTION-PLAN.md` : audit du 17/10/2026, avec `findings/` ;
+- `artichaud-studio.fr-audit/PLAN-SEO-2026-12-08.md` : plan S → D, avec qui fait quoi.
+
+## Positionnement et offre (à respecter dans tous les contenus)
+
+- Depuis le **26/10/2026**, studio **à distance** : Boulogne-Billancourt est retirée du site. La page Boulogne existe
+  encore mais n'est plus liée.
+- Prix fixes, source `src/data/offers.ts` : site 1 500 €, identité graphique 1 000 €, pack complet 2 000 €, en ligne en
+  7 jours. Les mêmes formules existent pour artisan, restaurant et « site en 7 jours ».
+- Landings : restaurant (22/10), artisan (23/10), site en 7 jours (26/10), villes de Loire-Atlantique (10/11).
+- Pas de contenu sur l'hébergement, les VPS ou les registrars.
+
+## Historique
+
+| Date | Étape | Chiffres |
+|---|---|---|
+| 06/08/2026 | Audit complet claude-seo, phase technique corrigée | score ~65/100, E-E-A-T 35 |
+| 07/08/2026 | Search Console et GA4 branchés, suivi des leads `generate_lead` | 3 170 impressions, 19 clics, position 41,5 (3 mois) |
+| 17/10/2026 | 2ᵉ audit (sans données Search Console) | 71/100, E-E-A-T 46 ; frein = confiance et preuves |
+| 26/10/2026 | Passage au positionnement à distance, Boulogne retirée | — |
+| 08/12/2026 | Search Console via mcp-gsc, playbook S → D appliqué | 12 380 impressions, 74 clics, CTR 0,6 %, position 35,2 (07/09 → 06/12) |
+
+## Relevé du 8 décembre 2026 (07/09 → 06/12)
+
+| Groupe de requêtes (hors marque) | Impressions | Clics | Position | Page montrée |
+|---|---|---|---|---|
+| Artisan (+ menuisier, plombier…) | 5 193 | 0 | 55,7 | guide blog artisan |
+| Boulogne / 92 | 1 792 | 0 | 11,8 | page Boulogne (plus liée) |
+| Restaurant | 1 138 | 0 | 41,6 | guide blog restaurant |
+| Webflow | 363 | 0 | 16,0 | article Webflow (position 2 à 8 sur les 2 requêtes principales) |
+| Délai | 250 | 1 | 22,1 | article délai |
+
+- Plus de 90 % des impressions hors marque sont des requêtes d'achat : **la demande existe, la position manque**.
+- Les 28 landings et pages villes inspectées sont indexées (crawl du 11/11 au 04/12).
+- « création site internet artisan » : surtout des guides et comparatifs dans Google (La Fabrique du Net ×2, Codeur,
+  WP Marmite, Obat, independant.io). C'est donc le guide qu'il faut faire monter ; la landing vise « clé en main »,
+  « tout compris ».
+- CTR sous le plancher : « création site vitrine » en position 1,0 avec 145 impressions et 0 clic (guide « créer un
+  site internet ») ; « webflow pour pme » en position 2,5, 94 impressions, 0 clic. Possible aperçu IA : à vérifier
+  dans la page de résultats.
+- Requêtes émergentes : « création sites web artisan » (8 → 262 impressions), « création site internet menuisier »
+  (19 → 112), « combien de temps pour créer un site internet » (23 → 106), « agence web boulogne » (35 → 223).
+- Cannibalisation : « site internet clé en main artisan », le guide (position 67) passe devant la landing (56). Sur
+  « création site internet pornic », la page La Plaine-sur-Mer (25) passe devant la page Pornic (46).
+- Longue traîne (5 mots ou plus) : 202 couples requête/page, 2 439 impressions ; « quel site internet choisir pour un
+  restaurant ? » en position 6,6.
+
+## Actions du 8 décembre 2026 (non commitées sur `main` à cette date)
+
+- **S** :
+  - prix fixes et lien vers la landing dans la section prix des guides artisan et restaurant (ils annonçaient « 3 000
+    à 6 000 € en studio ») ;
+  - liens vers les landings restaurant, artisan et 7 jours depuis 4 articles et depuis le footer (aucun lien entrant
+    avant) ;
+  - guide général relié aux guides artisan et restaurant ;
+  - titres Google réécrits sur les articles délai et Webflow.
+- **D** :
+  - image de partage par défaut dans le layout et dans chaque `openGraph` de page ;
+  - sitemap sans fausses dates ;
+  - JSON-LD `WebSite`, `Service` (`ServiceJsonLd`), fil d'Ariane séparé de `BlogPosting` ;
+  - titres trop longs sans suffixe (`pageTitle()`).
+
+## Analyse du guide artisan (8 décembre 2026)
+
+Méthode [[Requêtes manquantes d'une page]], données Google seulement (Bing pas encore branché). Résultat complet :
+`artichaud-studio.fr-audit/ANALYSE-guide-artisan-2026-12-08.md`, export `requetes-guide-artisan-2026-12-08.csv`.
+
+- 118 requêtes, 5 228 impressions, 0 clic, position 57.
+- Manques : étapes pour créer le site (62 impressions), choix de solution (231 impressions, Google montre des
+  comparatifs d'outils ; « solution site internet artisan » en position 26), métiers (270 impressions, Google montre
+  des pages par métier), cas client réel et exemples de sites.
+- Mauvaise intention : « clé en main » / « tout compris » → landing (proposer le titre « Site internet clé en main
+  pour artisan, prêt en 7 jours »).
+- À corriger : cas pratique hypothétique (électricien à Boulogne), deux chiffres non sourcés, mentions de Boulogne et
+  de la région parisienne.
+- Fait le jour même : le résumé en tête d'article cite le prix fixe Artichaud (il annonçait « 3 000 à 6 000 € en
+  studio »).
+- Rédigé le 8/12 (accord de Clément) : C2 « Comment créer le site de votre entreprise artisanale, étape par étape »
+  (6 étapes) et C1 « Quelle solution choisir pour le site d'un artisan ? » (tableau des 4 voies : créateur en
+  ligne, logiciel de devis, freelance, studio ; puis l'outil). `modifiedDate` passé au 2026-12-08. Build validé.
+- Reste : C3 (cas Destiny Carnets, après l'entretien de 30 min), C4 (métiers), C5 (FAQ bâtiment, maintenance, SEO),
+  C6 (chiffres non sourcés), C7 (mentions de Boulogne), puis le titre. Relever les positions vers le 8 janvier.
+
+## Bing Webmaster Tools (relevé du 8 décembre 2026, 08/09 → 06/12)
+
+Connexion par le compte Google du studio. La propriété Bing est **`https://www.artichaud-studio.fr/`** (avec www),
+mais les pages citées sont bien les URL sans www. À passer tel quel à `bing.py`.
+
+- Recherche Bing : 324 impressions, 12 clics (CTR 3,7 %, contre 0,6 % sur Google).
+- **AI Performance : 157 citations** dans Copilot et les résumés IA de Bing.
+
+| Page citée | Citations |
+|---|---|
+| /blog/site-internet-restaurant-guide | 114 |
+| /blog/delai-creation-site-internet | 25 |
+| /blog/site-vitrine-ou-ecommerce-quelle-difference | 12 |
+| /blog/site-internet-artisan-guide-complet | 4 |
+| /blog/creer-site-internet-entreprise | 2 |
+
+| Requête qui déclenche la citation | Intention (Bing) | Citations | Part de citation |
+|---|---|---|---|
+| creation site internet pour restaurant | Creation | 18 | 25 % |
+| site internet pour restaurant | Informational | 18 | 25 % |
+| temps moyen création site web | Informational | 9 | 13 % |
+| création site internet restaurant | Learn and Solve | 7 | 24 % |
+| temps création site web basique | Learn and Solve | 7 | 15 % |
+
+- Le guide restaurant est en position 42 sur Google, mais il fait **un quart des citations** de Copilot sur sa
+  requête : être cité par une IA ne suit pas le classement Google.
+- Les citations s'arrêtent presque après le 3 novembre (2 le 19/11, 2 le 02/12) : diagnostic dans la section
+  suivante.
+- API (90 jours) : 87 requêtes, 277 impressions (l'interface en compte 324 sur sa période). Sur Bing, « création
+  sites artisan » est en **position 4,4** (82 impressions) ; sur Google, la même requête est en position 73. Le
+  guide répond donc à la requête : sur Google, c'est la confiance (preuves, liens, avis) qui manque.
+- Conséquence : le guide restaurant mérite la même analyse que le guide artisan ([[Requêtes manquantes d'une page]]),
+  et l'article délai, déjà cité, doit garder ses durées en tête de réponse.
+
+## Analyse du guide restaurant et chute des citations Copilot (8 décembre 2026)
+
+Rapport complet dans le dépôt du site : `artichaud-studio.fr-audit/ANALYSE-guide-restaurant-2026-12-08.md`, avec
+le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
+
+| | Google | Bing |
+|---|---|---|
+| Requêtes | 41 | 25 |
+| Impressions | 1 205 | 55 |
+| Clics | 0 | 0 |
+| Position sur « création site internet restaurant » | 40,8 | 9,3 |
+
+- **Même constat que pour le guide artisan** : Bing met le guide dans le top 10, Google vers la 40e place. C'est la
+  confiance qui manque sur Google, pas le texte.
+- **Près de 1 000 des 1 205 impressions** viennent de « création site internet (pour) restaurant », une requête
+  commerciale, qui devrait aller à la landing `/creation-site-internet-restaurant`.
+- **La landing est orpheline sur le site en ligne.**
+  - Aucun lien interne n'y renvoie. Le footer et les liens du guide sont dans les modifications locales non
+    publiées.
+  - Elle a eu une impression Google en trois mois.
+  - Google l'a indexée le 23/10 et ne l'a jamais revisitée.
+  - Bing ne l'a jamais découverte.
+- **Manques de l'article** :
+  - une section « Quelle solution choisir pour le site d'un restaurant ? », pour la requête « quel site internet
+    choisir pour un restaurant », en position 6,6, aujourd'hui seulement en FAQ ;
+  - une section « étapes » (« comment créer un site internet de restaurant », position 30,6) ;
+  - les mots « restaurateur » et « site vitrine » ;
+  - des sources pour les chiffres 87 %, 30 à 40 % et 80 % ;
+  - retirer Boulogne, le Paris 16e et l'affirmation « plusieurs établissements de la région ».
+- **Corrigé le 08/12** (non commité) :
+  - la date de l'obligation sur les allergènes : le 1er juillet 2015, décret n° 2015-447, au lieu de « depuis
+    2021 » ;
+  - la ligne de prix du résumé : 1 500 € à prix fixe.
+- **Titre** : 69 caractères aujourd'hui. Options sous 60 dans le rapport, à appliquer une fois les sections
+  écrites.
+
+**Chute des citations Copilot.** Citations par semaine, du 07/09 au 30/11 : 32, 2, 4, 36, 24, 7, 23, 7, 18, puis 0,
+2, 0, 2. Dernière journée forte le 03/11.
+- **Pas de blocage technique.** Réponse 200, canonical correct, pas de noindex, texte dans le HTML, bingbot autorisé.
+- **La refonte des articles du 18/10 est exclue** : il y a eu 23 citations la semaine suivante.
+- **Ce qui coïncide** : la position Bing hebdomadaire du guide est tombée à 31, 25, puis 47 entre le 2 et le
+  22/11. Elle est remontée à 6, puis 3, fin novembre, mais pas les citations.
+- **Ce qui reste invérifiable** :
+  - le volume de questions posées à Copilot (absent du rapport) ;
+  - l'effet des changements du site entre le 26 et le 31/10 : travail à distance, adresse retirée des données
+    structurées, llms.txt réduit, titres réécrits.
+- **Ce qui est sûr** :
+  - Bing n'indexe que 31 à 34 pages sur les 75 du sitemap ;
+  - IndexNow n'est jamais déclenché, et sa liste d'URL ne contient ni les landings métier, ni « site en 7 jours »,
+    ni le hub, ni les villes.
+
+## Décisions et points ouverts
+
+- **Page Boulogne : reformulée (décision de Clément le 08/12).** Données avant le changement (Search Console,
+  07/09 → 06/12) : 1 806 impressions, position ~12 ; sans aucun lien interne depuis le 26/10, elle montait encore
+  (15–25 impressions par jour en septembre-octobre, 35–65 fin novembre, position 7 à 12 début décembre). Requêtes de
+  tête : « création (de) site internet / web boulogne(-billancourt) » (~900 impressions, position ~8) et « agence web
+  boulogne(-billancourt) » (~500, position ~10). La page affirmait encore une adresse sur place (texte, carte,
+  `LocalBusiness`, FAQ) alors que le studio est à La Baule-Escoublac. Fait :
+  - texte : studio à distance, ancienne adresse dite au passé, siège actuel nommé ; formules réelles (1 000, 1 500 et
+    2 000 €, 7 jours ouvrés) au lieu des anciens prix ; section « Être trouvé sur Google quand on est à Boulogne »
+    (fiche Google, « Boulogne / Boulogne-Billancourt / 92100 », confusion avec Boulogne-sur-Mer vue dans les
+    requêtes, communes voisines, avis) ; carte et adresse retirées ;
+  - données structurées : `Service` avec `areaServed` (Boulogne-Billancourt, Hauts-de-Seine) rattaché à
+    l'organisation, à la place du `LocalBusiness` avec adresse ;
+  - reliée depuis le sitemap, le footer, la page Paris et l'article « choisir son agence web à Boulogne » ;
+  - page `/boulogne-billancourt` et guides artisan / restaurant : affirmations d'implantation ou de clients de la
+    région retirées.
+  À suivre au prochain relevé : position sur les deux groupes de requêtes. Risque connu : la carte Google favorise
+  les adresses sur place, « agence web Boulogne » peut baisser.
+  - **Le même jour, règle de Clément : toute landing est une page de conversion.** La landing Boulogne est passée
+    sur le gabarit `MetierLanding` (formulaire de rappel, formules, étapes, avis, WhatsApp), avec le texte local
+    dans le bloc commun `LandingSeo`. La page `/boulogne-billancourt` (statistiques de la ville, jugée « une horreur »)
+    est supprimée et redirigée en 301 vers la landing. Poussé sur `main` (commit `4e851a2`).
+  - **Paris et Refonte passées sur le même gabarit** (08/12/2026). Textes propres à chaque page dans
+    `src/components/landing/landingSeoContent.ts`, rendus par `LandingSeo.tsx` (blocs texte, cartes, FAQ) ;
+    contenus `paris` et `refonte` dans `metiers.ts`.
+    - Paris : formules 1 000 / 1 500 / 2 000 €, SEO local par arrondissement, studio à distance. Aucune impression
+      Google en 3 mois avant la refonte de la page.
+    - Refonte : formules Suivi mensuel 350 €/mois, Refonte 1 500 € (offre Refresh), Nouveau départ 2 000 € ;
+      blocs diagnostic, redirections 301, WordPress/Webflow, FAQ. Requêtes déjà vues : « accompagnement refonte »,
+      « agence refonte seo », « expert refonte site wordpress » (position 9), « migration wix vers webflow » (19).
+    - Retiré : prix périmés, délai « 4 à 8 semaines », études de cas invérifiables (« +40 % de demandes »),
+      rendez-vous à Paris. `LocalBusiness` sans adresse remplacé par `Service`.
+  - Reste hors gabarit : `/creation-site-vitrine-wordpress-webflow-wix`, qui est un comparatif (article), pas une
+    landing.
+- Gain d'information sur les guides artisan puis restaurant : entretien de 30 min (projet Destiny Carnets, questions
+  des artisans, délais et prix réels, erreurs vues). Une section par métier recherché (menuisier).
+- Demander une place dans les comparatifs qui rankent (La Fabrique du Net : relation existante ; Codeur).
+- Proposer le `/simulateur` aux articles « prix d'un site internet ».
+- Liens « réalisé par Artichaud » sur les sites clients en ligne.
+- Images de partage `.avif` des articles et projets à convertir en JPG.
+- Suivi de la visibilité IA avec une liste fixe de prompts ([[Suivi de la visibilité IA]]).
+- Bing : clé API rangée par Clément le 8/12, `bing.py` testé. Prochain relevé : `bing.py queries` et AI Performance
+  dans l'interface, en même temps que Search Console.
+- À vérifier : une requête Bing est l'adresse `zinaweb.com/blog/site-internet-artisan-guide-complet/` (même
+  identifiant que notre guide) : possible copie de l'article.
+- **IndexNow et Bing (accord de Clément le 08/12)** :
+  - fait : la liste IndexNow (`src/app/api/indexnow/route.ts`) est désormais générée depuis le sitemap (75 URL au
+    lieu de 18 pages fixes + projets + articles). Publié le 08/12 (commit `ef2852e`) ;
+  - fait : landings restaurant et artisan, « site en 7 jours » et hub soumises à Bing le 08/12 par
+    `bing.py submit`. Le quota est passé de 100 à 96, donc Bing les a acceptées ;
+  - fait : `.github/workflows/indexnow.yml` (GitHub Actions) envoie les 75 URL du sitemap en ligne à IndexNow
+    après chaque mise en ligne réussie en production (événement `deployment_status`, environnement
+    `Production`), sans secret. Publié le 08/12 : premier passage **HTTP 200 pour 75 URL** ; les passages des
+    déploiements Preview sont bien ignorés ;
+  - reste à faire : vérifier au prochain relevé, avec `bing.py url`, que les quatre landings sont découvertes.
+- **Guide restaurant** : écrire les sections C1 (quelle solution) et C2 (étapes) du rapport, puis changer le
+  titre.
+
+## Prochain relevé
+
+**Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,
+les clics des articles délai et Webflow, les impressions des landings, la cannibalisation « clé en main artisan ».
+Côté Bing : citations par semaine (AI Performance), `bing.py weekly` sur le guide restaurant et la landing
+restaurant, `bing.py url` sur les landings (découvertes ou non).
+Ajouter une ligne au tableau d'historique ci-dessus.
+
+Liens : [[Compétences — SEO]] · [[Règles chiffrées SEO]] · [[Outils SEO]]
