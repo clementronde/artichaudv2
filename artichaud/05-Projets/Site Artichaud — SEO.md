@@ -122,13 +122,64 @@ mais les pages citées sont bien les URL sans www. À passer tel quel à `bing.p
 
 - Le guide restaurant est en position 42 sur Google, mais il fait **un quart des citations** de Copilot sur sa
   requête : être cité par une IA ne suit pas le classement Google.
-- Les citations s'arrêtent presque après le 3 novembre (2 le 19/11, 2 le 02/12) : **à surveiller**. Regarder
-  l'exploration de Bingbot et les pages citées au prochain relevé.
+- Les citations s'arrêtent presque après le 3 novembre (2 le 19/11, 2 le 02/12) : diagnostic dans la section
+  suivante.
 - API (90 jours) : 87 requêtes, 277 impressions (l'interface en compte 324 sur sa période). Sur Bing, « création
   sites artisan » est en **position 4,4** (82 impressions) ; sur Google, la même requête est en position 73. Le
   guide répond donc à la requête : sur Google, c'est la confiance (preuves, liens, avis) qui manque.
 - Conséquence : le guide restaurant mérite la même analyse que le guide artisan ([[Requêtes manquantes d'une page]]),
   et l'article délai, déjà cité, doit garder ses durées en tête de réponse.
+
+## Analyse du guide restaurant et chute des citations Copilot (8 décembre 2026)
+
+Rapport complet dans le dépôt du site : `artichaud-studio.fr-audit/ANALYSE-guide-restaurant-2026-12-08.md`, avec
+le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
+
+| | Google | Bing |
+|---|---|---|
+| Requêtes | 41 | 25 |
+| Impressions | 1 205 | 55 |
+| Clics | 0 | 0 |
+| Position sur « création site internet restaurant » | 40,8 | 9,3 |
+
+- **Même constat que pour le guide artisan** : Bing met le guide dans le top 10, Google vers la 40e place. C'est la
+  confiance qui manque sur Google, pas le texte.
+- **Près de 1 000 des 1 205 impressions** viennent de « création site internet (pour) restaurant », une requête
+  commerciale, qui devrait aller à la landing `/creation-site-internet-restaurant`.
+- **La landing est orpheline sur le site en ligne.**
+  - Aucun lien interne n'y renvoie. Le footer et les liens du guide sont dans les modifications locales non
+    publiées.
+  - Elle a eu une impression Google en trois mois.
+  - Google l'a indexée le 23/10 et ne l'a jamais revisitée.
+  - Bing ne l'a jamais découverte.
+- **Manques de l'article** :
+  - une section « Quelle solution choisir pour le site d'un restaurant ? », pour la requête « quel site internet
+    choisir pour un restaurant », en position 6,6, aujourd'hui seulement en FAQ ;
+  - une section « étapes » (« comment créer un site internet de restaurant », position 30,6) ;
+  - les mots « restaurateur » et « site vitrine » ;
+  - des sources pour les chiffres 87 %, 30 à 40 % et 80 % ;
+  - retirer Boulogne, le Paris 16e et l'affirmation « plusieurs établissements de la région ».
+- **Corrigé le 08/12** (non commité) :
+  - la date de l'obligation sur les allergènes : le 1er juillet 2015, décret n° 2015-447, au lieu de « depuis
+    2021 » ;
+  - la ligne de prix du résumé : 1 500 € à prix fixe.
+- **Titre** : 69 caractères aujourd'hui. Options sous 60 dans le rapport, à appliquer une fois les sections
+  écrites.
+
+**Chute des citations Copilot.** Citations par semaine, du 07/09 au 30/11 : 32, 2, 4, 36, 24, 7, 23, 7, 18, puis 0,
+2, 0, 2. Dernière journée forte le 03/11.
+- **Pas de blocage technique.** Réponse 200, canonical correct, pas de noindex, texte dans le HTML, bingbot autorisé.
+- **La refonte des articles du 18/10 est exclue** : il y a eu 23 citations la semaine suivante.
+- **Ce qui coïncide** : la position Bing hebdomadaire du guide est tombée à 31, 25, puis 47 entre le 2 et le
+  22/11. Elle est remontée à 6, puis 3, fin novembre, mais pas les citations.
+- **Ce qui reste invérifiable** :
+  - le volume de questions posées à Copilot (absent du rapport) ;
+  - l'effet des changements du site entre le 26 et le 31/10 : travail à distance, adresse retirée des données
+    structurées, llms.txt réduit, titres réécrits.
+- **Ce qui est sûr** :
+  - Bing n'indexe que 31 à 34 pages sur les 75 du sitemap ;
+  - IndexNow n'est jamais déclenché, et sa liste d'URL ne contient ni les landings métier, ni « site en 7 jours »,
+    ni le hub, ni les villes.
 
 ## Décisions et points ouverts
 
@@ -145,11 +196,19 @@ mais les pages citées sont bien les URL sans www. À passer tel quel à `bing.p
   dans l'interface, en même temps que Search Console.
 - À vérifier : une requête Bing est l'adresse `zinaweb.com/blog/site-internet-artisan-guide-complet/` (même
   identifiant que notre guide) : possible copie de l'article.
+- **IndexNow et Bing, en attente de l'accord de Clément** :
+  - générer la liste IndexNow depuis le sitemap ;
+  - l'appeler après chaque mise en ligne ;
+  - soumettre à Bing les landings restaurant et artisan, « site en 7 jours » et le hub.
+- **Guide restaurant** : écrire les sections C1 (quelle solution) et C2 (étapes) du rapport, puis changer le
+  titre.
 
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,
 les clics des articles délai et Webflow, les impressions des landings, la cannibalisation « clé en main artisan ».
+Côté Bing : citations par semaine (AI Performance), `bing.py weekly` sur le guide restaurant et la landing
+restaurant, `bing.py url` sur les landings (découvertes ou non).
 Ajouter une ligne au tableau d'historique ci-dessus.
 
 Liens : [[Compétences — SEO]] · [[Règles chiffrées SEO]] · [[Outils SEO]]

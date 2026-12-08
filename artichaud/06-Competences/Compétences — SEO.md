@@ -57,6 +57,20 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
   de la propriété dans l'API et les URL de rapports.
 - L'outil de recherche web de Claude n'est pas localisé en France : recouper sur google.fr en navigation privée
   avant de choisir le format d'une page.
+- **Dater une chute de citations IA.** Mettre côte à côte :
+  - les citations par jour du rapport AI Performance (le tableau sous le graphique), regroupées par semaine ;
+  - la position Bing hebdomadaire de la page (`bing.py weekly`) ;
+  - le `git log` du site.
+
+  Une hypothèse tombe si les citations continuent après le changement suspect. Guide restaurant : la refonte du
+  18/10 est suivie de 23 citations la semaine suivante, elle est donc exclue.
+- Copilot cite surtout sur des **requêtes commerciales** (« creation site internet pour restaurant »). La page faite
+  pour cette requête, souvent une landing, doit être connue de Bing : le vérifier avec `bing.py url`.
+- **Bing n'indexe qu'une partie du sitemap** (Artichaud : 31 à 34 pages sur 75, déc. 2026). IndexNow n'aide que
+  s'il est vraiment déclenché, avec une liste d'URL complète, générée depuis le sitemap, pas tenue à la main.
+- **Une landing sans lien interne** est indexée par Google, mais elle n'est plus revisitée et ne reçoit presque pas
+  d'impressions. Landing restaurant : dernière visite le 23/10, une impression en trois mois, `referring_urls` vide
+  à l'inspection.
 
 ## 4. Poste Windows (Git Bash)
 - Git Bash réécrit les arguments qui commencent par `/` (`/creation-site-internet` → `C:/Program Files/Git/…`).
@@ -72,3 +86,8 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
 - Crawler le site en ligne (sitemap) plutôt que le code seul : des pages n'existaient pas dans la copie locale.
 - Ne pas revenir sur une décision notée (ex. pages Boulogne non liées depuis le 26/10/2026) : apporter les données et
   laisser décider.
+- Une modification locale non publiée ne compte pas. Avant de conclure qu'un lien existe, vérifier le HTML en ligne
+  (`curl -s <url> | grep -o 'href="/page"'`).
+- Avant d'optimiser un article, relire ses affirmations datées, juridiques ou chiffrées. Exemple : le guide
+  restaurant datait l'obligation sur les allergènes de 2021, alors qu'elle date du 1er juillet 2015 (décret
+  n° 2015-447). Une erreur de ce type coûte la confiance de Google et la citation par les IA.

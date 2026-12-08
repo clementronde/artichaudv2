@@ -98,4 +98,21 @@ client) sur des questions d'achat, puis en tirer des actions. Méthode reprise d
   erreur grave. Contrôle automatisé : `claude-seo:seo-geo`, `claude-seo:seo-agentic`.
 - RGPD : filtrer les IP des visiteurs avant toute analyse des logs.
 
+## 8. Quand les citations Copilot chutent
+
+1. **Accès technique.**
+   - `bing.py url` : la page répond en 200 et a bien été explorée.
+   - `bing.py issues` : aucune erreur.
+   - Vérifier ensuite le canonical, l'absence de noindex et le texte dans le HTML serveur.
+2. **Dater la chute.** Relever les citations par jour dans AI Performance, puis les regrouper par semaine.
+3. **Croiser avec la position Bing.** Lancer `bing.py weekly` sur la page citée. Peu d'impressions par semaine
+   rendent la position bruitée.
+4. **Croiser avec le site.** Lire le `git log` sur la période, et écarter les changements suivis de citations.
+5. **Vérifier la page commerciale.** Lire les grounding queries. Si elles sont commerciales, la landing
+   correspondante doit être découverte par Bing.
+6. **Vérifier l'indexation.** Comparer les pages indexées (`bing.py crawl`) au sitemap (`bing.py sitemaps`), et
+   vérifier qu'IndexNow est vraiment appelé.
+
+Cas traité : guide restaurant, décembre 2026 ([[Site Artichaud — SEO]]).
+
 Liens : [[Playbook SEO par priorité]] · [[Outils SEO]] · [[Site Artichaud — SEO]]

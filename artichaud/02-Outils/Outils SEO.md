@@ -48,7 +48,16 @@ d'un outil, c'est souvent sa méthode : elle est recopiée dans les notes de mé
 - Export : Performances de recherche filtrées sur une page → CSV → `gsc.py page … --bing export.csv`.
 - API : une clé par utilisateur (Paramètres → Accès API), valable pour tous ses sites. Les API SOAP et POX sont
   retirées depuis le 31/08/2026 ; l'API JSON (`https://ssl.bing.com/webmaster/api.svc/json/<Méthode>`) garde les
-  mêmes méthodes et la même clé. Script : `bing.py` du skill ([[Skill artichaud-seo]]) — `sites`, `queries`, `page`.
+  mêmes méthodes et la même clé. Script : `bing.py` du skill ([[Skill artichaud-seo]]).
+  - `sites`, `queries`, `page` : les requêtes ;
+  - `weekly` : impressions, clics et position d'une page par semaine ;
+  - `url` : dernière exploration, code HTTP, découverte ;
+  - `crawl` : pages explorées et indexées par jour ;
+  - `issues` : URL en erreur ;
+  - `sitemaps` : sitemaps lus et nombre d'URL.
+  - Une date négative renvoyée par l'API veut dire « jamais » (page jamais découverte).
+- Dans AI Performance, le tableau caché sous le graphique (lu avec `get_page_text`) donne les citations **par
+  jour**. Si un panneau masque les onglets Grounding Queries / Pages, recharger la page.
 - **La clé ne passe jamais par le chat** : la copier dans Bing, puis la ranger depuis le presse-papiers dans
   `%USERPROFILE%\.config\bing-webmaster\api_key.txt` (commande PowerShell dans la fiche du skill). Hors dépôt,
   hors OneDrive.

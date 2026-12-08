@@ -14,6 +14,12 @@ Commandes (Python 3 sans dépendance : python -I -X utf8 bing.py …) :
   page <site> <url> <sortie.csv> [--days 90]
                                             requêtes d'une page ; le CSV se fusionne avec Search Console :
                                             gsc.py page <site GSC> <url> sortie.csv --bing <sortie.csv>
+  weekly <site> <url>                       impressions et clics d'une page par semaine (dater une chute)
+  url <site> <url> [<url> ...]              dernière exploration par Bingbot, code HTTP, découverte
+  crawl <site> [--days 90]                  exploration du site par jour (explorées, erreurs, robots, index)
+  issues <site>                             URL en erreur pour Bingbot
+  sitemaps <site>                           sitemaps connus de Bing : état, dernière lecture, nombre d'URL
+  sitemaps <site>                           sitemaps déclarés à Bing (état, dernière lecture, nombre d'URL)
 <site> s'écrit comme dans Bing Webmaster Tools : https://exemple.fr/
 
 Le rapport AI Performance (citations dans Copilot) n'a pas d'API connue à ce jour : le lire dans l'interface.
@@ -48,8 +54,11 @@ def call(method, **params):
 
 def when(v):
     # Dates au format « /Date(1316156400000-0700)/ »
+    # (une date négative = « jamais », par ex. URL jamais explorée)
     m = re.search(r'\((-?\d+)', v or '')
-    return datetime.fromtimestamp(int(m.group(1)) / 1000, tz=timezone.utc) if m else None
+    if not m or int(m.group(1)) <= 0:
+        return None
+    return datetime.fromtimestamp(int(m.group(1)) / 1000, tz=timezone.utc)
 
 
 def aggregate(rows, days):
@@ -94,8 +103,63 @@ def cmd_page(a):
         print(f"  {r['requete'][:60]:60} {r['impressions']:6} imp {r['clics']:4} cl pos {r['position']:5}")
 
 
+def cmd_weekly(a):
+    # Impressions et clics d'une page semaine par semaine (pour dater une chute)
+    weeks = defaultdict(lambda: [0, 0, 0.0])
+    for r in call('GetPageQueryStats', siteUrl=a.site, page=a.url) or []:
+        d = when(r.get('Date'))
+        if d:
+            monday = (d - timedelta(days=d.weekday())).date()
+            imp = r.get('Impressions', 0) or 0
+            weeks[monday][0] += imp
+            weeks[monday][1] += r.get('Clicks', 0) or 0
+            weeks[monday][2] += (r.get('AvgImpressionPosition', 0) or 0) * imp
+    for wk in sorted(weeks):
+        imp, cl, pw = weeks[wk]
+        print(f"  semaine du {wk}  {imp:5} imp {cl:3} cl  position moyenne {pw / imp if imp else 0:5.1f}")
+
+
+def cmd_sitemaps(a):
+    # Sitemaps déclarés à Bing : état, dernière lecture, nombre d'URL
+    for f in call('GetFeeds', siteUrl=a.site) or []:
+        last = when(f.get('LastCrawled'))
+        print(f"  {f.get('Url')}  état {f.get('Status')}  lu le {last.date() if last else '-'}  URL {f.get('UrlCount')}")
+
+
+def cmd_issues(a):
+    # URL en erreur pour Bingbot (code HTTP, problème, liens entrants)
+    for i in call('GetCrawlIssues', siteUrl=a.site) or []:
+        print(f"  {i.get('HttpCode')}  {i.get('Url')}  problème {i.get('Issues')}  liens entrants {i.get('InLinks')}")
+
+
+def cmd_url(a):
+    # Dernière exploration par Bingbot, code HTTP, date de découverte
+    for url in a.urls:
+        i = call('GetUrlInfo', siteUrl=a.site, url=url) or {}
+        last, disc = when(i.get('LastCrawledDate')), when(i.get('DiscoveryDate'))
+        print(f"  {url}\n    HTTP {i.get('HttpStatus')}  exploré le {last.date() if last else '-'}  "
+              f"découvert le {disc.date() if disc else '-'}  taille {i.get('DocumentSize')}  liens entrants {i.get('AnchorCount')}")
+
+
+def cmd_crawl(a):
+    # Exploration du site par jour : pages explorées, erreurs, bloquées par robots.txt, pages dans l'index
+    rows = sorted(call('GetCrawlStats', siteUrl=a.site) or [], key=lambda r: when(r.get('Date')) or datetime.min.replace(tzinfo=timezone.utc))
+    since = datetime.now(timezone.utc) - timedelta(days=a.days)
+    for r in rows:
+        d = when(r.get('Date'))
+        if d and d >= since:
+            print(f"  {d.date()}  explorées {r.get('CrawledPages', 0):4}  erreurs {r.get('CrawlErrors', 0):3}  "
+                  f"4xx {r.get('Code4xx', 0):3}  5xx {r.get('Code5xx', 0):3}  robots {r.get('BlockedByRobotsTxt', 0):3}  "
+                  f"index {r.get('InIndex', 0):4}")
+
+
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 sub = p.add_subparsers(dest='cmd', required=True)
+s = sub.add_parser('weekly'); s.add_argument('site'); s.add_argument('url'); s.set_defaults(f=cmd_weekly)
+s = sub.add_parser('url'); s.add_argument('site'); s.add_argument('urls', nargs='+'); s.set_defaults(f=cmd_url)
+s = sub.add_parser('crawl'); s.add_argument('site'); s.add_argument('--days', type=int, default=90); s.set_defaults(f=cmd_crawl)
+s = sub.add_parser('issues'); s.add_argument('site'); s.set_defaults(f=cmd_issues)
+s = sub.add_parser('sitemaps'); s.add_argument('site'); s.set_defaults(f=cmd_sitemaps)
 sub.add_parser('sites').set_defaults(f=cmd_sites)
 s = sub.add_parser('queries'); s.add_argument('site'); s.add_argument('--days', type=int, default=90)
 s.add_argument('--top', type=int, default=40); s.set_defaults(f=cmd_queries)

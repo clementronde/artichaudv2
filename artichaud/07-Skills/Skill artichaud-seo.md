@@ -47,6 +47,11 @@ MSYS_NO_PATHCONV=1 uvx --from mcp-search-console python -X utf8 scripts/gsc.py p
 node scripts/crawl.mjs https://exemple.fr crawl.json
 python -I -X utf8 scripts/bing.py sites
 python -I -X utf8 scripts/bing.py page https://exemple.fr/ https://exemple.fr/page bing.csv
+python -I -X utf8 scripts/bing.py weekly https://exemple.fr/ https://exemple.fr/page
+python -I -X utf8 scripts/bing.py url https://exemple.fr/ https://exemple.fr/page https://exemple.fr/landing
+python -I -X utf8 scripts/bing.py crawl https://exemple.fr/ --days 90
+python -I -X utf8 scripts/bing.py issues https://exemple.fr/
+python -I -X utf8 scripts/bing.py sitemaps https://exemple.fr/
 ```
 
 Ranger la clé Bing une fois (la copier dans Bing → Paramètres → Accès API, puis lancer dans PowerShell) :
