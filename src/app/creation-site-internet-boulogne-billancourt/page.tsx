@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import BoulogneClient from "./BoulogneClient";
-import RelatedLinks from "@/components/seo/RelatedLinks";
-import { relatedLinkGroups } from "@/components/seo/relatedLinksData";
+import { DM_Sans } from "next/font/google";
+import MetierLanding from "@/components/landing/MetierLanding";
+import BoulogneSeo from "@/components/landing/BoulogneSeo";
+import { boulogne } from "@/components/landing/metiers";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
+
+const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Création site internet Boulogne-Billancourt (92)",
@@ -55,7 +58,7 @@ const serviceSchema = {
 
 // Note SEO : pas de schema FAQPage émis — restreint par Google aux sites
 // gouvernementaux/santé depuis août 2023, aucun rich snippet possible ici.
-// Le contenu FAQ visible reste inchangé plus bas dans BoulogneClient.
+// La FAQ visible est dans BoulogneSeo.
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -66,9 +69,10 @@ const breadcrumbSchema = {
   ]
 }
 
+// Landing de conversion (même gabarit que les landings métier et villes) : formulaire, formules et rappel
 export default function Page() {
   return (
-    <>
+    <div className={dmSans.variable}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
@@ -77,11 +81,9 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <BoulogneClient />
-      <RelatedLinks
-        title="Compléter votre projet web à Boulogne"
-        links={relatedLinkGroups.localSite}
-      />
-    </>
+      <MetierLanding content={boulogne}>
+        <BoulogneSeo />
+      </MetierLanding>
+    </div>
   );
 }
