@@ -8,7 +8,7 @@ import CalloutBox from '@/components/mdx/CalloutBox';
 import ContactCTA from '@/components/mdx/ContactCTA';
 import remarkGfm from 'remark-gfm';
 import RelatedLinks from '@/components/seo/RelatedLinks';
-import { relatedLinkGroups } from '@/components/seo/relatedLinksData';
+import { getBlogLinks } from '@/lib/blogLinks';
 import { SITE_URL as BASE_URL } from '@/lib/seo';
 import TableOfContents from '@/components/blog/TableOfContents';
 import { getHeadings, slugifyHeading } from '@/lib/toc';
@@ -56,30 +56,6 @@ function labelTableCells(children: ReactNode): ReactNode {
       )
     ),
   ];
-}
-
-// Bandeau de fin : on propose la suite logique du sujet de l'article
-function getEndCta(tags: string[]) {
-  const topics = tags.join(' ').toLowerCase();
-  if (/branding|identit|logo/.test(topics)) {
-    return {
-      title: 'Votre marque mérite une identité à sa hauteur',
-      text: 'Logo, couleurs, typographies, guide de marque : on construit avec vous une identité cohérente sur tous vos supports. Premier échange gratuit de 30 minutes.',
-      cta: 'Parler de mon identité',
-    };
-  }
-  if (/seo|référencement|google/.test(topics)) {
-    return {
-      title: 'Envie d’être mieux trouvé sur Google ?',
-      text: 'On analyse votre site et votre visibilité, puis on vous propose un plan d’action concret. Premier échange gratuit de 30 minutes.',
-      cta: 'Améliorer mon référencement',
-    };
-  }
-  return {
-    title: 'Un projet de site internet ?',
-    text: 'On en parle 30 minutes, gratuitement, et vous recevez un devis détaillé sous 24h. Un site vitrine coûte entre 1 000 et 2 000 €.',
-    cta: 'Demander mon devis gratuit',
-  };
 }
 
 // 1. GÉNÉRATION STATIQUE (SSG)
@@ -215,7 +191,7 @@ export default async function BlogPost(
     },
   ];
 
-  const endCta = getEndCta(post.meta.tags);
+  const { endCta, related } = getBlogLinks(post.slug);
 
   const mdxComponents = {
     CalloutBox,
@@ -414,7 +390,7 @@ export default async function BlogPost(
             <p className="text-white/70 leading-relaxed">{endCta.text}</p>
           </div>
           <Link
-            href="/contact"
+            href={endCta.href}
             suppressHydrationWarning
             className="self-start inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-full font-bold hover:bg-[#F70046] hover:text-white transition-all duration-300"
           >
@@ -427,7 +403,7 @@ export default async function BlogPost(
     </main>
     <RelatedLinks
       title="Mettre ce sujet en pratique"
-      links={relatedLinkGroups.editorial.filter((link) => link.href !== `/blog/${post.slug}`)}
+      links={related}
     />
   </>
   );
