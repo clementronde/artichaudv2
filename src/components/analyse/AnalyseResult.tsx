@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import type { Formule } from '@/components/landing/metiers'
-import type { AnalyseError, AnalyseReport, Band, Check, CheckStatus, DesignReview, OfferChoice, PillarId } from '@/lib/analyse/types'
+import type { AnalyseError, AnalyseReport, Band, Check, CheckStatus, DesignReview, Metric, OfferChoice, Pillar, PillarId, Recommendation } from '@/lib/analyse/types'
 
 // Bilan de l'outil d'analyse, affiché sous le hero : chargement, erreur ou résultat.
 // Même palette et mêmes cartes que MetierLanding (bordeaux #30041b, rose #f70046, gris #f2f2f2).
@@ -28,14 +28,6 @@ const BAND_LABEL: Record<Band, string> = { good: 'Bon', average: 'À améliorer'
 const PRIORITY_LABEL = { 1: 'Urgent', 2: 'Important', 3: 'Bonus' } as const
 // Pastilles posées sur le fond bordeaux des priorités
 const PRIORITY_CLASS = { 1: 'bg-[#f70046] text-white', 2: 'bg-white text-[#30041b]', 3: 'border border-white/40 text-white' } as const
-const PILLAR_HINT: Record<PillarId, string> = {
-  design: 'Apparence, liens, finition',
-  speed: 'Score Lighthouse sur mobile',
-  seo: 'Titre, textes, images, indexation',
-  mobile: 'Affichage, contrastes, boutons',
-  contact: 'Bouton, numéro, formulaire',
-}
-
 const Pill = ({ onClick, children, variant = 'dark' }: { onClick: () => void; children: React.ReactNode; variant?: 'dark' | 'light' | 'pink' }) => (
   <button
     type="button"
@@ -50,38 +42,14 @@ const Pill = ({ onClick, children, variant = 'dark' }: { onClick: () => void; ch
   </button>
 )
 
-function Gauge({ score, band }: { score: number | null; band: Band | null }) {
-  const radius = 52
-  const circumference = 2 * Math.PI * radius
-  const color = band ? BAND_COLOR[band] : '#30041b'
-  return (
-    <div className="relative size-[150px] shrink-0" role="img" aria-label={score === null ? 'Note non calculée' : `Note globale : ${score} sur 100`}>
-      <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden>
-        <circle cx="60" cy="60" r={radius} fill="none" stroke="#f2f2f2" strokeWidth="10" />
-        {score !== null && (
-          <circle
-            cx="60" cy="60" r={radius} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round"
-            strokeDasharray={circumference} strokeDashoffset={circumference * (1 - score / 100)}
-            className="transition-[stroke-dashoffset] duration-1000 ease-out"
-          />
-        )}
-      </svg>
-      <div aria-hidden className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-        <span className="text-[48px] font-medium" style={{ color }}>{score ?? '–'}</span>
-        <span className="mt-1 text-[14px] text-[#30041b]/60">/ 100</span>
-      </div>
-    </div>
-  )
-}
-
-const BandChip = ({ band }: { band: Band | null }) =>
+const BandChip = ({ band, labels = BAND_LABEL }: { band: Band | null; labels?: Record<Band, string> }) =>
   band ? (
-    <span className="inline-flex items-center gap-2 text-[14px] font-medium" style={{ color: BAND_COLOR[band] }}>
+    <span className="inline-flex shrink-0 items-center gap-2 text-[14px] font-medium" style={{ color: BAND_COLOR[band] }}>
       <span aria-hidden className="size-[10px] rounded-full" style={{ background: BAND_COLOR[band] }} />
-      {BAND_LABEL[band]}
+      {labels[band]}
     </span>
   ) : (
-    <span className="text-[14px] text-[#30041b]/60">Non mesuré</span>
+    <span className="shrink-0 text-[14px] text-[#30041b]/60">Non mesuré</span>
   )
 
 const STATUS_ICON: Record<CheckStatus, { symbol: string; color: string; label: string }> = {
@@ -182,58 +150,171 @@ function ErrorPanel({ url, error, onCallback, onEditUrl }: { url: string; error:
   )
 }
 
-// --- DESIGN ---
+// --- BILAN ---
+// Même langage que les sections de MetierLanding : titre à gauche sur quatre colonnes, contenu à droite,
+// lignes dépliables comme la FAQ, cartes grises, bloc bordeaux pour les priorités.
+// Un seul chiffre visible d'emblée, la note globale : le détail des mesures se déplie à la demande.
+
+const DM = 'font-[family-name:var(--font-dm-sans)]'
+
+// Les cinq piliers, posés comme les questions de la page (« Cinq questions sur votre site »)
+const PILLAR_QUESTION: Record<PillarId, string> = {
+  design: 'Donne-t-il envie ?',
+  speed: 'Est-il rapide sur téléphone ?',
+  seo: 'Google le comprend-il ?',
+  contact: 'Peut-on vous contacter facilement ?',
+  mobile: 'Se lit-il bien sur mobile ?',
+}
+
+const SPEED_SUMMARY: Record<Band, string> = {
+  good: 'Votre page s’affiche vite sur téléphone.',
+  average: 'Votre page met un peu de temps à s’afficher sur téléphone.',
+  poor: 'Votre page est lente à s’afficher sur téléphone : des visiteurs partent avant de la voir.',
+}
+
+// Une phrase par pilier : le problème le plus important, tel quel, plutôt qu'un score
+function pillarSummary(pillar: Pillar, checks: Check[]): string {
+  if (pillar.id === 'speed') return pillar.band ? SPEED_SUMMARY[pillar.band] : 'La vitesse n’a pas pu être mesurée cette fois-ci.'
+  if (pillar.score === null) return 'Ce point n’a pas pu être vérifié cette fois-ci.'
+  const issues = [...checks.filter((check) => check.status === 'ko'), ...checks.filter((check) => check.status === 'warn')]
+  if (!issues.length) return 'Rien à redire sur ce point.'
+  const others = issues.length - 1
+  return others ? `${issues[0].detail} Et ${others === 1 ? 'un autre point' : `${others} autres points`} à revoir.` : issues[0].detail
+}
+
+const Plus = ({ group }: { group: 'row' | 'more' }) => (
+  <span
+    aria-hidden
+    className={`text-[28px] leading-none transition-transform duration-300 ${group === 'row' ? 'group-open/row:rotate-45' : 'group-open/more:rotate-45'}`}
+  >
+    +
+  </span>
+)
+
+const SectionTitle = ({ label, title, text, dark = false }: { label: string; title: string; text?: string; dark?: boolean }) => (
+  <div className="flex flex-col gap-[14px]">
+    <p className={`text-[16px] ${dark ? 'text-white/60' : ''}`}>{label}</p>
+    <h2 className="text-[32px] leading-[1.2] md:text-[40px]">{title}</h2>
+    {text && <p className={`${DM} max-w-[380px] text-[15px] leading-[1.45] ${dark ? 'text-white/60' : 'text-[#30041b]/60'}`}>{text}</p>}
+  </div>
+)
+
+// Captures de Google : l'écran d'ordinateur, et le téléphone posé devant son coin
+function Screens({ host, mobile, desktop }: { host: string; mobile: string | null; desktop: string | null }) {
+  if (!mobile && !desktop) return null
+  const both = Boolean(mobile && desktop)
+  return (
+    <figure className="flex flex-col gap-4">
+      <div className={`relative ${both ? 'pb-[14%] pr-[9%]' : ''}`}>
+        {desktop && (
+          <div className="overflow-hidden rounded-[10px] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.12)]">
+            <div aria-hidden className="flex h-[22px] items-center gap-[6px] bg-[#30041b] px-3">
+              {[0, 1, 2].map((dot) => <span key={dot} className="size-[7px] rounded-full bg-white/40" />)}
+            </div>
+            <div className="relative aspect-[1350/940] w-full">
+              <Image src={desktop} alt={`Page d’accueil de ${host} sur ordinateur`} fill unoptimized sizes="(min-width: 768px) 42vw, 90vw" className="object-cover object-top" />
+            </div>
+          </div>
+        )}
+        {mobile && (
+          <div className={both ? 'absolute bottom-0 right-0 w-[27%]' : 'mx-auto w-[220px]'}>
+            <div className="relative aspect-[412/823] overflow-hidden rounded-[12px] border-[3px] border-[#30041b] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.2)] md:rounded-[22px] md:border-[6px]">
+              <Image src={mobile} alt={`Page d’accueil de ${host} sur téléphone`} fill unoptimized sizes="220px" className="object-cover object-top" />
+            </div>
+          </div>
+        )}
+      </div>
+      <figcaption className="text-[14px] text-[#30041b]/60">
+        Votre page, telle que Google l’a vue{both ? ' sur ordinateur et sur téléphone' : desktop ? ' sur ordinateur' : ' sur téléphone'}
+      </figcaption>
+    </figure>
+  )
+}
+
+const MetricList = ({ metrics }: { metrics: Metric[] }) => (
+  <ul>
+    {metrics.map((metric) => (
+      <li key={metric.id} className="flex items-center justify-between gap-4 border-b border-[#30041b]/10 py-3 last:border-b-0">
+        <span className="text-[16px]">{metric.label}</span>
+        <span className="flex shrink-0 items-center gap-3">
+          <span className="text-[17px] font-medium">{metric.value}</span>
+          <BandChip band={metric.band} />
+        </span>
+      </li>
+    ))}
+  </ul>
+)
+
+function SpeedDetail({ report }: { report: AnalyseReport }) {
+  const intro = report.field
+    ? report.field.scope === 'page'
+      ? 'Mesures réelles des visiteurs qui utilisent Chrome, sur cette page.'
+      : 'Mesures réelles des visiteurs qui utilisent Chrome, sur l’ensemble de votre site : cette page seule a trop peu de visites.'
+    : 'Test de Google sur un téléphone et une connexion simulés : votre site a trop peu de visites pour des mesures réelles.'
+  const metrics = report.field?.metrics ?? report.lab
+  return (
+    <div className="flex flex-col gap-2">
+      <p className={`${DM} text-[15px] leading-[1.45] text-[#30041b]/60`}>{intro}</p>
+      {metrics.length > 0 && <MetricList metrics={metrics} />}
+    </div>
+  )
+}
+
+function PillarRow({ pillar, checks, report }: { pillar: Pillar; checks: Check[]; report: AnalyseReport }) {
+  const isSpeed = pillar.id === 'speed'
+  const hasDetail = isSpeed ? Boolean(report.field || report.lab.length) : checks.length > 0
+  const head = (
+    <div className="flex min-w-0 flex-1 flex-col gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <h3 className="text-[20px] md:text-[22px]">{PILLAR_QUESTION[pillar.id]}</h3>
+        <BandChip band={pillar.band} />
+      </div>
+      <p className={`${DM} text-[16px] leading-[1.45] text-[#30041b]/70`}>{pillarSummary(pillar, checks)}</p>
+    </div>
+  )
+  if (!hasDetail) {
+    return <div className="flex items-start gap-6 border-b border-[#30041b]/20 py-6 pr-[38px]">{head}</div>
+  }
+  return (
+    <details className="group/row border-b border-[#30041b]/20 py-6 [&_summary::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-start gap-6">
+        {head}
+        <Plus group="row" />
+      </summary>
+      <div className="pt-4 md:pr-[50px]">
+        {isSpeed ? <SpeedDetail report={report} /> : <ul>{checks.map((check) => <CheckRow key={check.id} check={check} />)}</ul>}
+      </div>
+    </details>
+  )
+}
 
 const SEVERITY_LABEL = { 1: 'Gênant', 2: 'À revoir', 3: 'Détail' } as const
 const SEVERITY_CLASS = { 1: 'bg-[#d4003c] text-white', 2: 'bg-[#30041b] text-white', 3: 'border border-[#30041b]/40' } as const
-const criterionBand = (score: number): Band => (score >= 9 ? 'good' : score >= 5 ? 'average' : 'poor')
+// Critères notés de 0 à 10 : affichés en mots, avec la même échelle que la consigne donnée à l'IA
+const criterionBand = (score: number): Band => (score >= 7 ? 'good' : score >= 5 ? 'average' : 'poor')
+const CRITERION_LABEL: Record<Band, string> = { good: 'Bon', average: 'Moyen', poor: 'À revoir' }
 
-function DesignPanel({ design, host, desktopScreenshot }: { design: DesignReview; host: string; desktopScreenshot: string | null }) {
+function DesignSection({ design }: { design: DesignReview }) {
   return (
-    <div className="grid grid-cols-1 gap-10 bg-[#f2f2f2] px-[22px] py-[32px] md:grid-cols-12 md:gap-8 md:px-[38px] md:py-[48px]">
-      <div className="flex flex-col gap-8 md:col-span-7">
-        <div className="flex flex-col gap-3">
-          <p className="text-[16px]">L’avis sur le design</p>
-          <h2 className="text-[26px] leading-[1.25] md:text-[32px]">{design.firstImpression}</h2>
-        </div>
-        <ul className="flex flex-col">
-          {design.criteria.map((criterion) => {
-            const color = BAND_COLOR[criterionBand(criterion.score)]
-            return (
-              <li key={criterion.id} className="flex flex-col gap-2 border-b border-[#30041b]/10 py-3 last:border-b-0">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-[16px] font-medium">{criterion.label}</span>
-                  <span className="shrink-0 text-[18px] font-medium" style={{ color }}>{criterion.score}<span className="text-[14px] text-[#30041b]/50"> / 10</span></span>
-                </div>
-                <div className="h-[4px] w-full bg-white" aria-hidden>
-                  <div className="h-full" style={{ width: `${criterion.score * 10}%`, background: color }} />
-                </div>
-                <p className="text-[15px] leading-[1.4] text-[#30041b]/70">{criterion.comment}</p>
-              </li>
-            )
-          })}
-        </ul>
+    <section className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-5">
+      <div className="md:col-span-4">
+        <SectionTitle
+          label="L’avis sur le design"
+          title="Ce que voit un visiteur en arrivant"
+          text="Avis donné par une IA (Claude, d’Anthropic) à partir des captures du premier écran : un regard extérieur, pas une mesure."
+        />
       </div>
-      <div className="flex flex-col gap-8 md:col-span-5">
-        {desktopScreenshot && (
-          <figure className="flex flex-col gap-3">
-            <div className="relative aspect-[1350/940] w-full overflow-hidden rounded-[10px] border-[6px] border-[#30041b] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.15)]">
-              <Image src={desktopScreenshot} alt={`Page d’accueil de ${host} vue sur ordinateur par Google`} fill unoptimized sizes="(min-width: 768px) 40vw, 90vw" className="object-cover object-top" />
-            </div>
-            <figcaption className="text-[14px] text-[#30041b]/60">Votre page sur ordinateur, vue par Google</figcaption>
-          </figure>
-        )}
+      <div className="flex flex-col gap-12 md:col-span-7 md:col-start-6">
+        <p className="text-[22px] leading-[1.4] md:text-[28px]">« {design.firstImpression} »</p>
         {design.problems.length > 0 && (
-          <div className="flex flex-col gap-3">
-            <h3 className="text-[20px] font-medium">Ce qui peut faire partir un client</h3>
-            <ul className="flex flex-col gap-4">
+          <div className="flex flex-col gap-4">
+            <h3 className="text-[16px]">Ce qui peut faire partir un client</h3>
+            <ul className="grid grid-cols-1 gap-[5px] sm:grid-cols-2">
               {design.problems.map((problem, i) => (
-                <li key={i} className="flex flex-col gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className={`rounded-full px-3 py-[2px] text-[13px] ${SEVERITY_CLASS[problem.severity]}`}>{SEVERITY_LABEL[problem.severity]}</span>
-                    <span className="text-[16px] font-medium">{problem.title}</span>
-                  </div>
-                  <p className="text-[15px] leading-[1.4] text-[#30041b]/70">{problem.detail}</p>
+                <li key={i} className="flex flex-col gap-3 bg-[#f2f2f2] px-[26px] py-[24px]">
+                  <span className={`self-start rounded-full px-3 py-[2px] text-[13px] ${SEVERITY_CLASS[problem.severity]}`}>{SEVERITY_LABEL[problem.severity]}</span>
+                  <h4 className="text-[18px] font-medium md:text-[20px]">{problem.title}</h4>
+                  <p className={`${DM} text-[15px] leading-[1.45] text-[#30041b]/70`}>{problem.detail}</p>
                 </li>
               ))}
             </ul>
@@ -241,129 +322,89 @@ function DesignPanel({ design, host, desktopScreenshot }: { design: DesignReview
         )}
         {design.strengths.length > 0 && (
           <div className="flex flex-col gap-3">
-            <h3 className="text-[20px] font-medium">Ce qui fonctionne</h3>
-            <ul className="flex flex-col gap-2 text-[15px] leading-[1.4] text-[#30041b]/70">
-              {design.strengths.map((strength, i) => <li key={i}>✓ {strength}</li>)}
+            <h3 className="text-[16px]">Ce qui fonctionne</h3>
+            <ul className="flex flex-col gap-2">
+              {design.strengths.map((strength, i) => (
+                <li key={i} className="flex gap-3 text-[17px] leading-[1.4]">
+                  <span aria-hidden style={{ color: BAND_COLOR.good }}>✓</span>
+                  {strength}
+                </li>
+              ))}
             </ul>
           </div>
         )}
-        <p className="font-[family-name:var(--font-dm-sans)] text-[14px] leading-[1.5] text-[#30041b]/60">
-          Avis donné par une IA (Claude, d’Anthropic) à partir des captures du premier écran, sur téléphone et sur ordinateur :
-          un regard extérieur, pas une mesure. On en parle volontiers de vive voix.
-        </p>
+        {design.criteria.length > 0 && (
+          <details className="group/more border-y border-[#30041b]/20 py-5 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px]">
+              Le détail, critère par critère
+              <Plus group="more" />
+            </summary>
+            <ul className="mt-3">
+              {design.criteria.map((criterion) => (
+                <li key={criterion.id} className="flex flex-col gap-1 border-b border-[#30041b]/10 py-3 last:border-b-0">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-[16px] font-medium">{criterion.label}</span>
+                    <BandChip band={criterionBand(criterion.score)} labels={CRITERION_LABEL} />
+                  </div>
+                  <p className={`${DM} text-[15px] leading-[1.45] text-[#30041b]/70`}>{criterion.comment}</p>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </div>
-    </div>
+    </section>
   )
 }
 
-// --- BILAN ---
-
-function Report({ report, formules, onChooseOffer, onCallback }: { report: AnalyseReport; formules: Formule[]; onChooseOffer: (id: OfferChoice) => void; onCallback: () => void }) {
+function Priorities({ recommendations, formuleOf, onChooseOffer }: {
+  recommendations: Recommendation[]
+  formuleOf: (id: OfferChoice) => Formule | undefined
+  onChooseOffer: (id: OfferChoice) => void
+}) {
   const [showAll, setShowAll] = useState(false)
-  const formuleOf = (id: OfferChoice) => formules.find((f) => f.offerId === id)
-  const advised = formuleOf(report.offerId)
-  const recos = showAll ? report.recommendations : report.recommendations.slice(0, 5)
-  const date = new Date(report.analysedAt).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
-
+  const visible = showAll ? recommendations : recommendations.slice(0, 3)
   return (
-    <div className="flex flex-col gap-[5px]">
-      {/* VERDICT */}
-      <div className="grid grid-cols-1 gap-10 bg-[#f2f2f2] px-[22px] py-[32px] md:grid-cols-12 md:gap-5 md:px-[38px] md:py-[48px]">
-        <div className="flex flex-col gap-8 md:col-span-8">
-          <div className="flex flex-col gap-2">
-            <p className="text-[16px]">Bilan de {report.host}</p>
-            <p className="text-[14px] text-[#30041b]/60">Analysé le {date}{report.cms ? ` · Site repéré : ${report.cms}` : ''}</p>
-          </div>
-          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-            <Gauge score={report.score} band={report.band} />
-            <div className="flex flex-col gap-3">
-              <p className="text-[16px]">Votre site vous sert-il ?</p>
-              <h2 className="text-[30px] leading-[1.2] md:text-[40px]">{report.verdict.answer}</h2>
-            </div>
-          </div>
-          <p className="max-w-[640px] text-[18px] leading-[1.4] md:text-[22px]">{report.verdict.text}</p>
-          <div className="flex flex-wrap gap-[10px]">
-            <Pill variant="pink" onClick={onCallback}>→ Être rappelé pour en parler</Pill>
-            {advised && (
-              <Pill variant="light" onClick={() => onChooseOffer(advised.offerId as OfferChoice)}>
-                Formule conseillée : {advised.name} · {advised.price}
-              </Pill>
-            )}
-          </div>
-        </div>
-        {report.screenshot && (
-          <figure className="flex flex-col items-center gap-3 md:col-span-4">
-            <div className="relative aspect-[9/18] w-[220px] overflow-hidden rounded-[28px] border-[6px] border-[#30041b] bg-white shadow-[0_8px_20px_rgba(0,0,0,0.15)]">
-              <Image src={report.screenshot} alt={`Page d’accueil de ${report.host} vue sur mobile par Google`} fill unoptimized sizes="220px" className="object-cover object-top" />
-            </div>
-            <figcaption className="text-center text-[14px] text-[#30041b]/60">Votre page sur mobile, vue par Google</figcaption>
-          </figure>
-        )}
+    <section className="grid grid-cols-1 gap-10 bg-[#30041b] px-[22px] py-[40px] text-white md:grid-cols-12 md:gap-5 md:px-[38px] md:py-[64px]">
+      <div className="md:col-span-4">
+        <SectionTitle
+          dark
+          label="Vos priorités"
+          title={recommendations.length ? 'Ce qu’on corrigerait, dans l’ordre' : 'Rien d’urgent à corriger'}
+          text={recommendations.length ? 'Chaque point renvoie à la formule qui le règle.' : undefined}
+        />
       </div>
-
-      {/* PILIERS */}
-      <div className="grid grid-cols-2 gap-[5px] md:grid-cols-3 lg:grid-cols-5">
-        {report.pillars.map((pillar) => (
-          <div key={pillar.id} className="flex flex-col justify-between gap-6 bg-[#f2f2f2] px-[22px] py-[26px] first:col-span-2 md:px-[26px] md:first:col-span-1">
-            <div className="flex flex-col gap-1">
-              <h3 className="text-[18px] font-medium md:text-[22px]">{pillar.label}</h3>
-              <p className="text-[14px] text-[#30041b]/60">{PILLAR_HINT[pillar.id]}</p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <p className="text-[44px] leading-none md:text-[56px]" style={{ color: pillar.band ? BAND_COLOR[pillar.band] : undefined }}>
-                {pillar.score ?? '–'}<span className="text-[16px] text-[#30041b]/50"> / 100</span>
-              </p>
-              <BandChip band={pillar.band} />
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {report.notes.length > 0 && (
-        <ul className="flex flex-col gap-2 border-l-[3px] border-[#f70046] bg-white px-[22px] py-4 text-[15px] leading-[1.4] md:px-[30px]">
-          {report.notes.map((note) => <li key={note}>{note}</li>)}
-        </ul>
-      )}
-
-      {report.design && <DesignPanel design={report.design} host={report.host} desktopScreenshot={report.desktopScreenshot} />}
-
-      {/* PRIORITÉS */}
-      <div className="flex flex-col gap-8 bg-[#30041b] px-[22px] py-[32px] text-white md:px-[38px] md:py-[48px]">
-        <div className="flex flex-col gap-2">
-          <p className="text-[16px] text-white/60">Vos priorités</p>
-          <h2 className="text-[28px] leading-[1.2] md:text-[40px]">
-            {report.recommendations.length ? 'Ce qu’on corrigerait, dans l’ordre' : 'Rien d’urgent à corriger'}
-          </h2>
-        </div>
-        {report.recommendations.length === 0 ? (
-          <p className="max-w-[640px] text-[18px] leading-[1.4]">
+      <div className="flex flex-col gap-[10px] md:col-span-8 md:col-start-5">
+        {recommendations.length === 0 ? (
+          <p className="max-w-[620px] text-[18px] leading-[1.4] md:text-[22px]">
             Votre page passe toutes nos vérifications. Pour qu’elle le reste, le suivi mensuel garde votre site à jour et travaille votre visibilité locale.
           </p>
         ) : (
           <ol className="flex flex-col gap-[10px]">
-            {recos.map((reco, i) => {
+            {visible.map((reco, i) => {
               const formule = formuleOf(reco.offerId)
               return (
-                <li key={reco.id} className="flex flex-col gap-5 border border-white/30 px-[22px] py-[24px] md:flex-row md:items-start md:justify-between md:gap-10 md:px-[34px]">
-                  <div className="flex max-w-[640px] flex-col gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="text-[28px] leading-none text-white/30">{String(i + 1).padStart(2, '0')}</span>
-                      <span className={`rounded-full px-3 py-[3px] text-[13px] ${PRIORITY_CLASS[reco.priority]}`}>{PRIORITY_LABEL[reco.priority]}</span>
-                    </div>
+                <li key={reco.id} className="relative flex flex-col gap-6 border border-white/40 px-[24px] py-[28px] md:px-[34px]">
+                  <span aria-hidden className="absolute right-[24px] top-[22px] text-[40px] leading-none text-white/20 md:right-[34px]">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className={`self-start rounded-full px-3 py-[3px] text-[13px] ${PRIORITY_CLASS[reco.priority]}`}>{PRIORITY_LABEL[reco.priority]}</span>
+                  <div className="flex max-w-[600px] flex-col gap-2 pr-10">
                     <h3 className="text-[22px] font-medium">{reco.title}</h3>
-                    <p className="text-[16px] leading-[1.5] text-white/75">{reco.text}</p>
+                    <p className={`${DM} text-[16px] leading-[1.5] text-white/75`}>{reco.text}</p>
                   </div>
                   {formule && (
-                    <div className="flex shrink-0 flex-col gap-3 md:w-[260px]">
-                      <p className="text-[14px] text-white/60">Ce qui le règle</p>
-                      <p className="text-[18px]">{formule.name} <span className="text-[#f70046]">· {formule.price}</span></p>
+                    <div className="flex flex-col gap-4 border-t border-white/20 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                      <p className="text-[16px] text-white/70">
+                        Ce qui le règle : <span className="text-white">{formule.name}</span> <span className="text-[#f70046]">· {formule.price}</span>
+                      </p>
                       <button
                         type="button"
                         onClick={() => onChooseOffer(formule.offerId as OfferChoice)}
-                        className="group inline-flex items-center gap-2 self-start rounded-full border border-white px-[20px] py-[12px] font-[family-name:var(--font-dm-sans)] text-[15px] transition-colors duration-300 hover:border-[#f70046] hover:bg-[#f70046]"
+                        className={`group/btn inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white px-[20px] py-[12px] ${DM} text-[15px] transition-colors duration-300 hover:border-[#f70046] hover:bg-[#f70046]`}
                       >
                         Choisir cette formule
-                        <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                        <span aria-hidden className="transition-transform duration-300 group-hover/btn:translate-x-1">→</span>
                       </button>
                     </div>
                   )}
@@ -372,101 +413,109 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
             })}
           </ol>
         )}
-        {report.recommendations.length > 5 && (
-          <button type="button" onClick={() => setShowAll((value) => !value)} className="self-start text-[16px] underline underline-offset-4 decoration-white/40 hover:decoration-white">
-            {showAll ? 'Voir moins' : `Voir les ${report.recommendations.length - 5} autres points`}
+        {recommendations.length > 3 && (
+          <button
+            type="button"
+            onClick={() => setShowAll((value) => !value)}
+            className="mt-2 self-start text-[16px] underline decoration-white/40 underline-offset-4 hover:decoration-white"
+          >
+            {showAll ? 'Voir moins' : `Voir les ${recommendations.length - 3} autres points`}
           </button>
         )}
       </div>
+    </section>
+  )
+}
 
-      {/* VITESSE */}
-      {(report.field || report.lab.length > 0) && (
-        <div className="grid grid-cols-1 gap-[5px] md:grid-cols-2">
-          <div className="flex flex-col gap-5 bg-[#f2f2f2] px-[22px] py-[32px] md:px-[38px]">
+function Report({ report, formules, onChooseOffer, onCallback }: { report: AnalyseReport; formules: Formule[]; onChooseOffer: (id: OfferChoice) => void; onCallback: () => void }) {
+  const formuleOf = (id: OfferChoice) => formules.find((f) => f.offerId === id)
+  const advised = formuleOf(report.offerId)
+  const date = new Date(report.analysedAt).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
+  const scoreColor = report.band ? BAND_COLOR[report.band] : undefined
+
+  return (
+    <div className="flex flex-col gap-20 md:gap-[110px]">
+      {/* VERDICT : la réponse, la note, les captures */}
+      <div className="flex flex-col gap-[5px]">
+        <div className="grid grid-cols-1 gap-12 bg-[#f2f2f2] px-[22px] py-[32px] md:grid-cols-12 md:gap-5 md:px-[38px] md:py-[56px]">
+          <div className="flex flex-col gap-10 md:col-span-6">
             <div className="flex flex-col gap-1">
-              <h3 className="text-[22px] font-medium">Ce que vivent vos visiteurs</h3>
-              <p className="text-[15px] leading-[1.4] text-[#30041b]/70">
-                {report.field
-                  ? report.field.scope === 'page'
-                    ? 'Mesures réelles des visiteurs qui utilisent Chrome, sur cette page (Core Web Vitals).'
-                    : 'Mesures réelles des visiteurs qui utilisent Chrome, sur l’ensemble de votre site : cette page seule a trop peu de visites.'
-                  : 'Pas assez de visites pour que Google publie des mesures réelles : le bilan s’appuie sur son test.'}
+              <p className="text-[16px]">Le bilan de {report.host}</p>
+              <p className={`${DM} text-[14px] text-[#30041b]/60`}>Analysé le {date}{report.cms ? ` · Site fait avec ${report.cms}` : ''}</p>
+            </div>
+            <div className="flex flex-wrap items-end gap-x-6 gap-y-3" role="img" aria-label={report.score === null ? 'Note non calculée' : `Note globale : ${report.score} sur 100`}>
+              <p aria-hidden className="flex items-baseline gap-2 leading-[0.85]">
+                <span className="text-[88px] md:text-[120px]" style={{ color: scoreColor }}>{report.score ?? '–'}</span>
+                <span className="text-[20px] text-[#30041b]/50 md:text-[24px]">/ 100</span>
               </p>
-            </div>
-            {report.field && (
-              <ul>
-                {report.field.metrics.map((metric) => (
-                  <li key={metric.id} className="flex items-center justify-between gap-4 border-b border-[#30041b]/10 py-3 last:border-b-0">
-                    <span className="text-[16px]">{metric.label}</span>
-                    <span className="flex shrink-0 items-center gap-3">
-                      <span className="text-[18px] font-medium">{metric.value}</span>
-                      <BandChip band={metric.band} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          {report.lab.length > 0 && (
-            <div className="flex flex-col gap-5 bg-[#f2f2f2] px-[22px] py-[32px] md:px-[38px]">
-              <div className="flex flex-col gap-1">
-                <h3 className="text-[22px] font-medium">Le test de Google sur mobile</h3>
-                <p className="text-[15px] leading-[1.4] text-[#30041b]/70">Lighthouse, sur un téléphone et une connexion simulés.</p>
+              <div aria-hidden className="flex flex-col gap-1 pb-2">
+                <span className="text-[14px] text-[#30041b]/60">Note globale</span>
+                <BandChip band={report.band} />
               </div>
-              <ul>
-                {report.lab.map((metric) => (
-                  <li key={metric.id} className="flex items-center justify-between gap-4 border-b border-[#30041b]/10 py-3 last:border-b-0">
-                    <span className="text-[16px]">{metric.label}</span>
-                    <span className="flex shrink-0 items-center gap-3">
-                      <span className="text-[18px] font-medium">{metric.value}</span>
-                      <BandChip band={metric.band} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
             </div>
-          )}
+            <div className="flex flex-col gap-4">
+              <h2 className="text-[30px] leading-[1.2] md:text-[45px]">{report.verdict.answer}</h2>
+              <p className="max-w-[600px] text-[18px] leading-[1.4] md:text-[22px]">{report.verdict.text}</p>
+            </div>
+            <div className="flex flex-wrap gap-[10px]">
+              <Pill variant="pink" onClick={onCallback}>→ Être rappelé pour en parler</Pill>
+              {advised && (
+                <Pill variant="light" onClick={() => onChooseOffer(advised.offerId as OfferChoice)}>
+                  Formule conseillée : {advised.name} · {advised.price}
+                </Pill>
+              )}
+            </div>
+          </div>
+          <div className="self-center md:col-span-5 md:col-start-8">
+            <Screens host={report.host} mobile={report.screenshot} desktop={report.desktopScreenshot} />
+          </div>
         </div>
-      )}
-
-      {/* DÉTAIL */}
-      <div className="grid grid-cols-1 gap-[5px] md:grid-cols-2">
-        {(['design', 'seo', 'mobile', 'contact'] as PillarId[]).map((pillarId) => {
-          const checks = report.checks.filter((check) => check.pillar === pillarId)
-          if (!checks.length) return null
-          return (
-            <div key={pillarId} className="flex flex-col gap-3 bg-[#f2f2f2] px-[22px] py-[28px] md:px-[30px]">
-              <h3 className="text-[20px] font-medium">{report.pillars.find((p) => p.id === pillarId)?.label}</h3>
-              <ul>
-                {checks.map((check) => <CheckRow key={check.id} check={check} />)}
-              </ul>
-            </div>
-          )
-        })}
+        {report.notes.length > 0 && (
+          <ul className={`${DM} flex flex-col gap-2 border-l-[3px] border-[#f70046] bg-white px-[22px] py-4 text-[15px] leading-[1.45] md:px-[30px]`}>
+            {report.notes.map((note) => <li key={note}>{note}</li>)}
+          </ul>
+        )}
       </div>
 
-      {report.technical.length > 0 && (
-        <details className="group bg-[#f2f2f2] px-[22px] py-[24px] md:px-[38px] [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px]">
-            Pistes techniques de Google, pour votre prestataire
-            <span aria-hidden className="text-[26px] leading-none transition-transform duration-300 group-open:rotate-45">+</span>
-          </summary>
-          <ul className="mt-4 flex flex-col gap-3">
-            {report.technical.map((item) => (
-              <li key={item.label} className="flex flex-col gap-[2px] border-b border-[#30041b]/10 pb-3 last:border-b-0">
-                <span className="text-[16px] font-medium">{item.label}</span>
-                <span className="text-[14px] text-[#30041b]/60">{item.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      {/* EN BREF : une ligne par question, le détail des vérifications se déplie */}
+      <section className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-5">
+        <div className="md:col-span-4">
+          <SectionTitle label="En bref" title="Cinq questions sur votre site" text="Ouvrez une ligne pour voir ce que l’outil a vérifié." />
+        </div>
+        <div className="flex flex-col border-t border-[#30041b]/20 md:col-span-7 md:col-start-6">
+          {report.pillars.map((pillar) => (
+            <PillarRow key={pillar.id} pillar={pillar} checks={report.checks.filter((check) => check.pillar === pillar.id)} report={report} />
+          ))}
+        </div>
+      </section>
 
-      <p className="bg-white px-[22px] pt-4 font-[family-name:var(--font-dm-sans)] text-[14px] leading-[1.5] text-[#30041b]/60 md:px-[38px]">
-        Mesures automatiques, sur cette page seulement et au moment de l’analyse : elles peuvent varier d’une analyse à l’autre.
-        Vitesse et tests mobiles : Google PageSpeed Insights (Lighthouse). Avis sur le design : une IA (Claude, d’Anthropic), à partir des captures.
-        Rien n’est conservé : ce bilan disparaît quand vous quittez la page.
-      </p>
+      {report.design && <DesignSection design={report.design} />}
+
+      <Priorities recommendations={report.recommendations} formuleOf={formuleOf} onChooseOffer={onChooseOffer} />
+
+      <div className="flex flex-col gap-6">
+        {report.technical.length > 0 && (
+          <details className="group/more border-y border-[#30041b]/20 py-6 [&_summary::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] md:text-[22px]">
+              Pistes techniques de Google, pour votre prestataire
+              <Plus group="more" />
+            </summary>
+            <ul className="mt-4 flex flex-col gap-3 md:max-w-[900px]">
+              {report.technical.map((item) => (
+                <li key={item.label} className="flex flex-col gap-[2px] border-b border-[#30041b]/10 pb-3 last:border-b-0">
+                  <span className="text-[16px] font-medium">{item.label}</span>
+                  <span className={`${DM} text-[14px] text-[#30041b]/60`}>{item.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        <p className={`${DM} max-w-[900px] text-[14px] leading-[1.5] text-[#30041b]/60`}>
+          Mesures automatiques, sur cette page seulement et au moment de l’analyse : elles peuvent varier d’une analyse à l’autre.
+          Vitesse et tests mobiles : Google PageSpeed Insights (Lighthouse). Avis sur le design : une IA (Claude, d’Anthropic), à partir des captures.
+          Rien n’est conservé : ce bilan disparaît quand vous quittez la page.
+        </p>
+      </div>
     </div>
   )
 }
