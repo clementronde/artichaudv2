@@ -124,6 +124,9 @@ mais les pages citées sont bien les URL sans www. À passer tel quel à `bing.p
   requête : être cité par une IA ne suit pas le classement Google.
 - Les citations s'arrêtent presque après le 3 novembre (2 le 19/11, 2 le 02/12) : **à surveiller**. Regarder
   l'exploration de Bingbot et les pages citées au prochain relevé.
+- API (90 jours) : 87 requêtes, 277 impressions (l'interface en compte 324 sur sa période). Sur Bing, « création
+  sites artisan » est en **position 4,4** (82 impressions) ; sur Google, la même requête est en position 73. Le
+  guide répond donc à la requête : sur Google, c'est la confiance (preuves, liens, avis) qui manque.
 - Conséquence : le guide restaurant mérite la même analyse que le guide artisan ([[Requêtes manquantes d'une page]]),
   et l'article délai, déjà cité, doit garder ses durées en tête de réponse.
 
@@ -138,8 +141,10 @@ mais les pages citées sont bien les URL sans www. À passer tel quel à `bing.p
 - Liens « réalisé par Artichaud » sur les sites clients en ligne.
 - Images de partage `.avif` des articles et projets à convertir en JPG.
 - Suivi de la visibilité IA avec une liste fixe de prompts ([[Suivi de la visibilité IA]]).
-- Bing : clé API à générer par Clément (Paramètres → API access → Generate Key), puis test de `bing.py` et analyse
-  du guide artisan avec `--bing`.
+- Bing : clé API rangée par Clément le 8/12, `bing.py` testé. Prochain relevé : `bing.py queries` et AI Performance
+  dans l'interface, en même temps que Search Console.
+- À vérifier : une requête Bing est l'adresse `zinaweb.com/blog/site-internet-artisan-guide-complet/` (même
+  identifiant que notre guide) : possible copie de l'article.
 
 ## Prochain relevé
 

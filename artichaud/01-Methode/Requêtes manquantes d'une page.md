@@ -89,6 +89,9 @@ signaler les chiffres non sourcés déjà présents ; pas de sujet hébergement.
 - En position 50 et plus, changer le titre ne sert à rien tant que le contenu n'a pas bougé.
 - L'analyse fait ressortir des chiffres non sourcés et un cas client hypothétique : les corriger fait partie du
   travail.
+- Bing a ajouté deux questions que Google ne montrait pas (« faut-il un blog sur un site d'artisan »,
+  « pourquoi un artisan a besoin d'un site internet ») : déjà couvertes. Surtout, il classe la page en position 4
+  là où Google la place à la 73e : le texte répond à la requête, il manque de la confiance.
 - Résultat complet : `artichaud-studio.fr-audit/ANALYSE-guide-artisan-2026-12-08.md` (dépôt du site) →
   [[Site Artichaud — SEO]].
 

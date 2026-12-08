@@ -13,7 +13,7 @@ d'un outil, c'est souvent sa méthode : elle est recopiée dans les notes de mé
 |---|---|---|---|
 | [claude-seo](https://github.com/AgriciDaniel/claude-seo) | **Installé** (skills `claude-seo:*`) | gratuit ; certains sous-skills demandent DataForSEO ou des clés API | audits, schéma, SEO local, analyse des résultats Google |
 | [mcp-gsc](https://github.com/AminForou/mcp-gsc) | **Installé**, lecture seule | gratuit | toutes les données Search Console → [[Google Search Console (mcp-gsc)]] |
-| [Bing Webmaster Tools](https://www.bing.com/webmasters) | **À brancher** (par Clément : compte Microsoft, import depuis Search Console) | gratuit | requêtes que Google masque, rapport AI Performance (citations Copilot) → [[Requêtes manquantes d'une page]] |
+| [Bing Webmaster Tools](https://www.bing.com/webmasters) | **Branché** le 8/12 (compte Google du studio, clé API en local, `bing.py` testé) | gratuit | requêtes que Google masque, rapport AI Performance (citations Copilot) → [[Requêtes manquantes d'une page]] |
 | [open-seo](https://github.com/every-app/open-seo) | Écarté | clé DataForSEO payante + application à héberger | rien pour l'instant |
 | [Illyism/seo-skills](https://github.com/Illyism/seo-skills) (32 skills, MIT) | Méthode reprise, **ne pas installer** | gratuit, mais la plupart finissent sur les offres payantes de l'auteur | seuils Search Console, format attendu, page, titres, maillage, preuves → [[Règles chiffrées SEO]] |
 | [graphed-inc/marketing-skills `ai-search`](https://github.com/graphed-inc/marketing-skills) (MIT) | Méthode reprise, **ne pas utiliser l'outil** | compte Graphed obligatoire + crédits | suivi des réponses des IA → [[Suivi de la visibilité IA]] |
@@ -57,6 +57,8 @@ d'un outil, c'est souvent sa méthode : elle est recopiée dans les notes de mé
   - `https://www.bing.com/webmasters/aiperformance?siteUrl=<propriété>` (onglets Grounding Queries / Pages,
     bouton Download all) ;
   - `https://www.bing.com/webmasters/searchperf?siteUrl=<propriété>` (performances de recherche).
+- L'API renvoie des lignes par semaine ; `bing.py` les additionne sur la période. Ses totaux sont un peu inférieurs à
+  ceux de l'interface (277 contre 324 impressions sur trois mois pour Artichaud) : comparer l'API à l'API.
 - La propriété peut porter le `www.` même si le site canonique n'en a pas (cas d'Artichaud) : copier l'adresse exacte
   depuis l'interface.
 - Sources : [annonce Bing (février 2026)](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview),

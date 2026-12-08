@@ -23,7 +23,7 @@ aucune décision et **enregistre tout dans le vault**.
   - `scripts/crawl.mjs` : crawl du sitemap en ligne (titres, descriptions, canonical, og:image, H1, mots, fil
     d'Ariane, liens entrants depuis le contenu) ;
   - `scripts/bing.py` : Bing Webmaster Tools en lecture seule (API JSON), commandes `sites`, `queries`, `page`.
-    Python sans dépendance. Clé API dans `%USERPROFILE%\.config\bing-webmaster\api_key.txt`.
+    Python sans dépendance, testé le 8/12/2026. Clé API dans `%USERPROFILE%\.config\bing-webmaster\api_key.txt`.
 - Prérequis : [[Google Search Console (mcp-gsc)]] connecté (identifiant OAuth « Application de bureau »).
 
 ## Utilisation

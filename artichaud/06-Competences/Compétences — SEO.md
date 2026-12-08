@@ -50,6 +50,9 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
 - **Être cité par une IA ne suit pas le classement Google** : le guide restaurant, en position 42 sur Google, fait
   25 % des citations de Copilot sur « site internet pour restaurant » (Bing AI Performance, déc. 2026). Mesurer les
   deux.
+- **Comparer la position Bing et la position Google d'une même requête** : si Bing classe la page en première page
+  et Google à la 70e place, le contenu répond bien à la requête. Ce qui manque sur Google, c'est la confiance
+  (preuves, liens, avis), pas le texte (« création sites artisan » : Bing 4,4, Google 73, déc. 2026).
 - La propriété Bing d'Artichaud porte le `www.` alors que le site canonique n'en a pas : utiliser l'adresse exacte
   de la propriété dans l'API et les URL de rapports.
 - L'outil de recherche web de Claude n'est pas localisé en France : recouper sur google.fr en navigation privée
