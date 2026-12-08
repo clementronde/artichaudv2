@@ -1,6 +1,6 @@
 ---
 tags: [accueil, motion, integration, vault]
-maj: 2026-12-01
+maj: 2026-12-08
 ---
 
 # Vault Motion — Artichaud
@@ -8,6 +8,8 @@ maj: 2026-12-01
 Base de références pour un exercice précis : **transformer une maquette ou un site en vidéo animée** (réseaux sociaux, showreel du studio). On y range des exemples de vidéos, des sites dont le motion design est remarquable, les outils pour produire ces vidéos, et la méthode qu'on applique.
 
 Il sert aussi au second métier du studio : **intégrer au pixel près une maquette Figma en site** sur WordPress, Shopify, Webflow, Wix ou Next.js (audit, animations, SEO, comparaison chiffrée avec Figma), avec la commande `/artichaud-maquette`.
+
+Et au troisième : **la direction artistique**, avec une charte graphique complète pour chaque client, dupliquée d'un modèle à partir de ses logos, couleurs et polices (commande `/artichaud-charte`).
 
 S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comme coffre » → `artichaud/`), mais tout est en Markdown simple, lisible partout.
 
@@ -34,6 +36,9 @@ S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comm
 | Vérifier un site contre Figma, le mettre en ligne | [[Comparaison pixel avec Figma]], [[Aperçu en ligne d'un site]] |
 | Savoir ce qu'on a appris en intégration | [[Compétences — intégration pixel perfect]] |
 | Voir un site intégré de référence | [[Chez Sophie — site gîte]] |
+| Créer la charte graphique complète d'un client à partir de ses 3 logos (commande `/artichaud-charte`) | [[Skill artichaud-charte]] |
+| Savoir ce que contient une charte et ce qu'on remplace | [[Charte graphique — méthode]], [[Modèle de charte — KillCal]] |
+| Savoir ce qu'on a appris en charte graphique | [[Compétences — charte graphique]] |
 
 ## Arborescence
 
@@ -47,6 +52,7 @@ artichaud/
 ├── 05-Projets/                ← une fiche par vidéo ou site produit
 ├── 06-Competences/            ← savoir-faire acquis, projet après projet
 ├── 07-Skills/                 ← commandes Claude Code et prompts prêts à l'emploi
+├── 08-Direction-artistique/   ← chartes graphiques : méthode et modèle à dupliquer
 ├── _modeles/                  ← modèles de fiches (référence, projet vidéo, audit de maquette)
 ├── _a-trier.md                ← boîte de réception : coller un lien vite fait
 └── medias/
