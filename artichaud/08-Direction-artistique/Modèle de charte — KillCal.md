@@ -196,4 +196,4 @@ Erreur du modèle à corriger : les six cases sont toutes numérotées « 01 » 
 - Faute dans le sommaire Typographie : « Sous-tire » → « Sous-titre ».
 - Texte « 28 » isolé sur les diapos 27, 29 et 31 (vérifier s'il est visible ; le retirer).
 
-Liens : [[Charte graphique — méthode]] · [[Skill artichaud-charte]] · [[Compétences — charte graphique]]
+Liens : [[Charte graphique — méthode]] · [[Skill artichaud-charte]] · [[Compétences — charte graphique]] · [[Chez Sophie — charte graphique]] (première charte faite)

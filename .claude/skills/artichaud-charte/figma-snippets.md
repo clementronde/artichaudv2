@@ -5,10 +5,10 @@ remplaçant les valeurs entre `< >`. Règles : une page par appel (`setCurrentPa
 d'une dizaine de diapos par appel pour les scripts qui modifient, toujours renvoyer les identifiants modifiés et
 les erreurs.
 
-> **État** : « Inventaire » a été lancé sur le modèle le 2026-12-08 (lecture seule, résultats dans la note du
-> modèle). « Couleurs », « Polices », « Logos » et « Contrôle » n'ont pas encore servi sur une vraie charte :
-> au premier passage, les lancer sur une seule diapo, regarder la capture, puis élargir. Corriger ce fichier
-> après le premier passage.
+> **État** : tous les scripts ont servi sur la charte Chez Sophie (2026-12-08) et ont été corrigés après coup.
+> Rappels : les identifiants de variables s'écrivent `'VariableID:27:1002'` (sans le préfixe : `null`) ; relier une
+> peinture donne à la peinture l'opacité de la variable ; et relier une peinture à la variable qu'elle a déjà ne
+> rafraîchit pas sa couleur. Toujours passer comme base la valeur de la variable, puis lancer « Réparer les couleurs ».
 
 ## Inventaire (lecture seule, testé)
 
@@ -35,8 +35,9 @@ return out.join('\n');
 
 ## Couleurs : rebrancher sur les variables locales
 
-Créer d'abord la collection locale (étape 4 du skill) et noter les identifiants des variables. `Clair 15 %` est une
-variable de couleur avec une opacité de 0,15.
+Créer d'abord la collection locale (étape 4 du skill) et noter les identifiants des variables, avec leur préfixe
+(`'VariableID:…'`). `Clair 15 %` est une variable de couleur dont l'alpha vaut 0,15 : c'est l'alpha de la variable
+qui fixe l'opacité de la peinture reliée, pas l'opacité de la peinture.
 
 ```js
 const PAGE = '<id de la page>';
@@ -61,12 +62,26 @@ const cible = async p => {
   }
   return PAR_HEX[hex(p.color)] ? getVar(PAR_HEX[hex(p.color)]) : null;
 };
+// base = valeur de la variable (sinon la couleur affichée peut rester l'ancienne) ;
+// une peinture semi-transparente qui n'est pas un trait à 15 % reste en dur, avec son opacité
 const remap = async paints => {
   let changed = false; const out = [];
-  for (const p of paints) { const v = await cible(p); if (v) { out.push(figma.variables.setBoundVariableForPaint(p, 'color', v)); changed = true; } else out.push(p); }
+  for (const p of paints) {
+    const v = await cible(p);
+    if (!v) { out.push(p); continue; }
+    const val = Object.values(v.valuesByMode)[0];
+    if ((p.opacity ?? 1) < 0.99 && Math.abs((p.opacity ?? 1) - (val.a ?? 1)) > 0.02) {
+      const q = Object.assign({}, p, { color: { r: val.r, g: val.g, b: val.b } }); delete q.boundVariables; out.push(q);
+    } else {
+      const base = Object.assign({}, p, { color: { r: val.r, g: val.g, b: val.b } }); delete base.boundVariables;
+      out.push(figma.variables.setBoundVariableForPaint(base, 'color', v));
+    }
+    changed = true;
+  }
   return changed ? out : null;
 };
-const inInstance = (n, root) => { for (let p = n.parent; p && p !== root; p = p.parent) if (p.type === 'INSTANCE') return true; return false; };
+const TOUT = false;   // 1re passe : false (hors instances) ; dernière passe : true (surcharges du sommaire comprises)
+const inInstance = (n, root) => { if (TOUT) return false; for (let p = n.parent; p && p !== root; p = p.parent) if (p.type === 'INSTANCE') return true; return false; };
 const loaded = new Set();
 const load = async f => { const k = f.family + '|' + f.style; if (!loaded.has(k)) { await figma.loadFontAsync(f); loaded.add(k); } };
 let changed = 0; const errors = [];
@@ -92,9 +107,40 @@ for (const name of SLIDES) {
 return { slides: SLIDES, changed, errors: errors.slice(0, 20) };
 ```
 
-Les calques à l'intérieur des instances (sommaire) sont laissés de côté : relancer le même traitement sur le
-composant « Sommaire logotype » (ses 9 variantes), une fois. Le dégradé (diapo 24) et l'anneau du ratio (25) se
-refont à la main (étape 7).
+Les calques à l'intérieur des instances (sommaire) sont laissés de côté à la première passe : relancer le même
+traitement sur le composant « Sommaire logotype » (ses 9 variantes), puis une dernière fois sur toutes les diapos
+avec `TOUT = true`, car les instances gardent des couleurs du modèle en surcharge (187 sur Chez Sophie). Le dégradé
+(diapo 24) et l'anneau du ratio (25) se refont à la main (étape 7). Les textes clairs posés sur l'accent clair
+(jaune, crème) passent ensuite dans la couleur du fond, à la main, en vérifiant l'opacité du calque qui est
+dessous (un rectangle à 6 % n'est pas un fond clair).
+
+## Réparer les couleurs reliées restées fausses (à lancer après chaque passe)
+
+```js
+const page = await figma.getNodeByIdAsync('<id de la page>');
+await figma.setCurrentPageAsync(page);
+const same = (a, b) => Math.abs(a.r - b.r) < 0.003 && Math.abs(a.g - b.g) < 0.003 && Math.abs(a.b - b.b) < 0.003;
+const cache = {}; const getV = async id => (id in cache) ? cache[id] : (cache[id] = await figma.variables.getVariableByIdAsync(id));
+const loaded = new Set();
+const load = async t => { for (const f of t.getRangeAllFontNames(0, t.characters.length)) { const k = f.family + '|' + f.style; if (!loaded.has(k)) { await figma.loadFontAsync(f); loaded.add(k); } } };
+const fix = async paints => {
+  let ch = false; const out = [];
+  for (const p of paints) {
+    const b = p.type === 'SOLID' && p.boundVariables && p.boundVariables.color;
+    const v = b && await getV(b.id);
+    if (v && !v.remote) { const val = Object.values(v.valuesByMode)[0];
+      if (!same(p.color, val)) { const base = Object.assign({}, p, { color: { r: val.r, g: val.g, b: val.b }, opacity: val.a ?? 1 }); delete base.boundVariables; out.push(figma.variables.setBoundVariableForPaint(base, 'color', v)); ch = true; continue; } }
+    out.push(p);
+  }
+  return ch ? out : null;
+};
+let n = 0;
+for (const node of page.findAll(() => true)) for (const k of ['fills', 'strokes']) {
+  if (!(k in node) || !Array.isArray(node[k]) || !node[k].length) continue;
+  const r = await fix(node[k]); if (r) { if (node.type === 'TEXT') await load(node); node[k] = r; n++; }
+}
+return { réparés: n };
+```
 
 ## Polices : remplacer par rôle
 
@@ -171,8 +217,9 @@ for (const name of SLIDES) {
         inst.x = old.x + old.width / 2 - inst.width / 2;
         inst.y = old.y + old.height / 2 - inst.height / 2;
       }
+      const val = Object.values(v.valuesByMode)[0];   // base = valeur de la variable (voir « État »)
       for (const n of inst.findAll(n => n.type === 'VECTOR' || n.type === 'BOOLEAN_OPERATION'))
-        n.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: 1, g: 1, b: 1 } }, 'color', v)];
+        n.fills = [figma.variables.setBoundVariableForPaint({ type: 'SOLID', color: { r: val.r, g: val.g, b: val.b } }, 'color', v)];
       created.push(inst.id); removed.push(old.id); old.remove();
     } catch (e) { errors.push(`${name} ${old.id} ${e.message}`); }
   }
@@ -181,31 +228,90 @@ return { created, removed, errors };
 ```
 
 Prérequis : dans le composant « Logotypes », les vecteurs ont des contraintes `SCALE` (sinon l'instance
-redimensionnée garde des vecteurs à la taille d'origine).
+redimensionnée garde des vecteurs à la taille d'origine). Pour agrandir une instance déjà posée : `inst.rescale(k)`.
+
+## Sommaire : textes qui passent à la ligne ou se décalent
+
+À lancer après le changement de police (une police plus large fait passer les rubriques à la ligne) :
+
+```js
+const page = await figma.getNodeByIdAsync('<id de la page>');
+await figma.setCurrentPageAsync(page);
+const loaded = new Set();
+const load = async t => { for (const f of t.getRangeAllFontNames(0, t.characters.length)) { const k = f.family + '|' + f.style; if (!loaded.has(k)) { await figma.loadFontAsync(f); loaded.add(k); } } };
+const set = page.findOne(n => n.type === 'COMPONENT_SET' && n.name === 'Sommaire logotype');
+const roots = [set, ...page.findAllWithCriteria({ types: ['INSTANCE'] }).filter(i => i.name === 'Sommaire logotype')];
+let n = 0;
+for (const r of roots) {
+  for (const f of r.findAll(x => x.type === 'FRAME' && x.layoutMode === 'VERTICAL')) { if (f.layoutSizingHorizontal === 'FIXED') f.layoutSizingHorizontal = 'HUG'; if (f.layoutSizingVertical === 'FIXED') f.layoutSizingVertical = 'HUG'; }
+  for (const t of r.findAllWithCriteria({ types: ['TEXT'] })) {
+    if (!t.parent.layoutMode || t.parent.layoutMode === 'NONE') continue;
+    await load(t); t.layoutSizingHorizontal = 'HUG'; t.textAutoResize = 'WIDTH_AND_HEIGHT'; n++;
+  }
+}
+return { textes: n };
+```
+
+Les instances surchargent la taille des textes : il faut passer sur chaque instance, pas seulement sur le
+composant. Résultat attendu : toutes les rubriques alignées à gauche, sur une ligne, comme dans le modèle.
+
+## Images et logo coupé
+
+```js
+// Photo d'une autre page du fichier : charger la page d'abord, sinon getImageByHash renvoie null
+const pagePhotos = await figma.getNodeByIdAsync('<id de la page des photos>');
+await pagePhotos.loadAsync();
+cadre.fills = [{ type: 'IMAGE', imageHash: '<hash>', scaleMode: 'FILL' }];
+// Noir et blanc (diapo 46)
+cadre.fills = [{ type: 'IMAGE', imageHash: '<hash>', scaleMode: 'FILL', filters: { saturation: -1 } }];
+// Interdit « réorganiser » : couper le vecteur du logo par sous-ensembles de chemins
+const v = logoDetache.findOne(n => n.type === 'VECTOR');
+const symbole = v.clone(); symbole.vectorPaths = v.vectorPaths.slice(10);   // chemins du symbole
+v.vectorPaths = v.vectorPaths.slice(0, 10);                                  // chemins du nom
+symbole.x += 260;                                                            // puis le déplacer
+// Miroir : relativeTransform avec une échelle -1 sur x
+const [[a, b, tx], [c, d, ty]] = n.relativeTransform;
+n.relativeTransform = [[-a, b, tx + a * n.width], [-c, d, ty + c * n.width]];   // reste à la même place
+```
+
+Les indices des chemins dépendent du logo : les lister d'abord (`v.vectorPaths.length`, taille de chaque
+`data`) et vérifier sur une capture.
 
 ## Contrôle avant de livrer (lecture seule)
 
 ```js
 const page = await figma.getNodeByIdAsync('<id de la page>');
 await figma.setCurrentPageAsync(page);
-const BANNIS = /factory|facto|kcal|lorem|dm sans|tfaw|saint-ouen|il existe 2 versions/i;
+const BANNIS = /factory|facto|kcal|killcal|lorem|dm sans|tfaw|saint-ouen|il existe 2 versions/i;
 const POLICES = ['<police des titres>', '<police des sous-titres>', '<police du texte>'];
-const r = { textes: [], polices: {}, liaisonsModele: 0, composantsEtrangers: {}, debordements: [] };
+const slideOf = n => { let p = n; while (p.parent && p.parent.type !== 'PAGE') p = p.parent; return p.name; };
+const r = { textes: [], polices: {}, liaisonsModele: {}, composantsEtrangers: {}, debordements: [], titresAPasser: 0, cachees: [] };
 for (const t of page.findAllWithCriteria({ types: ['TEXT'] })) {
-  const s = (() => { let p = t; while (p.parent && p.parent.type !== 'PAGE') p = p.parent; return p.name; })();
+  const s = slideOf(t);
+  if (t.name.startsWith('Titre · ')) r.titresAPasser++;          // titres en police d'attente
   if (BANNIS.test(t.characters)) r.textes.push(`${s}: ${t.characters.slice(0, 50)}`);
   for (const f of t.getRangeAllFontNames(0, t.characters.length)) if (!POLICES.includes(f.family) && s !== '54') r.polices[`${f.family} ${f.style}`] = s;
+  if (!t.visible) continue;
   const a = t.absoluteBoundingBox, b = t.parent.absoluteBoundingBox;
   if (a && b && t.parent.type !== 'PAGE' && (a.x < b.x - 1 || a.y < b.y - 1 || a.x + a.width > b.x + b.width + 1 || a.y + a.height > b.y + b.height + 1))
     r.debordements.push(`${s}: ${t.characters.slice(0, 30)}`);
 }
-page.findAll(n => { for (const k of ['fills', 'strokes']) if (k in n && Array.isArray(n[k])) for (const p of n[k]) if (p.boundVariables && p.boundVariables.color) r._ids = (r._ids || new Set()).add(p.boundVariables.color.id); return false; });
-for (const id of r._ids || []) { const v = await figma.variables.getVariableByIdAsync(id); if (!v || v.remote) r.liaisonsModele++; }
-delete r._ids;
-for (const i of page.findAllWithCriteria({ types: ['INSTANCE'] })) { const mc = await i.getMainComponentAsync(); if (mc && mc.remote) r.composantsEtrangers[mc.name] = (r.composantsEtrangers[mc.name] || 0) + 1; }
+// liaisons à la bibliothèque du modèle, instances et segments de texte compris
+const ids = new Map();
+const add = (id, s) => { if (!ids.has(id)) ids.set(id, new Set()); ids.get(id).add(s); };
+for (const n of page.findAll(() => true)) for (const k of ['fills', 'strokes']) {
+  if (!(k in n)) continue;
+  if (n.type === 'TEXT' && k === 'fills' && n.fills === figma.mixed) { for (const seg of n.getStyledTextSegments(['fills'])) for (const p of seg.fills) if (p.boundVariables && p.boundVariables.color) add(p.boundVariables.color.id, slideOf(n)); continue; }
+  if (Array.isArray(n[k])) for (const p of n[k]) if (p.boundVariables && p.boundVariables.color) add(p.boundVariables.color.id, slideOf(n));
+}
+for (const [id, set] of ids) { const v = await figma.variables.getVariableByIdAsync(id); if (!v || v.remote) r.liaisonsModele[(v && v.name) || id] = [...set].join(','); }
+for (const i of page.findAllWithCriteria({ types: ['INSTANCE'] })) { const mc = await i.getMainComponentAsync(); if (mc && mc.remote) r.composantsEtrangers[mc.name] = slideOf(i); }
+for (const f of page.children) if (!f.visible) r.cachees.push(f.name);
 r.textes = r.textes.slice(0, 40); r.debordements = r.debordements.slice(0, 40);
 return r;
 ```
 
-`liaisonsModele` compte les variables distantes encore utilisées (doit être 0). Les composants distants de la page
-LinkedIn (`Icon`) peuvent rester ; aucun composant Factory ne doit rester.
+Tout doit être vide, sauf : `composantsEtrangers` peut garder `Icon` (interface LinkedIn, diapo 54) et
+`titresAPasser` compte les titres en police d'attente. `liaisonsModele` donne, pour chaque variable distante encore
+utilisée, les diapos où elle reste : relancer « Couleurs » avec `TOUT = true` sur ces diapos, puis « Réparer les
+couleurs ». Un débordement dans le sommaire se règle avec le script « Sommaire ».

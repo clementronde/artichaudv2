@@ -73,4 +73,4 @@ Si le client n'a pas de couleur sombre, inverser : fond clair, textes et logos d
 4. Aucun texte qui déborde de son cadre, aucun logo qui chevauche un texte.
 5. Planches de captures de toutes les diapos, comparées au modèle diapo par diapo.
 
-Liens : [[Modèle de charte — KillCal]] · [[Skill artichaud-charte]] · [[Compétences — charte graphique]]
+Liens : [[Modèle de charte — KillCal]] · [[Skill artichaud-charte]] · [[Compétences — charte graphique]] · [[Chez Sophie — charte graphique]] (première charte faite)

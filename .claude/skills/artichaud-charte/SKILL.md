@@ -83,7 +83,11 @@ Il faut, avant de toucher au fichier :
   Clair 15 %, Noir → Quatrième), puis convertir les couleurs en dur listées dans la note du modèle
   (#410625 → Fond formats, #F2F2F2 et #FFFFFF → Clair, #121111 et #181818 → Quatrième…). Script :
   `figma-snippets.md`, « Couleurs ». Ne jamais modifier la bibliothèque.
-- Compter avant / après : il ne doit plus rester aucune peinture reliée à la bibliothèque du modèle.
+- Compter avant / après : il ne doit plus rester aucune peinture reliée à la bibliothèque du modèle (instances du
+  sommaire comprises : dernière passe avec `TOUT = true`), puis lancer « Réparer les couleurs » (une liaison refaite
+  sur la même variable garde sinon l'ancienne couleur à l'écran).
+- Identifiants de variables toujours avec le préfixe `VariableID:` ; l'opacité d'une peinture reliée est celle de
+  la variable (d'où `Clair 15 %` pour les traits).
 
 ## 5. Polices
 
@@ -97,7 +101,10 @@ Il faut, avant de toucher au fichier :
   demande ; ajuster l'interligne si la police est plus haute).
 - Commencer par le composant « Sommaire logotype » (une fois pour toutes les diapos), puis les diapos.
 - Après le changement : chercher les textes qui débordent de leur cadre (une police plus large casse les titres
-  à 200 px) et réduire la taille juste ce qu'il faut, de la même façon sur tous les intercalaires.
+  à 200 px) et réduire la taille juste ce qu'il faut, de la même façon sur tous les intercalaires. Sommaire :
+  script « Sommaire » de `figma-snippets.md` (composant **et** chaque instance).
+- Police des titres pas encore dans Figma : ne pas attendre. Mettre une police proche, nommer chaque titre
+  « Titre · <police> <graisse> », le dire à Clément, et les passer tous d'un coup quand la police est là.
 
 ## 6. Logos sur les diapos
 
@@ -148,7 +155,8 @@ Remplacer chaque copie de logo par une instance du bon logo (tableau « Où sont
 ## 9. Iconographie (45 à 49)
 
 Photos fournies : les placer en remplissage (recadrage `FILL`), la diapo 46 en noir et blanc (saturation −1 sur
-l'image). Sans photos : retirer les photos KillCal et laisser des cadres vides avec une diagonale, notés « à fournir ».
+l'image). Photos déjà dans le fichier sur une autre page : `await page.loadAsync()` sur cette page avant
+`getImageByHash` (script « Images » de `figma-snippets.md`). Sans photos : retirer les photos KillCal et laisser des cadres vides avec une diagonale, notés « à fournir ».
 Ne jamais garder une photo d'un autre client.
 
 ## 10. Ce qu'on ne fait pas
