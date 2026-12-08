@@ -313,7 +313,8 @@ Méthode : [[Stratégie éditoriale d'un site vitrine]]. Rapport complet dans le
 ## Outil d'analyse gratuite de site (8 décembre 2026)
 
 Page `/analyse-site-internet-gratuite`, route `POST /api/analyse-site`. Branche `claude/analyse-site-gratuite` du
-dépôt du site, commit `3df4f27`, **poussée avec l'accord de Clément le 08/12 : PR #40, pas encore fusionnée**. Calcul des notes et du verdict :
+dépôt du site, **PR #40 fusionnée dans `main` le 09/12** (commit de fusion `44618a2`), juste après la PR #41 qui passe
+Next.js de 16.4.3 à 16.4.6 (failles de sécurité). Calcul des notes et du verdict :
 `docs/analyse-site-scores.md` dans le dépôt.
 
 - **Ce que fait l'outil.** Le prospect tape son adresse et obtient un bilan en mots simples : note sur 100, réponse à
@@ -350,7 +351,7 @@ dépôt du site, commit `3df4f27`, **poussée avec l'accord de Clément le 08/12
 - **Mesure.** Événement GA4 `analyse_site` (`step` : start, done, error), `select_formule` avec `source: 'bilan'`,
   et les demandes du formulaire `analyse-site`.
 - **Reste à faire.**
-  - Clément : relire et fusionner la PR #40 ; créer la clé PageSpeed (Google Cloud) et l'ajouter dans Vercel
+  - Clément : créer la clé PageSpeed (Google Cloud) et l'ajouter dans Vercel
     (`PAGESPEED_API_KEY`) ; vérifier que `TURNSTILE_SECRET_KEY` est bien en production (sans elle, l'outil refuse
     d'analyser).
   - Ajouter l'outil dans `llms.txt` et `llms-full.txt` (fichiers tenus par la session des prix).
