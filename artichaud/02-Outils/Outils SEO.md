@@ -74,6 +74,9 @@ d'un outil, c'est souvent sa méthode : elle est recopiée dans les notes de mé
   ceux de l'interface (277 contre 324 impressions sur trois mois pour Artichaud) : comparer l'API à l'API.
 - La propriété peut porter le `www.` même si le site canonique n'en a pas (cas d'Artichaud) : copier l'adresse exacte
   depuis l'interface.
+- **IndexNow automatique** : modèle de workflow GitHub Actions dans le skill
+  (`templates/indexnow-github-action.yml`). Il envoie le sitemap en ligne à IndexNow après chaque mise en ligne
+  Vercel en production, sans secret. En service sur Artichaud dès que `.github/workflows/indexnow.yml` est poussé.
 - Sources : [annonce Bing (février 2026)](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview),
   [mise à jour de juin 2026](https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare),
   [accès à l'API](https://learn.microsoft.com/en-ca/bingwebmaster/getting-access).

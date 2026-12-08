@@ -201,8 +201,12 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
     lieu de 18 pages fixes + projets + articles). Non commité sur `main` ;
   - fait : landings restaurant et artisan, « site en 7 jours » et hub soumises à Bing le 08/12 par
     `bing.py submit`. Le quota est passé de 100 à 96, donc Bing les a acceptées ;
-  - reste à faire : publier la route, puis appeler IndexNow après chaque mise en ligne. Vérifier au prochain
-    relevé, avec `bing.py url`, que les quatre landings sont découvertes.
+  - fait : `.github/workflows/indexnow.yml` (GitHub Actions) envoie les 75 URL du sitemap en ligne à IndexNow
+    après chaque mise en ligne réussie en production (événement `deployment_status`, environnement
+    `Production`), sans secret. Testé à blanc le 08/12 (75 URL lues, aucune hors domaine). Non commité sur `main` :
+    il ne tourne qu'une fois poussé ;
+  - reste à faire : après le prochain déploiement, regarder le premier passage dans l'onglet Actions de GitHub
+    (HTTP 200 ou 202). Vérifier au prochain relevé, avec `bing.py url`, que les quatre landings sont découvertes.
 - **Guide restaurant** : écrire les sections C1 (quelle solution) et C2 (étapes) du rapport, puis changer le
   titre.
 

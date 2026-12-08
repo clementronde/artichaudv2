@@ -71,6 +71,13 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
   Next.js : `import sitemap from '@/app/sitemap'`, puis `sitemap().map((e) => e.url)` dans la route IndexNow.
   Pour une page urgente, `bing.py submit`, avec l'accord de l'utilisateur : Bing la prend tout de suite, sans
   attendre la mise en ligne de la route.
+- **Déclencher IndexNow après chaque mise en ligne (site Vercel + GitHub)** : un workflow GitHub Actions sur
+  l'événement `deployment_status`, filtré sur `state == 'success'` et `environment == 'Production'` (nom exact
+  donné par Vercel ; les déploiements de branche sont `Preview`). Il lit le `sitemap.xml` en ligne et envoie les
+  URL à `api.indexnow.org`. La clé IndexNow est publique par conception (fichier servi à la racine) : pas de
+  secret à créer, et la route protégée du site devient inutile pour ça. Réponse 200 ou 202 = reçu ; 403 = clé
+  introuvable ; 422 = URL hors du domaine. Modèle : `templates/indexnow-github-action.yml` du skill. Le
+  workflow ne tourne que s'il est présent dans le commit déployé.
 - **Une landing sans lien interne** est indexée par Google, mais elle n'est plus revisitée et ne reçoit presque pas
   d'impressions. Landing restaurant : dernière visite le 23/10, une impression en trois mois, `referring_urls` vide
   à l'inspection.

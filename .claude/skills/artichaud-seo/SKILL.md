@@ -34,6 +34,8 @@ déjà présente : `git clone --branch claude/serene-hopper-oo0762 https://githu
   écrire la clé dans le chat. Le rapport AI Performance (citations Copilot) se lit dans l'interface.
   `bing.py submit` (soumission d'URL à Bing) est une action réelle : ne la lancer qu'avec l'accord explicite de
   l'utilisateur, pour des URL qu'il a validées.
+- IndexNow automatique pour un site Vercel + GitHub : copier `templates/indexnow-github-action.yml` dans
+  `.github/workflows/indexnow.yml` du site (avec l'accord de l'utilisateur : chaque mise en ligne enverra ses URL).
 - Résultats intermédiaires dans le dossier temporaire de la session, jamais dans le dépôt du site.
 
 ## Étapes

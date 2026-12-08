@@ -111,7 +111,8 @@ client) sur des questions d'achat, puis en tirer des actions. Méthode reprise d
 5. **Vérifier la page commerciale.** Lire les grounding queries. Si elles sont commerciales, la landing
    correspondante doit être découverte par Bing.
 6. **Vérifier l'indexation.** Comparer les pages indexées (`bing.py crawl`) au sitemap (`bing.py sitemaps`), et
-   vérifier qu'IndexNow est vraiment appelé.
+   vérifier qu'IndexNow est vraiment appelé (onglet Actions de GitHub, workflow IndexNow : un passage par mise en
+   ligne, HTTP 200 ou 202).
 
 Cas traité : guide restaurant, décembre 2026 ([[Site Artichaud — SEO]]).
 
