@@ -95,6 +95,14 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
   bloc local en `children`, chemin ajouté à `LANDING_PATHS`), à côté du formulaire et des formules. Une page
   « guide de la ville » (population, économie, quartiers) n'apporte aucune demande : la supprimer et la rediriger
   en 301 vers la landing de la ville, sans la relier.
+- **Vérifier chaque chiffre clé avant de le citer**, à la source. Le « 75 % des internautes jugent la crédibilité
+  d'une entreprise sur le design de son site », attribué à Stanford partout sur le web, est faux : l'étude Stanford
+  Web Credibility Project (Fogg, 2002) dit 46,1 %. Chiffres vérifiés utilisables : 53 % des visites mobiles
+  abandonnées au-delà de 3 s de chargement (Google, The Need for Mobile Speed, 2016) ; 61 % quittent un site mobile
+  s'ils n'y trouvent pas vite ce qu'ils cherchent (Google, What Users Want Most From Mobile Sites Today, 2012).
+- **Passer une vieille page sur le gabarit de conversion, c'est aussi la nettoyer** : prix et délais alignés sur les
+  offres en vigueur, études de cas sans preuve retirées, promesses de rendez-vous sur place retirées si le studio
+  n'y est pas. Une landing ne promet rien de plus que l'offre.
 - **Une landing sans lien interne** est indexée par Google, mais elle n'est plus revisitée et ne reçoit presque pas
   d'impressions. Landing restaurant : dernière visite le 23/10, une impression en trois mois, `referring_urls` vide
   à l'inspection.

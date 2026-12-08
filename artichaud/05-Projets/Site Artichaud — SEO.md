@@ -202,10 +202,20 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
   les adresses sur place, « agence web Boulogne » peut baisser.
   - **Le même jour, règle de Clément : toute landing est une page de conversion.** La landing Boulogne est passée
     sur le gabarit `MetierLanding` (formulaire de rappel, formules, étapes, avis, WhatsApp), avec le texte local
-    dans `BoulogneSeo`. La page `/boulogne-billancourt` (statistiques de la ville, jugée « une horreur ») est
-    supprimée et redirigée en 301 vers la landing.
-  - Restent sur l'ancien gabarit, sans formulaire : `/creation-site-internet-paris`, `/refonte-site-internet`,
-    `/creation-site-vitrine-wordpress-webflow-wix`.
+    dans le bloc commun `LandingSeo`. La page `/boulogne-billancourt` (statistiques de la ville, jugée « une horreur »)
+    est supprimée et redirigée en 301 vers la landing. Poussé sur `main` (commit `4e851a2`).
+  - **Paris et Refonte passées sur le même gabarit** (08/12/2026). Textes propres à chaque page dans
+    `src/components/landing/landingSeoContent.ts`, rendus par `LandingSeo.tsx` (blocs texte, cartes, FAQ) ;
+    contenus `paris` et `refonte` dans `metiers.ts`.
+    - Paris : formules 1 000 / 1 500 / 2 000 €, SEO local par arrondissement, studio à distance. Aucune impression
+      Google en 3 mois avant la refonte de la page.
+    - Refonte : formules Suivi mensuel 350 €/mois, Refonte 1 500 € (offre Refresh), Nouveau départ 2 000 € ;
+      blocs diagnostic, redirections 301, WordPress/Webflow, FAQ. Requêtes déjà vues : « accompagnement refonte »,
+      « agence refonte seo », « expert refonte site wordpress » (position 9), « migration wix vers webflow » (19).
+    - Retiré : prix périmés, délai « 4 à 8 semaines », études de cas invérifiables (« +40 % de demandes »),
+      rendez-vous à Paris. `LocalBusiness` sans adresse remplacé par `Service`.
+  - Reste hors gabarit : `/creation-site-vitrine-wordpress-webflow-wix`, qui est un comparatif (article), pas une
+    landing.
 - Gain d'information sur les guides artisan puis restaurant : entretien de 30 min (projet Destiny Carnets, questions
   des artisans, délais et prix réels, erreurs vues). Une section par métier recherché (menuisier).
 - Demander une place dans les comparatifs qui rankent (La Fabrique du Net : relation existante ; Codeur).
