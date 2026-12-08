@@ -22,6 +22,76 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 13,
+    slug: "chez-sophie",
+    client: "Chez Sophie",
+    category: "Site vitrine",
+    year: "2026",
+    services: ["Web Design", "Développement web", "Animations", "Charte graphique"],
+    seoTitle: "Chez Sophie : site vitrine d'un gîte de charme dans le Perche",
+    seoDescription: "Découvrez le projet Chez Sophie : charte graphique et site vitrine animé pour un gîte de charme entièrement rénové à Belforêt-en-Perche, pensé pour donner envie de réserver.",
+    seoKeywords: [
+      "Chez Sophie",
+      "site internet gîte",
+      "site vitrine chambre d'hôtes",
+      "création site gîte Perche",
+      "Artichaud Studio Chez Sophie"
+    ],
+    description: [
+      "Chez Sophie est un gîte de charme entièrement rénové, niché à l'abri des regards à Belforêt-en-Perche : quatre chambres élégantes, une grande terrasse ouverte sur les collines, une piscine et une ferme où petits et grands approchent le troupeau.",
+      "Notre mission : faire ressentir le séjour avant même d'arriver. Nous avons posé une charte graphique douce et chaleureuse, framboise, vert sapin, jaune et bleu ciel, portée par une serif fine et des illustrations florales, puis conçu un site vitrine qui se parcourt comme une visite. Un rideau d'ouverture dévoile la maison, le texte d'accueil se colore au fil du scroll, les chapitres La Maison, Les Extérieurs et La Ferme se recouvrent comme des pages que l'on tourne, et les activités du Perche s'empilent sous un titre qui reste à l'écran. Résultat : un site rapide, pensé mobile d'abord, qui met en scène le lieu et garde toujours l'appel à réserver à portée de main."
+    ],
+    cover: "/projects/chezsophie/chezsophieprojet1.webp",
+    images: [
+      "/projects/chezsophie/chezsophieprojet2.webp",
+      "/projects/chezsophie/chezsophieprojet3.webp",
+      "/projects/chezsophie/chezsophieprojet4.webp",
+      "/projects/chezsophie/chezsophieprojet5.webp"
+    ],
+    colors: [
+      { hex: "#25040F", name: "Framboise" },
+      { hex: "#202304", name: "Vert sapin" },
+      { hex: "#FADF99", name: "Jaune" },
+      { hex: "#BFE2FD", name: "Bleu" }
+    ],
+    liveUrl: "https://chezsophie.artichaud-studio.fr"
+  },
+  {
+    id: 14,
+    slug: "fuego",
+    client: "Fuego",
+    category: "Site vitrine",
+    year: "2026",
+    services: ["Web Design", "Développement web", "Animations", "UX/UI"],
+    seoTitle: "Fuego : site vitrine d'un restaurant au feu de bois à Paris",
+    seoDescription: "Découvrez le projet Fuego : site vitrine animé pour un restaurant parisien de cuisine au feu de bois, avec la carte, la privatisation et la réservation de table en ligne.",
+    seoKeywords: [
+      "Fuego",
+      "site internet restaurant",
+      "site vitrine restaurant Paris",
+      "réservation de table en ligne",
+      "Artichaud Studio Fuego"
+    ],
+    description: [
+      "Fuego est un restaurant parisien qui célèbre l'alliance du bois, de la flamme et des produits de saison : une cuisine maîtrisée à la braise, des assiettes généreuses et une salle chaleureuse, entre banquettes, bois naturel et lumière tamisée.",
+      "Notre mission : traduire en ligne l'ambiance d'un dîner au coin du feu. Nous avons conçu un site vitrine au ton éditorial, une serif condensée, une typographie mono façon carnet de cuisine et une palette charbon, bordeaux, bleu et crème, puis l'avons animé avec retenue : ouverture en deux temps autour du logo calligraphié, carte qui se dévoile plat par plat, pile de polaroïds pour la privatisation et filigrane peint au pinceau. Le site se décline en pages La Carte, L'esprit Fuego, Privatisation, Réservation et Contact, avec un parcours de réservation de table en quatre étapes. Résultat : une vitrine qui ouvre l'appétit et conduit naturellement vers la réservation, sur mobile comme sur ordinateur."
+    ],
+    cover: "/projects/fuego/fuegoprojet1.webp",
+    images: [
+      "/projects/fuego/fuegoprojet2.webp",
+      "/projects/fuego/fuegoprojet3.webp",
+      "/projects/fuego/fuegoprojet4.webp",
+      "/projects/fuego/fuegoprojet5.webp"
+    ],
+    colors: [
+      { hex: "#1A000B", name: "Charbon" },
+      { hex: "#4C020C", name: "Bordeaux" },
+      { hex: "#A0D1FF", name: "Bleu" },
+      { hex: "#FFFEF6", name: "Crème" }
+    ],
+    liveUrl: "https://fuego.artichaud-studio.fr"
+  },
+  {
     id: 12,
     slug: "destiny",
     client: "Destiny Carnets",
