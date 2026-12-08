@@ -28,8 +28,10 @@ déjà présente : `git clone --branch claude/serene-hopper-oo0762 https://githu
 - Les scripts de ce dossier tournent sans installation :
   `uvx --from mcp-search-console python -X utf8 scripts/gsc.py …` (connexion de mcp-gsc réutilisée) et
   `node scripts/crawl.mjs https://exemple.fr crawl.json`. Sous Git Bash, préfixer par `MSYS_NO_PATHCONV=1`.
-- Facultatif : Bing Webmaster Tools (site importé depuis Search Console). L'utilisateur exporte en CSV les requêtes
-  d'une page ; ne jamais demander de clé API dans le chat.
+- Facultatif : Bing Webmaster Tools. Avec la clé API rangée par l'utilisateur dans
+  `%USERPROFILE%\.config\bing-webmaster\api_key.txt` : `python -I -X utf8 scripts/bing.py page <site> <url> bing.csv`,
+  puis `gsc.py page … --bing bing.csv`. Sans clé : export CSV depuis l'interface. Ne jamais demander, afficher ni
+  écrire la clé dans le chat. Le rapport AI Performance (citations Copilot) se lit dans l'interface.
 - Résultats intermédiaires dans le dossier temporaire de la session, jamais dans le dépôt du site.
 
 ## Étapes

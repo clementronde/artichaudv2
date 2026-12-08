@@ -38,15 +38,21 @@ d'un outil, c'est souvent sa méthode : elle est recopiée dans les notes de mé
 
 ## Bing Webmaster Tools
 
-- Ajout du site : « Ajouter un site » → « Importer depuis Google Search Console » ; données au bout d'environ un jour.
+- Connexion : compte Microsoft **ou compte Google** (bouton « Sign In »). Le site d'Artichaud y est déjà depuis
+  octobre 2026 (thèmes IA consultés le 18/10). Pour un nouveau site : « Ajouter un site » → « Importer depuis Google
+  Search Console » ; données au bout d'environ un jour.
 - **AI Performance** (préversion depuis février 2026, enrichie en juin 2026 : intentions, thèmes, part de citation,
   comparaison) : citations dans Copilot, les résumés IA de Bing et certains partenaires, avec les requêtes qui
   déclenchent la citation (« grounding queries ») et les pages citées, sur environ 3 mois. Il n'y a ni clics, ni
   trafic, ni filtre par canal, et ChatGPT n'est pas couvert.
 - Export : Performances de recherche filtrées sur une page → CSV → `gsc.py page … --bing export.csv`.
-- API : une clé par utilisateur (Paramètres → Accès API) ou OAuth. Les anciennes API SOAP et POX ont été retirées
-  le 31/08/2026 : vérifier la référence REST de Microsoft Learn avant de scripter. Pour l'instant, l'export CSV
-  suffit. Ne jamais coller la clé dans le chat ; la ranger dans un fichier de configuration local, hors dépôt.
+- API : une clé par utilisateur (Paramètres → Accès API), valable pour tous ses sites. Les API SOAP et POX sont
+  retirées depuis le 31/08/2026 ; l'API JSON (`https://ssl.bing.com/webmaster/api.svc/json/<Méthode>`) garde les
+  mêmes méthodes et la même clé. Script : `bing.py` du skill ([[Skill artichaud-seo]]) — `sites`, `queries`, `page`.
+- **La clé ne passe jamais par le chat** : la copier dans Bing, puis la ranger depuis le presse-papiers dans
+  `%USERPROFILE%\.config\bing-webmaster\api_key.txt` (commande PowerShell dans la fiche du skill). Hors dépôt,
+  hors OneDrive.
+- AI Performance n'a pas d'API connue : le lire dans l'interface (navigateur intégré de Claude, session connectée).
 - Sources : [annonce Bing (février 2026)](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview),
   [mise à jour de juin 2026](https://blogs.bing.com/search/June-2026/New-AI-Visibility-Insights-in-Bing-Webmaster-Tools-Intents-Topics-Citation-Share-Compare),
   [accès à l'API](https://learn.microsoft.com/en-ca/bingwebmaster/getting-access).

@@ -20,8 +20,9 @@ Pourquoi Bing en plus de Google :
 
 1. **Exporter les requêtes de la page.**
    - Google : `gsc.py page <site> <url> requetes.csv` ([[Skill artichaud-seo]]).
-   - Bing : Performances de recherche → filtre sur la page → export CSV, puis `--bing export.csv` sur la même
-     commande. Chaque requête est marquée « GSC », « Bing » ou « les deux ».
+   - Bing : `bing.py page <site> <url> bing.csv` (clé API rangée en local), ou l'export CSV de l'interface
+     (Performances de recherche → filtre sur la page), puis `--bing bing.csv` sur la commande Google. Chaque requête
+     est marquée « GSC », « Bing » ou « les deux ».
 2. **Regrouper** les variantes (« création site internet artisan », « creation site web artisan »…). Une requête
    vue seulement dans Bing est une vraie demande, pas du bruit.
 3. **Comparer chaque groupe à la page** : bien couvert, faiblement couvert (en passant, enfoui, vague), absent, ou

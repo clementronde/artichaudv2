@@ -90,7 +90,11 @@ Méthode [[Requêtes manquantes d'une page]], données Google seulement (Bing pa
   de la région parisienne.
 - Fait le jour même : le résumé en tête d'article cite le prix fixe Artichaud (il annonçait « 3 000 à 6 000 € en
   studio »).
-- Prochaine étape : entretien de 30 min (Destiny Carnets), puis rédaction des sections C1 à C5 de l'analyse.
+- Rédigé le 8/12 (accord de Clément) : C2 « Comment créer le site de votre entreprise artisanale, étape par étape »
+  (6 étapes) et C1 « Quelle solution choisir pour le site d'un artisan ? » (tableau des 4 voies : créateur en
+  ligne, logiciel de devis, freelance, studio ; puis l'outil). `modifiedDate` passé au 2026-12-08. Build validé.
+- Reste : C3 (cas Destiny Carnets, après l'entretien de 30 min), C4 (métiers), C5 (FAQ bâtiment, maintenance, SEO),
+  C6 (chiffres non sourcés), C7 (mentions de Boulogne), puis le titre. Relever les positions vers le 8 janvier.
 
 ## Décisions et points ouverts
 
@@ -103,8 +107,8 @@ Méthode [[Requêtes manquantes d'une page]], données Google seulement (Bing pa
 - Liens « réalisé par Artichaud » sur les sites clients en ligne.
 - Images de partage `.avif` des articles et projets à convertir en JPG.
 - Suivi de la visibilité IA avec une liste fixe de prompts ([[Suivi de la visibilité IA]]).
-- Brancher Bing Webmaster Tools (import depuis Search Console) : requêtes en plus et citations dans Copilot.
-  **À faire par Clément.** Ensuite, refaire l'analyse du guide artisan avec `--bing`.
+- Bing Webmaster Tools : connexion en cours le 8/12 (compte Google artichaud.studio). Ensuite : clé API rangée en
+  local par Clément, test de `bing.py`, lecture du rapport AI Performance, analyse du guide artisan avec `--bing`.
 
 ## Prochain relevé
 

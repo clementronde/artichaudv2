@@ -21,7 +21,9 @@ aucune décision et **enregistre tout dans le vault**.
   - `scripts/gsc.py` : Search Console en lecture seule, commandes `sites`, `pull`, `analyze`, `longtail`, `inspect`,
     `page` (requêtes d'une page, fusion facultative avec un export Bing Webmaster Tools) ;
   - `scripts/crawl.mjs` : crawl du sitemap en ligne (titres, descriptions, canonical, og:image, H1, mots, fil
-    d'Ariane, liens entrants depuis le contenu).
+    d'Ariane, liens entrants depuis le contenu) ;
+  - `scripts/bing.py` : Bing Webmaster Tools en lecture seule (API JSON), commandes `sites`, `queries`, `page`.
+    Python sans dépendance. Clé API dans `%USERPROFILE%\.config\bing-webmaster\api_key.txt`.
 - Prérequis : [[Google Search Console (mcp-gsc)]] connecté (identifiant OAuth « Application de bureau »).
 
 ## Utilisation
@@ -43,6 +45,14 @@ MSYS_NO_PATHCONV=1 uvx --from mcp-search-console python -X utf8 scripts/gsc.py l
 MSYS_NO_PATHCONV=1 uvx --from mcp-search-console python -X utf8 scripts/gsc.py inspect sc-domain:exemple.fr https://exemple.fr/page
 MSYS_NO_PATHCONV=1 uvx --from mcp-search-console python -X utf8 scripts/gsc.py page sc-domain:exemple.fr https://exemple.fr/page requetes.csv --bing export-bing.csv
 node scripts/crawl.mjs https://exemple.fr crawl.json
+python -I -X utf8 scripts/bing.py sites
+python -I -X utf8 scripts/bing.py page https://exemple.fr/ https://exemple.fr/page bing.csv
+```
+
+Ranger la clé Bing une fois (la copier dans Bing → Paramètres → Accès API, puis lancer dans PowerShell) :
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.config\bing-webmaster" | Out-Null; (Get-Clipboard).Trim() | Set-Content -NoNewline "$env:USERPROFILE\.config\bing-webmaster\api_key.txt"
 ```
 
 `groups.json` regroupe les requêtes par besoin, par exemple
