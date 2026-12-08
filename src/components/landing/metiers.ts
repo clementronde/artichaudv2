@@ -5,7 +5,14 @@ import type { Ville } from "@/data/villes";
 // Fichier placé dans components pour que Tailwind voie les classes qu'il contient (pastilles, grille des spécialités)
 
 // Pages servies par MetierLanding : le menu du site y est masqué (Navbarv2) au profit du menu réduit de la landing
-export const LANDING_PATHS = ["/creation-site-internet-restaurant", "/creation-site-internet-artisan", "/creation-site-internet-7-jours", "/creation-site-internet-boulogne-billancourt"];
+export const LANDING_PATHS = [
+  "/creation-site-internet-restaurant",
+  "/creation-site-internet-artisan",
+  "/creation-site-internet-7-jours",
+  "/creation-site-internet-boulogne-billancourt",
+  "/creation-site-internet-paris",
+  "/refonte-site-internet",
+];
 // Landings locales (/creation-site-internet/saint-nazaire…) : même menu réduit ; le hub /creation-site-internet garde le menu du site
 const VILLE_LANDING_PREFIX = "/creation-site-internet/";
 
@@ -415,22 +422,124 @@ export const express: MetierContent = {
   },
 };
 
-// Landing Boulogne-Billancourt : la landing « site en 7 jours », recentrée sur la ville. Le studio n'y est plus
-// (siège à La Baule-Escoublac) : la page vise les entreprises de Boulogne sans affirmer d'adresse sur place.
-export const boulogne: MetierContent = {
+// Landings Boulogne-Billancourt et Paris : la landing « site en 7 jours », recentrée sur la ville. Le studio n'y a pas
+// d'adresse (siège à La Baule-Escoublac) : la page vise les entreprises de la ville sans affirmer d'adresse sur place.
+// `short` : le nom courant de la ville dans les phrases (« à Boulogne »)
+const expressVille = ({ name, short, slug }: { name: string; short: string; slug: string }): MetierContent => ({
   ...express,
-  whatsappLabel: "offre site internet à Boulogne-Billancourt",
-  form: { ...express.form, slug: "site-7-jours-boulogne-billancourt" },
-  hero: { ...express.hero, title: "Création de site internet à Boulogne-Billancourt en 7 jours" },
-  constat: "À Boulogne comme ailleurs, vos clients vous cherchent sur leur téléphone avant de vous contacter. Votre site est votre première impression : il doit présenter votre activité, inspirer confiance et donner envie de vous appeler.",
+  whatsappLabel: `offre site internet à ${name}`,
+  form: { ...express.form, slug: `site-7-jours-${slug}` },
+  hero: { ...express.hero, title: `Création de site internet à ${name} en 7 jours` },
+  constat: `À ${short} comme ailleurs, vos clients vous cherchent sur leur téléphone avant de vous contacter. Votre site est votre première impression : il doit présenter votre activité, inspirer confiance et donner envie de vous appeler.`,
   specialites: express.specialites.map((item) =>
     item.title === "Visible sur Google & les IA"
-      ? { ...item, text: "Référencement local, fiche Google soignée, site rapide : vous sortez quand on cherche votre métier à Boulogne, sur Google comme sur ChatGPT." }
+      ? { ...item, text: `Référencement local, fiche Google soignée, site rapide : vous sortez quand on cherche votre métier à ${short}, sur Google comme sur ChatGPT.` }
       : item,
   ),
   commander: {
-    title: "Votre site à Boulogne-Billancourt prêt en 7 jours",
-    text: "Parlez-nous de votre activité à Boulogne : on vous rappelle pour un appel découverte de 30 minutes, gratuit et sans engagement.",
+    title: `Votre site à ${name} prêt en 7 jours`,
+    text: `Parlez-nous de votre activité à ${short} : on vous rappelle pour un appel découverte de 30 minutes, gratuit et sans engagement.`,
+  },
+});
+
+export const boulogne = expressVille({ name: "Boulogne-Billancourt", short: "Boulogne", slug: "boulogne-billancourt" });
+export const paris = expressVille({ name: "Paris", short: "Paris", slug: "paris" });
+
+// Landing refonte : l'offre Refresh (src/data/offerPages.ts) au centre, encadrée du suivi mensuel et du pack complet.
+// Prix, délais et prestations repris des offres, rien de plus.
+export const refonte: MetierContent = {
+  ...express,
+  whatsappLabel: "offre de refonte de site internet",
+  form: {
+    slug: "refonte-site-internet",
+    offerId: "refonte",
+    secondField: { label: "Votre site actuel", placeholder: "https://votresite.fr", key: "website" },
+  },
+  hero: { ...express.hero, title: "La refonte de votre site internet en 7 jours" },
+  constat: "Un site daté fait fuir avant même le premier appel. Lent, mal affiché sur mobile ou loin de ce que vous faites aujourd'hui, il doit refléter votre activité actuelle et donner envie de vous contacter.",
+  stats: [
+    { value: 53, text: "des visites sur mobile sont abandonnées quand une page met plus de 3 secondes à charger.", source: "Google, The Need for Mobile Speed, 2016" },
+    { value: 61, text: "des internautes quittent un site mobile pour un autre s'ils n'y trouvent pas vite ce qu'ils cherchent.", source: "Google, What Users Want Most From Mobile Sites Today, 2012" },
+    { value: 46, text: "des internautes jugent la crédibilité d'un site en partie sur son design.", source: "Stanford Web Credibility Project, 2002" },
+  ],
+  specialites: [
+    {
+      title: "Pensé pour le mobile",
+      text: "Plus de zoom ni de texte coupé : votre site s'affiche correctement sur téléphone et tablette, là où vos clients vous découvrent.",
+      icon: { src: "icon-desktop.svg", size: 24 },
+      area: SPECIALITE_AREAS.topLeft,
+    },
+    {
+      title: "Référencement conservé",
+      text: "Chaque ancienne adresse est redirigée vers sa nouvelle page : Google retrouve vos contenus et vous conservez votre référencement.",
+      icon: { src: "icon-map.svg", size: 35 },
+      area: SPECIALITE_AREAS.bottomLeft,
+    },
+    {
+      title: "Une image à jour",
+      text: "Votre activité a évolué, votre site aussi : logo modernisé, charte révisée et nouveau design, sans perdre ce qui vous rend reconnaissable.",
+      area: SPECIALITE_AREAS.center,
+    },
+    {
+      title: "Modifiable sans coder",
+      text: "Nouveau service, actualité, congés : vous mettez votre site à jour vous-même, en quelques clics, sans dépendre de personne.",
+      icon: { src: "icon-puzzle.svg", size: 30 },
+      area: SPECIALITE_AREAS.topRight,
+    },
+    {
+      title: "Visible sur Google & les IA",
+      text: "Site rapide, structure claire, fiche Google soignée : vous ressortez quand on cherche votre métier, sur Google comme sur ChatGPT.",
+      icon: { src: "icon-rocket.svg", size: 28 },
+      area: SPECIALITE_AREAS.bottomRight,
+    },
+  ],
+  formules: {
+    title: "Choisissez votre formule, on remet votre site à neuf",
+    items: [
+      {
+        offerId: "presence",
+        name: "Suivi mensuel",
+        price: "350 € / mois",
+        text: "Votre site tient encore la route mais personne ne s'en occupe : on le maintient et on travaille votre visibilité chaque mois.",
+        items: ["Mises à jour et sauvegarde mensuelles", "Surveillance sécurité et disponibilité", "Fiche Google Business Profile optimisée", "Suivi du référencement local", "Jusqu'à 1 h de modifications par mois", "Sans engagement"],
+      },
+      {
+        offerId: "refonte",
+        name: "Refonte du site",
+        price: "1 500 €",
+        text: "Votre site a pris un coup de vieux : on modernise votre image et on refait votre site, sans perdre votre référencement.",
+        items: ["Audit rapide de l'existant", "Logo modernisé et charte révisée", "Nouveau design sur mesure", "Adapté au mobile et à la tablette", "Anciens liens redirigés", "En ligne en 7 jours ouvrés"],
+        featured: true,
+      },
+      {
+        offerId: "express-pack",
+        name: "Nouveau départ",
+        price: "2 000 €",
+        text: "Nouveau nom, nouvelle cible, nouvelle activité : on repart de zéro avec une identité et un site neufs.",
+        items: ["Logo et mini-charte", "Site vitrine sur mesure", "Formulaire de contact", "Optimisé mobile et Google", "En ligne en 7 jours ouvrés"],
+      },
+    ],
+  },
+  etapes: {
+    title: "De l'ancien site au nouveau en 7 jours",
+    items: [
+      {
+        title: "L'appel découverte",
+        text: "30 minutes pour faire le tour de votre site actuel et de vos objectifs : ce qui freine, ce qu'il faut garder, ce que vous attendez de la refonte.",
+      },
+      {
+        title: "La maquette",
+        text: "On modernise votre identité et on repense votre site, puis on vous présente la maquette. Vos retours sont intégrés avant les finitions.",
+      },
+      {
+        title: "La mise en ligne",
+        text: "Préparé à part, le nouveau site remplace l'ancien une fois validé. Vos anciens liens sont redirigés et on vous montre comment le faire vivre vous-même.",
+      },
+    ],
+  },
+  commander: {
+    title: "Votre nouveau site en ligne en 7 jours",
+    text: "Donnez-nous l'adresse de votre site actuel : on vous rappelle pour un appel découverte de 30 minutes, gratuit et sans engagement.",
   },
 };
 

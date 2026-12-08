@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import MetierLanding from "@/components/landing/MetierLanding";
-import BoulogneSeo from "@/components/landing/BoulogneSeo";
+import LandingSeo from "@/components/landing/LandingSeo";
+import { boulogneSeo } from "@/components/landing/landingSeoContent";
 import { boulogne } from "@/components/landing/metiers";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -58,7 +59,7 @@ const serviceSchema = {
 
 // Note SEO : pas de schema FAQPage émis — restreint par Google aux sites
 // gouvernementaux/santé depuis août 2023, aucun rich snippet possible ici.
-// La FAQ visible est dans BoulogneSeo.
+// La FAQ visible est dans landingSeoContent.ts.
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -82,7 +83,7 @@ export default function Page() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <MetierLanding content={boulogne}>
-        <BoulogneSeo />
+        <LandingSeo blocks={boulogneSeo} />
       </MetierLanding>
     </div>
   );

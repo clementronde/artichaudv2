@@ -1,28 +1,31 @@
 import type { Metadata } from "next";
-import RedesignClient from "./RedesignClient";
-import RelatedLinks from "@/components/seo/RelatedLinks";
-import { relatedLinkGroups } from "@/components/seo/relatedLinksData";
-import { SITE_URL } from "@/lib/seo";
+import { DM_Sans } from "next/font/google";
+import MetierLanding from "@/components/landing/MetierLanding";
+import LandingSeo from "@/components/landing/LandingSeo";
+import { refonteSeo } from "@/components/landing/landingSeoContent";
+import { refonte } from "@/components/landing/metiers";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
+
+const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Refonte de site internet sans perdre votre SEO",
-  description: "Votre site ne vous ressemble plus ? Agence experte en refonte de site internet (WordPress, Webflow, Wix). Nouveau design, meilleure UX et SEO conservé. Devis gratuit.",
+  description: "Site daté, lent ou mal affiché sur mobile ? Refonte complète en 7 jours ouvrés pour 1 500 € : nouveau design, identité modernisée, référencement conservé.",
   keywords: [
     "refonte site internet",
     "refonte site vitrine",
     "refonte site WordPress",
+    "agence refonte site web",
     "moderniser site internet",
-    "refonte site web Paris",
-    "refonte site web Île-de-France",
-    "migration site web",
-    "audit site internet"
+    "migration Wix vers Webflow",
+    "migration site web"
   ],
   alternates: {
     canonical: `${SITE_URL}/refonte-site-internet`,
   },
   openGraph: {
-    title: "Agence refonte de site internet — Artichaud Studio",
-    description: "Design daté ? Performances lentes ? Découvrez notre approche pour une refonte de site qui booste votre image et votre business.",
+    title: "Refonte de site internet en 7 jours | Artichaud Studio",
+    description: "Nouveau design, identité modernisée et référencement conservé : votre site refait en 7 jours ouvrés pour 1 500 €.",
     url: `${SITE_URL}/refonte-site-internet`,
     siteName: "Artichaud Studio",
     locale: "fr_FR",
@@ -31,73 +34,55 @@ export const metadata: Metadata = {
   },
 };
 
-const schemas = [
-  {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "ProfessionalService"],
-    "name": "Artichaud Studio",
-    "description": "Agence experte en refonte de site internet, en remote partout en France. Nouveau design, meilleure UX et SEO conservé. WordPress, Webflow, Wix.",
-    "url": `${SITE_URL}/refonte-site-internet`,
-    "telephone": "+33766489982",
-    "email": "hello@artichaud-studio.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "FR"
-    },
-    "areaServed": [
-      { "@type": "City", "name": "Paris" },
-      { "@type": "AdministrativeArea", "name": "Île-de-France" }
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Refonte de site internet",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Refonte de site vitrine",
-            "description": "Modernisation complète de votre site vitrine : nouveau design, UX améliorée, performances optimisées."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Refonte WordPress",
-            "description": "Migration et refonte de site WordPress avec conservation du SEO existant."
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Audit de site internet",
-            "description": "Audit complet de votre site actuel (design, UX, SEO, performances) avant refonte."
-          }
-        }
-      ]
+// Service rattaché à l'organisation de JsonLD.tsx, avec les prix des formules de la page
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${SITE_URL}/refonte-site-internet#service`,
+  "name": "Refonte de site internet",
+  "serviceType": "Refonte de site internet",
+  "description": "Refonte de site vitrine en 7 jours ouvrés : audit de l'existant, identité modernisée, nouveau design, adaptation mobile et redirections pour conserver le référencement. Studio web à distance.",
+  "url": `${SITE_URL}/refonte-site-internet`,
+  "provider": { "@id": `${SITE_URL}/#organization`, "name": SITE_NAME },
+  "areaServed": { "@type": "Country", "name": "France" },
+  "availableLanguage": "fr",
+  "offers": [
+    { "@type": "Offer", "name": "Refonte du site", "price": "1500", "priceCurrency": "EUR" },
+    { "@type": "Offer", "name": "Nouvelle identité et nouveau site", "price": "2000", "priceCurrency": "EUR" },
+    {
+      "@type": "Offer",
+      "name": "Suivi mensuel (maintenance et référencement local)",
+      "priceSpecification": { "@type": "UnitPriceSpecification", "price": "350", "priceCurrency": "EUR", "unitCode": "MON" }
     }
-  },
-  // Note SEO : pas de schema FAQPage — restreint par Google aux sites
-  // gouvernementaux/santé depuis août 2023, aucun rich snippet possible ici.
-];
+  ]
+};
 
+// Note SEO : pas de schema FAQPage (rich snippet réservé par Google aux sites gouvernementaux et de santé depuis 2023)
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE_URL },
+    { "@type": "ListItem", "position": 2, "name": "Refonte de site internet", "item": `${SITE_URL}/refonte-site-internet` }
+  ]
+};
+
+// Landing de conversion (même gabarit que les landings métier et villes) : formulaire, formules et rappel
 export default function Page() {
   return (
-    <>
-      {schemas.map((schema, i) => (
-        <script
-          key={i}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
-      ))}
-      <RedesignClient />
-      <RelatedLinks
-        title="Préparer une refonte solide"
-        links={relatedLinkGroups.redesign}
+    <div className={dmSans.variable}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-    </>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <MetierLanding content={refonte}>
+        <LandingSeo blocks={refonteSeo} />
+      </MetierLanding>
+    </div>
   );
 }
