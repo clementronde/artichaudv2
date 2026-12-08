@@ -77,7 +77,19 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
   URL à `api.indexnow.org`. La clé IndexNow est publique par conception (fichier servi à la racine) : pas de
   secret à créer, et la route protégée du site devient inutile pour ça. Réponse 200 ou 202 = reçu ; 403 = clé
   introuvable ; 422 = URL hors du domaine. Modèle : `templates/indexnow-github-action.yml` du skill. Le
-  workflow ne tourne que s'il est présent dans le commit déployé.
+  workflow ne tourne que s'il est présent dans le commit déployé. Vérifié sur Artichaud le 08/12 : HTTP 200 pour
+  75 URL, environ 10 s après la mise en ligne ; les passages Preview apparaissent « skipped » dans Actions.
+- **La page d'une ancienne adresse ne se supprime pas, elle se reformule.** Une landing locale peut garder sa
+  position longtemps sans lien interne (Boulogne : position 7 à 12 six semaines après le retrait des liens, et des
+  impressions en hausse). Si elle affirme encore une présence sur place, la corriger avant de la relier :
+  - dire l'ancienne adresse au passé et nommer le siège actuel (ce que la personne qui a connu l'adresse cherche) ;
+  - retirer carte, adresse et `LocalBusiness` avec adresse ; mettre un `Service` avec `areaServed` (la ville)
+    rattaché à l'organisation ;
+  - remplacer les arguments de proximité par ce qui reste vrai à distance (prix fixe, délai, interlocuteurs
+    directs) et par des conseils de SEO local utiles au lecteur ;
+  - chercher dans Search Console les confusions de ville (Boulogne-Billancourt / Boulogne-sur-Mer) : c'est un
+    conseil concret à donner dans la page ;
+  - risque à noter : la carte Google favorise les adresses sur place, la requête « agence web + ville » peut baisser.
 - **Une landing sans lien interne** est indexée par Google, mais elle n'est plus revisitée et ne reçoit presque pas
   d'impressions. Landing restaurant : dernière visite le 23/10, une impression en trois mois, `referring_urls` vide
   à l'inspection.

@@ -183,8 +183,23 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
 
 ## Décisions et points ouverts
 
-- **Page Boulogne** (groupe le plus proche de la page 1) : la reformuler en « studio à distance qui travaille avec
-  des entreprises de Boulogne » et la relier, ou la laisser s'éteindre. **Décision de Clément.**
+- **Page Boulogne : reformulée (décision de Clément le 08/12).** Données avant le changement (Search Console,
+  07/09 → 06/12) : 1 806 impressions, position ~12 ; sans aucun lien interne depuis le 26/10, elle montait encore
+  (15–25 impressions par jour en septembre-octobre, 35–65 fin novembre, position 7 à 12 début décembre). Requêtes de
+  tête : « création (de) site internet / web boulogne(-billancourt) » (~900 impressions, position ~8) et « agence web
+  boulogne(-billancourt) » (~500, position ~10). La page affirmait encore une adresse sur place (texte, carte,
+  `LocalBusiness`, FAQ) alors que le studio est à La Baule-Escoublac. Fait :
+  - texte : studio à distance, ancienne adresse dite au passé, siège actuel nommé ; formules réelles (1 000, 1 500 et
+    2 000 €, 7 jours ouvrés) au lieu des anciens prix ; section « Être trouvé sur Google quand on est à Boulogne »
+    (fiche Google, « Boulogne / Boulogne-Billancourt / 92100 », confusion avec Boulogne-sur-Mer vue dans les
+    requêtes, communes voisines, avis) ; carte et adresse retirées ;
+  - données structurées : `Service` avec `areaServed` (Boulogne-Billancourt, Hauts-de-Seine) rattaché à
+    l'organisation, à la place du `LocalBusiness` avec adresse ;
+  - reliée depuis le sitemap, le footer, la page Paris et l'article « choisir son agence web à Boulogne » ;
+  - page `/boulogne-billancourt` et guides artisan / restaurant : affirmations d'implantation ou de clients de la
+    région retirées.
+  À suivre au prochain relevé : position sur les deux groupes de requêtes. Risque connu : la carte Google favorise
+  les adresses sur place, « agence web Boulogne » peut baisser.
 - Gain d'information sur les guides artisan puis restaurant : entretien de 30 min (projet Destiny Carnets, questions
   des artisans, délais et prix réels, erreurs vues). Une section par métier recherché (menuisier).
 - Demander une place dans les comparatifs qui rankent (La Fabrique du Net : relation existante ; Codeur).
@@ -198,15 +213,14 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
   identifiant que notre guide) : possible copie de l'article.
 - **IndexNow et Bing (accord de Clément le 08/12)** :
   - fait : la liste IndexNow (`src/app/api/indexnow/route.ts`) est désormais générée depuis le sitemap (75 URL au
-    lieu de 18 pages fixes + projets + articles). Non commité sur `main` ;
+    lieu de 18 pages fixes + projets + articles). Publié le 08/12 (commit `ef2852e`) ;
   - fait : landings restaurant et artisan, « site en 7 jours » et hub soumises à Bing le 08/12 par
     `bing.py submit`. Le quota est passé de 100 à 96, donc Bing les a acceptées ;
   - fait : `.github/workflows/indexnow.yml` (GitHub Actions) envoie les 75 URL du sitemap en ligne à IndexNow
     après chaque mise en ligne réussie en production (événement `deployment_status`, environnement
-    `Production`), sans secret. Testé à blanc le 08/12 (75 URL lues, aucune hors domaine). Non commité sur `main` :
-    il ne tourne qu'une fois poussé ;
-  - reste à faire : après le prochain déploiement, regarder le premier passage dans l'onglet Actions de GitHub
-    (HTTP 200 ou 202). Vérifier au prochain relevé, avec `bing.py url`, que les quatre landings sont découvertes.
+    `Production`), sans secret. Publié le 08/12 : premier passage **HTTP 200 pour 75 URL** ; les passages des
+    déploiements Preview sont bien ignorés ;
+  - reste à faire : vérifier au prochain relevé, avec `bing.py url`, que les quatre landings sont découvertes.
 - **Guide restaurant** : écrire les sections C1 (quelle solution) et C2 (étapes) du rapport, puis changer le
   titre.
 
