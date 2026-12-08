@@ -200,6 +200,12 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
     région retirées.
   À suivre au prochain relevé : position sur les deux groupes de requêtes. Risque connu : la carte Google favorise
   les adresses sur place, « agence web Boulogne » peut baisser.
+  - **Le même jour, règle de Clément : toute landing est une page de conversion.** La landing Boulogne est passée
+    sur le gabarit `MetierLanding` (formulaire de rappel, formules, étapes, avis, WhatsApp), avec le texte local
+    dans `BoulogneSeo`. La page `/boulogne-billancourt` (statistiques de la ville, jugée « une horreur ») est
+    supprimée et redirigée en 301 vers la landing.
+  - Restent sur l'ancien gabarit, sans formulaire : `/creation-site-internet-paris`, `/refonte-site-internet`,
+    `/creation-site-vitrine-wordpress-webflow-wix`.
 - Gain d'information sur les guides artisan puis restaurant : entretien de 30 min (projet Destiny Carnets, questions
   des artisans, délais et prix réels, erreurs vues). Une section par métier recherché (menuisier).
 - Demander une place dans les comparatifs qui rankent (La Fabrique du Net : relation existante ; Codeur).

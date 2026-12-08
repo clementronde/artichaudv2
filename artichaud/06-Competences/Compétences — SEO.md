@@ -90,6 +90,11 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
   - chercher dans Search Console les confusions de ville (Boulogne-Billancourt / Boulogne-sur-Mer) : c'est un
     conseil concret à donner dans la page ;
   - risque à noter : la carte Google favorise les adresses sur place, la requête « agence web + ville » peut baisser.
+- **Une landing est une page de conversion, pas une page d'info** (règle de Clément, déc. 2026). Le texte SEO
+  local sert la prise de contact : il vit dans le gabarit de conversion (chez Artichaud, `MetierLanding` avec le
+  bloc local en `children`, chemin ajouté à `LANDING_PATHS`), à côté du formulaire et des formules. Une page
+  « guide de la ville » (population, économie, quartiers) n'apporte aucune demande : la supprimer et la rediriger
+  en 301 vers la landing de la ville, sans la relier.
 - **Une landing sans lien interne** est indexée par Google, mais elle n'est plus revisitée et ne reçoit presque pas
   d'impressions. Landing restaurant : dernière visite le 23/10, une impression en trois mois, `referring_urls` vide
   à l'inspection.
