@@ -141,6 +141,13 @@ const Footer: React.FC = () => {
             >
               Création de site en Loire-Atlantique
             </Link>
+            <Link
+              href="/creation-site-internet-boulogne-billancourt"
+              suppressHydrationWarning={true}
+              className="text-white/60 hover:text-white transition-colors text-sm"
+            >
+              Création de site à Boulogne-Billancourt
+            </Link>
             {/* Landings offre : liées depuis toutes les pages pour que Google les rattache aux requêtes « site internet artisan / restaurant » */}
             {[
               { href: '/creation-site-internet-artisan', label: 'Site internet pour artisan' },

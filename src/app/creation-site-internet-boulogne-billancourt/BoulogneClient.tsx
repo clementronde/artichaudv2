@@ -6,6 +6,9 @@ import { CanvasEffect } from "@/components/ui/canvas-effect";
 import { motion, Variants } from "framer-motion";
 import { useState } from "react";
 
+// Le studio n'est plus à Boulogne-Billancourt (siège à La Baule-Escoublac, travail à distance) :
+// cette page s'adresse aux entreprises de Boulogne sans laisser croire à une adresse sur place.
+
 // --- ACCORDION ---
 const AccordionItem = ({ question, answer }: { question: string; answer: string }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -55,31 +58,37 @@ const projects = [
   { title: "Jobmi", cat: "Naming & Branding", href: "/works/jobmi", img: "/projects/Jobmi.avif" },
 ];
 
-// --- OFFERS ---
+// --- OFFERS --- (mêmes formules et prix que la landing « site en 7 jours », src/components/landing/metiers.ts)
 const offers = [
   {
-    name: "Vitrine essentiel",
-    detail: "Présenter une activité locale, rassurer vite et générer les premiers contacts qualifiés.",
-    items: ["Structure courte", "Design responsive", "Formulaire", "SEO local"],
+    offerId: "express-site",
+    name: "Site web",
+    price: "1 500 €",
+    detail: "Un site sur mesure pour une entreprise de Boulogne qui a déjà son identité et veut plus de demandes.",
+    items: ["Maquettes sur mesure", "Site rapide et responsive", "Contenus modifiables", "Référencement de base", "En ligne en 7 jours ouvrés"],
   },
   {
-    name: "Vitrine créatif",
-    detail: "Pour une entreprise du 92 qui veut une présence plus distinctive, plus éditoriale et plus orientée conversion.",
-    items: ["Direction artistique", "UX/UI sur-mesure", "CMS adapté", "Pages locales"],
+    offerId: "express-pack",
+    name: "Pack complet",
+    price: "2 000 €",
+    detail: "L'identité et le site livrés ensemble : votre activité en ligne en 7 jours ouvrés.",
+    items: ["Logo et mini-charte", "Site vitrine sur mesure", "Formulaire de contact", "Optimisé mobile et Google", "En ligne en 7 jours ouvrés"],
   },
   {
-    name: "Site + branding",
-    detail: "Aligner l'identité, le discours commercial et l'expérience web dans une même refonte locale.",
-    items: ["Logo et charte", "Site premium", "Copywriting", "Accompagnement lancement"],
+    offerId: "express-identite",
+    name: "Identité graphique",
+    price: "1 000 €",
+    detail: "Une identité claire et cohérente, déclinée sur tous les supports de votre activité.",
+    items: ["Logo et charte graphique", "Cartes de visite", "Papeterie et documents", "Visuels réseaux sociaux", "Livrée en 7 jours ouvrés"],
   },
 ];
 
 // --- PROCESS ---
 const steps = [
-  { id: "01", title: "Diagnostic local", desc: "Objectifs, concurrence à Boulogne et Paris Ouest, pages prioritaires et parcours de contact." },
-  { id: "02", title: "Structure SEO", desc: "Arborescence, messages clés, maillage interne et priorités de recherche géographique." },
-  { id: "03", title: "Design & Développement", desc: "Interface sur-mesure, responsive, rapide et adaptée à votre CMS ou stack technique." },
-  { id: "04", title: "Mise en ligne", desc: "Tests, indexation, tracking, formation et prochaines actions éditoriales." },
+  { id: "01", title: "Appel découverte", desc: "30 minutes en visio pour comprendre votre activité, vos clients à Boulogne et ce qu'ils tapent sur Google." },
+  { id: "02", title: "Structure & SEO local", desc: "Pages, textes et mots-clés de la ville (Boulogne, Boulogne-Billancourt, 92100), alignés sur votre fiche Google." },
+  { id: "03", title: "Maquette", desc: "On vous présente la maquette en visio. Vos retours sont intégrés avant les finitions." },
+  { id: "04", title: "Mise en ligne", desc: "Votre site est en ligne et référencé en 7 jours ouvrés. On vous montre comment le modifier vous-même." },
 ];
 
 // --- TESTIMONIALS ---
@@ -91,12 +100,12 @@ const testimonials = [
   },
 ];
 
-// --- TISSU ÉCO ---
-const ecosystem = [
-  ["TF1 & médias", "Boulogne-Billancourt abrite le siège social de TF1 (quai du Point du Jour). L'exigence créative du territoire est inscrite dans l'ADN des entreprises locales — et nos clients en ont intégré les standards."],
-  ["ZAC Seguin-Rives de Seine", "La transformation de l'île Seguin attire de nouveaux acteurs économiques et culturels. Un territoire en mutation qui crée de réelles opportunités de visibilité digitale pour ceux qui s'y positionnent tôt."],
-  ["PME & indépendants", "Cabinets, commerces de la rue de Silly, studios créatifs, professions libérales : le tissu dense des petites structures du 92 est notre client prioritaire."],
-  ["Clientèle exigeante", "Entre Boulogne, Issy-les-Moulineaux, Saint-Cloud, Sèvres et Paris 16e, les codes visuels et les attentes en matière de web sont élevés. Nous les connaissons bien."],
+// --- ÊTRE TROUVÉ À BOULOGNE ---
+const localSeo = [
+  ["La fiche Google Business Profile", "Sur une recherche comme « restaurant Boulogne » ou « plombier 92100 », Google affiche d'abord une carte avec quelques établissements : c'est votre fiche Google qui y apparaît, pas votre site. Le site doit reprendre exactement la même adresse, le même téléphone et les mêmes horaires que la fiche."],
+  ["Boulogne, Boulogne-Billancourt et 92100", "Vos clients tapent les trois. Le nom complet de la ville et le code postal doivent figurer dans le titre de la page d'accueil, dans les textes et dans le pied de page. Sans « Billancourt » ni « 92 », Google peut aussi vous montrer sur des recherches qui visent Boulogne-sur-Mer."],
+  ["Les communes voisines", "Si vous travaillez aussi à Issy-les-Moulineaux, Sèvres, Saint-Cloud ou dans le 16e, présentez votre zone d'intervention sur une page dédiée, avec ce que vous y faites, plutôt qu'en liste de villes dans le pied de page."],
+  ["Les avis Google", "Les avis comptent dans le classement de la carte. Demandez-en un à chaque client satisfait, et répondez à tous, y compris aux moins bons."],
 ];
 
 export default function BoulogneClient() {
@@ -120,7 +129,7 @@ export default function BoulogneClient() {
               <span className="relative flex h-2 w-2">
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F70046]" />
               </span>
-              Agence Web Boulogne-Billancourt — Hauts-de-Seine 92
+              Boulogne-Billancourt — Hauts-de-Seine 92
             </span>
           </motion.div>
 
@@ -136,10 +145,10 @@ export default function BoulogneClient() {
             className="text-lg md:text-xl text-neutral-400 max-w-3xl mx-auto mb-12 leading-relaxed space-y-4 text-balance"
           >
             <p>
-              Dans la ville la plus active des Hauts-de-Seine, un site générique ne suffit plus. Vous avez besoin d'une présence locale qui convertit les recherches Google en demandes qualifiées.
+              Pour une entreprise de Boulogne, le site doit sortir quand on tape « Boulogne », « Boulogne-Billancourt » ou « 92100 », et donner envie d&apos;appeler dès la première page.
             </p>
             <p>
-              Artichaud Studio est un <strong className="text-white">studio web créatif basé à Boulogne-Billancourt</strong>. Nous accompagnons les TPE, PME et indépendants du 92 dans la conception de sites sur mesure pensés pour votre marché local.
+              Artichaud Studio est un <strong className="text-white">studio web indépendant qui travaille à distance</strong>. Pour les TPE, PME et indépendants de Boulogne et du 92 : un site sur mesure à prix fixe, en ligne en 7 jours ouvrés.
             </p>
           </motion.div>
 
@@ -151,35 +160,38 @@ export default function BoulogneClient() {
               <span className="relative z-10">Demander un devis</span>
               <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300" />
             </Link>
-            <Link href="#realisations" className="relative px-8 py-4 text-white font-medium group">
-              Voir nos réalisations
+            <Link href="#offres" className="relative px-8 py-4 text-white font-medium group">
+              Voir les formules
               <span className="absolute bottom-3 left-8 right-8 h-[1px] bg-[#F70046] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
             </Link>
           </motion.div>
         </motion.div>
       </section>
 
-      {/* ─── INTRO LOCAL ──────────────────────────────────────────── */}
+      {/* ─── INTRO ────────────────────────────────────────────────── */}
       <section className="py-20 md:py-28 bg-white">
         <div className="px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-8 gap-x-5 gap-y-12 items-start">
             <div className="hidden md:block md:col-span-1 pt-2">
-              <span className="text-sm font-medium text-gray-500">Local</span>
+              <span className="text-sm font-medium text-gray-500">À distance</span>
             </div>
             <div className="md:col-span-4 md:col-start-2">
               <h2 className="text-[36px] md:text-[56px] leading-[1.05] font-normal tracking-tight text-black">
-                Une agence web à Boulogne-Billancourt pour les entreprises du 92.
+                Un studio web à distance pour les entreprises de Boulogne-Billancourt.
               </h2>
             </div>
             <div className="md:col-span-3 space-y-6 text-lg leading-relaxed text-gray-600">
               <p>
-                Installée au cœur de l'écosystème du 92, Artichaud accompagne les entreprises de Boulogne-Billancourt qui veulent être plus visibles sur Google et plus convaincantes avant le premier échange commercial.
+                Artichaud Studio a été installé à Boulogne-Billancourt, rue d&apos;Aguesseau. Le studio est aujourd&apos;hui à La Baule-Escoublac, en Loire-Atlantique, et travaille à distance, partout en France : les échanges se font en visio et par téléphone.
               </p>
               <p>
-                Notre force : faire dialoguer branding, webdesign, développement et SEO local pour créer une présence digitale cohérente, de la page d'accueil jusqu'au formulaire.
+                Pour votre référencement, ça ne change rien : être trouvé à Boulogne dépend de votre site et de votre fiche Google, pas de l&apos;adresse de votre prestataire.
+              </p>
+              <p>
+                Branding, webdesign, développement et SEO local sont faits par le même duo, un développeur-stratège et une directrice artistique, du premier appel à la mise en ligne.
               </p>
               <div className="flex flex-wrap gap-x-5 gap-y-3 pt-2 text-sm font-medium">
-                <Link href="/services/creation-site-internet" className="hover:text-[#F70046] transition-colors">Notre méthode →</Link>
+                <Link href="/creation-site-internet-7-jours" className="hover:text-[#F70046] transition-colors">Site en 7 jours →</Link>
                 <Link href="/services/seo-referencement-naturel" className="hover:text-[#F70046] transition-colors">SEO local →</Link>
                 <Link href="/tarifs" className="hover:text-[#F70046] transition-colors">Tarifs →</Link>
                 <Link href="/boulogne-billancourt" className="hover:text-[#F70046] transition-colors">La ville & son tissu éco →</Link>
@@ -194,16 +206,16 @@ export default function BoulogneClient() {
         <div className="px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-8 gap-x-5 gap-y-10 mb-14">
             <div className="hidden md:block md:col-span-1 pt-2">
-              <span className="text-sm font-medium text-gray-500">Offres</span>
+              <span className="text-sm font-medium text-gray-500">Formules</span>
             </div>
             <div className="md:col-span-5 md:col-start-2">
               <h2 className="text-[36px] md:text-[56px] leading-[1.05] font-normal tracking-tight text-black">
-                Des périmètres clairs pour les entreprises de Boulogne-Billancourt.
+                Trois formules à prix fixe, en ligne en 7 jours ouvrés.
               </h2>
             </div>
             <div className="md:col-span-2">
               <Link href="/tarifs" className="inline-flex rounded-full border border-black/15 px-6 py-3 text-sm font-medium text-black transition-colors hover:bg-black hover:text-white">
-                Voir les tarifs
+                Projets plus larges : tarifs
               </Link>
             </div>
           </div>
@@ -211,8 +223,16 @@ export default function BoulogneClient() {
           <div className="md:ml-[calc(12.5%+0.625rem)] border-t border-black/15">
             {offers.map((offer) => (
               <div key={offer.name} className="grid grid-cols-1 md:grid-cols-7 gap-x-5 gap-y-6 py-10 border-b border-black/15">
-                <h3 className="md:col-span-2 text-2xl md:text-3xl font-normal text-black">{offer.name}</h3>
-                <p className="md:col-span-3 text-lg leading-relaxed text-gray-600">{offer.detail}</p>
+                <div className="md:col-span-2">
+                  <h3 className="text-2xl md:text-3xl font-normal text-black">{offer.name}</h3>
+                  <p className="mt-2 text-xl font-medium text-[#F70046]">{offer.price}</p>
+                </div>
+                <div className="md:col-span-3 space-y-4">
+                  <p className="text-lg leading-relaxed text-gray-600">{offer.detail}</p>
+                  <Link href={`/contact?offre=${offer.offerId}`} className="inline-flex text-sm font-semibold text-black hover:text-[#F70046] transition-colors">
+                    Choisir cette formule →
+                  </Link>
+                </div>
                 <ul className="md:col-span-2 space-y-2 text-sm font-medium text-black">
                   {offer.items.map((item) => (
                     <li key={item} className="flex items-center gap-2">
@@ -242,7 +262,7 @@ export default function BoulogneClient() {
             </div>
             <div className="md:col-span-4 md:col-start-2">
               <h2 className="text-[36px] md:text-[56px] leading-[1.05] font-normal tracking-tight text-black">
-                Un processus clair, sans tunnel opaque.
+                De l&apos;appel découverte à la mise en ligne, en 7 jours ouvrés.
               </h2>
             </div>
             <p className="md:col-span-3 text-lg leading-relaxed text-gray-600">
@@ -348,7 +368,7 @@ export default function BoulogneClient() {
         </div>
       </section>
 
-      {/* ─── POURQUOI LOCAL ────────────────────────────────────────── */}
+      {/* ─── POURQUOI ──────────────────────────────────────────────── */}
       <section className="py-20 md:py-28 bg-white">
         <div className="px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-8 gap-x-5 gap-y-10">
@@ -357,20 +377,20 @@ export default function BoulogneClient() {
             </div>
             <div className="md:col-span-4 md:col-start-2">
               <h2 className="text-[36px] md:text-[56px] leading-[1.05] font-normal tracking-tight text-black">
-                Pourquoi choisir une agence web locale à Boulogne ?
+                Pourquoi travailler avec un studio à distance quand on est à Boulogne ?
               </h2>
             </div>
             <p className="md:col-span-3 text-lg leading-relaxed text-gray-600">
-              Plus qu'un prestataire, un partenaire de proximité : disponible, lisible dans sa méthode, attentif aux enjeux des entreprises de Boulogne-Billancourt.
+              Ce qui fait un bon site, c&apos;est ce qu&apos;il contient et la façon dont il est construit, pas la distance entre votre entreprise et votre prestataire.
             </p>
           </div>
 
           <div className="md:ml-[calc(12.5%+0.625rem)] mt-14 divide-y divide-black/15 border-t border-black/15">
             {[
-              ["Réactivité & proximité", "Un interlocuteur direct, des échanges simples, et la possibilité d'organiser rapidement un point de travail autour de Boulogne ou Paris Ouest."],
+              ["Un prix fixe, annoncé avant de commencer", "1 000 €, 1 500 € ou 2 000 € selon la formule : vous savez ce que vous payez avant même l'appel découverte."],
+              ["En ligne en 7 jours ouvrés", "Appel découverte, maquette, mise en ligne : le calendrier est fixé dès le départ."],
               ["Excellence technique", "Webflow, WordPress, Next.js : nous choisissons la technologie selon l'objectif, pas selon une habitude d'agence."],
-              ["Relation humaine", "Pas de ticket anonyme ni de tunnel opaque. Vous savez ce qui est fait, pourquoi, et dans quel ordre."],
-              ["Culture locale 92", "Nous comprenons les codes d'une clientèle exigeante entre Boulogne, Issy-les-Moulineaux, Saint-Cloud, Sèvres et Paris 16e."],
+              ["Une relation directe", "Pas de ticket anonyme ni de tunnel opaque : vous parlez aux personnes qui font votre site, en visio et par téléphone."],
             ].map(([title, text]) => (
               <div key={title} className="grid grid-cols-1 md:grid-cols-7 gap-x-5 gap-y-4 py-9">
                 <h3 className="md:col-span-2 text-2xl font-normal text-black">{title}</h3>
@@ -381,75 +401,30 @@ export default function BoulogneClient() {
         </div>
       </section>
 
-      {/* ─── TISSU ÉCONOMIQUE ──────────────────────────────────────── */}
+      {/* ─── ÊTRE TROUVÉ À BOULOGNE ────────────────────────────────── */}
       <section className="py-20 md:py-28 bg-neutral-950 text-white">
         <div className="px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-8 gap-x-5 gap-y-10 mb-14">
             <div className="hidden md:block md:col-span-1 pt-2">
-              <span className="text-sm font-medium text-white/40">Territoire</span>
+              <span className="text-sm font-medium text-white/40">SEO local</span>
             </div>
             <div className="md:col-span-4 md:col-start-2">
               <h2 className="text-[36px] md:text-[56px] leading-[1.05] font-normal tracking-tight">
-                À deux pas d&apos;un tissu économique unique en France.
+                Être trouvé sur Google quand on est à Boulogne.
               </h2>
             </div>
             <p className="md:col-span-3 text-lg leading-relaxed text-white/60">
-              Boulogne-Billancourt concentre des sièges de grands groupes et un tissu de PME et d&apos;indépendants ambitieux que nous accompagnons au quotidien.
+              Quatre points qu&apos;on règle sur chaque site d&apos;une entreprise de Boulogne-Billancourt, et que vous pouvez vérifier sur le vôtre dès aujourd&apos;hui.
             </p>
           </div>
 
           <div className="md:ml-[calc(12.5%+0.625rem)] border-t border-white/15">
-            {ecosystem.map(([title, text]) => (
+            {localSeo.map(([title, text]) => (
               <div key={title} className="grid grid-cols-1 md:grid-cols-7 gap-x-5 gap-y-4 py-9 border-b border-white/15">
                 <h3 className="md:col-span-2 text-2xl font-normal text-white">{title}</h3>
                 <p className="md:col-span-4 text-lg leading-relaxed text-white/60">{text}</p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── ADRESSE & CARTE ───────────────────────────────────────── */}
-      <section className="py-20 md:py-28 bg-white">
-        <div className="px-6 md:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-8 gap-x-5 gap-y-10 mb-14">
-            <div className="hidden md:block md:col-span-1 pt-2">
-              <span className="text-sm font-medium text-gray-500">Adresse</span>
-            </div>
-            <div className="md:col-span-3 md:col-start-2">
-              <h2 className="text-[36px] md:text-[48px] leading-[1.05] font-normal tracking-tight text-black">
-                Notre studio au cœur de Boulogne-Billancourt.
-              </h2>
-            </div>
-            <div className="md:col-span-3 md:col-start-6 space-y-4 text-lg leading-relaxed text-gray-600">
-              <p>
-                18 rue d&apos;Aguesseau<br />
-                92100 Boulogne-Billancourt<br />
-                <span className="text-sm text-gray-400">Métro Marcel Sembat (ligne 9) — 5 min à pied</span>
-              </p>
-              <p className="text-base">Réunions en présentiel sur rendez-vous, lundi–vendredi.</p>
-              <a
-                href="https://www.google.com/maps/place/Artichaud+Studio/@48.8374942,2.2428601,17z"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-black hover:text-[#F70046] transition-colors"
-              >
-                Voir sur Google Maps →
-              </a>
-            </div>
-          </div>
-
-          <div className="md:ml-[calc(12.5%+0.625rem)] overflow-hidden rounded-2xl h-[380px] md:h-[480px] border border-gray-100">
-            <iframe
-              src="https://maps.google.com/maps?q=18+rue+d+Aguesseau+Boulogne-Billancourt+92100&output=embed&z=16"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Artichaud Studio — 18 rue d'Aguesseau, Boulogne-Billancourt"
-            />
           </div>
         </div>
       </section>
@@ -470,32 +445,32 @@ export default function BoulogneClient() {
 
           <div className="md:ml-[calc(12.5%+0.625rem)] max-w-3xl">
             <AccordionItem
-              question="Quel est le tarif d'un site internet vitrine à Boulogne-Billancourt ?"
-              answer="Les tarifs démarrent à 2 000€ pour une solution simple (5-10 pages, responsive, formulaire, SEO de base) et vont de 5 000€ à 8 000€ pour un site sur-mesure avec stratégie SEO locale, animations et CMS. Devis gratuit sous 24h après un premier échange."
+              question="Combien coûte un site internet pour une entreprise de Boulogne-Billancourt ?"
+              answer="Chez Artichaud, le site web est à 1 500 € et le pack complet (logo, mini-charte et site vitrine) à 2 000 €, à prix fixe et en ligne en 7 jours ouvrés. L'identité graphique seule est à 1 000 €. Pour un site vitrine plus large, comptez de 2 000 € à 8 000 € ; une boutique en ligne démarre à 8 000 €."
             />
             <AccordionItem
               question="Combien de temps faut-il pour créer mon site ?"
-              answer="Un site vitrine classique prend 4 à 6 semaines. Un projet de refonte complet avec identité visuelle prend 6 à 8 semaines. La durée dépend aussi de votre réactivité pour fournir les contenus (textes, photos)."
+              answer="7 jours ouvrés pour le site web et le pack complet, de l'appel découverte à la mise en ligne. Un projet plus large se planifie au cas par cas, avec un calendrier fixé dès le devis."
             />
             <AccordionItem
               question="Mon site sera-t-il visible sur Google à Boulogne ?"
-              answer="Oui, c'est notre priorité. Nous structurons techniquement chaque site pour le SEO (balises Hn, métadonnées, vitesse, données structurées). Pour maximiser la visibilité locale, nous vous conseillons également sur votre fiche Google Business Profile pour ressortir sur les recherches 'votre activité + Boulogne'."
+              answer="C'est notre priorité. Chaque site est structuré pour le référencement (titres, métadonnées, vitesse, données structurées), avec le nom de la ville et le code postal là où Google les attend. Pour la carte de Google, nous vous conseillons aussi sur votre fiche Google Business Profile, qui fait ressortir les recherches « votre activité + Boulogne »."
             />
             <AccordionItem
               question="Dois-je payer un abonnement mensuel ?"
-              answer="Non. Vous payez la création une seule fois. Les seuls frais récurrents sont l'hébergement et le nom de domaine (50-150€/an). Nous proposons des contrats de maintenance optionnels à partir de 150€/mois."
+              answer="Non, la création n'est pas un abonnement : vous payez le site une fois, au prix annoncé. La maintenance et le suivi du référencement sont proposés en option, au mois, si vous le souhaitez."
             />
             <AccordionItem
-              question="Intervenez-vous ailleurs qu'à Boulogne ?"
-              answer="Bien sûr. Nous accompagnons des clients dans tout le 92 (Issy-les-Moulineaux, Neuilly-sur-Seine, Saint-Cloud, Sèvres) et à Paris en Île-de-France. Le digital n'a pas de frontières, mais la proximité reste notre atout."
+              question="Où est situé le studio ?"
+              answer="Artichaud Studio a été installé rue d'Aguesseau, à Boulogne-Billancourt. Il n'y est plus : le studio est aujourd'hui à La Baule-Escoublac, en Loire-Atlantique, et travaille à distance avec des entreprises de toute la France, en visio et par téléphone."
             />
             <AccordionItem
-              question="Où sont situés vos bureaux ?"
-              answer="Notre studio est au 18 rue d'Aguesseau à Boulogne-Billancourt (92100), à 5 minutes à pied du métro Marcel Sembat (ligne 9). Nous recevons sur rendez-vous, en semaine."
+              question="Comment se passe un projet à distance ?"
+              answer="Tout commence par un appel découverte de 30 minutes, gratuit et sans engagement. Nous vous présentons ensuite la maquette en visio, intégrons vos retours, puis mettons le site en ligne. Une prise en main est incluse pour que vous puissiez le modifier vous-même."
             />
             <AccordionItem
-              question="Proposez-vous des réunions en présentiel ?"
-              answer="Oui. Les réunions en présentiel sont possibles dans notre studio à Boulogne-Billancourt ou chez vous si vous êtes dans le 92 ou à Paris. Pour les clients en dehors d'Île-de-France, nous travaillons facilement en visioconférence."
+              question="Travaillez-vous ailleurs qu'à Boulogne ?"
+              answer="Oui, partout en France : à Paris, dans les Hauts-de-Seine (Issy-les-Moulineaux, Sèvres, Saint-Cloud, Neuilly-sur-Seine) comme ailleurs. Le travail se fait de la même façon, à distance."
             />
           </div>
         </div>
@@ -515,7 +490,7 @@ export default function BoulogneClient() {
             <span className="text-gray-500">futur site.</span>
           </h2>
           <p className="text-xl mb-12 text-neutral-400 max-w-2xl mx-auto font-light">
-            Si vous voulez améliorer votre visibilité à Boulogne-Billancourt ou créer un site plus crédible avant vos prochains rendez-vous commerciaux, on peut cadrer les priorités ensemble.
+            Un appel découverte de 30 minutes, gratuit et sans engagement, pour cadrer votre site et votre visibilité à Boulogne-Billancourt.
           </p>
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
             <Link
@@ -539,13 +514,14 @@ export default function BoulogneClient() {
           <p className="mb-4 uppercase tracking-widest font-bold text-neutral-500">Services & Ressources</p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
             <Link href="/services/creation-site-internet" className="hover:text-white transition-colors">Création de site internet</Link>
-            <Link href="/creation-site-internet-paris" className="hover:text-white transition-colors">Agence Web Paris</Link>
+            <Link href="/creation-site-internet-7-jours" className="hover:text-white transition-colors">Site internet en 7 jours</Link>
+            <Link href="/creation-site-internet-artisan" className="hover:text-white transition-colors">Site pour artisan</Link>
+            <Link href="/creation-site-internet-restaurant" className="hover:text-white transition-colors">Site pour restaurant</Link>
+            <Link href="/creation-site-internet-paris" className="hover:text-white transition-colors">Création de site à Paris</Link>
             <Link href="/boulogne-billancourt" className="hover:text-white transition-colors">Tissu éco Boulogne</Link>
-            <Link href="/creation-site-vitrine-wordpress-webflow-wix" className="hover:text-white transition-colors">Comparatif CMS</Link>
             <Link href="/refonte-site-internet" className="hover:text-white transition-colors">Refonte de site internet</Link>
             <Link href="/services/seo-referencement-naturel" className="hover:text-white transition-colors">SEO & Référencement</Link>
-            <Link href="/tarifs" className="hover:text-white transition-colors">Nos tarifs</Link>
-            <Link href="/blog" className="hover:text-white transition-colors">Blog & Conseils</Link>
+            <Link href="/blog/agence-web-boulogne-billancourt-comment-choisir" className="hover:text-white transition-colors">Choisir son agence web à Boulogne</Link>
           </div>
         </div>
       </div>

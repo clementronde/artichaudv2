@@ -68,6 +68,7 @@ Fait le 08/12 :
    - Il faut trouver une source et la citer, ou retirer le chiffre. Un chiffre sans source affaiblit la confiance de Google et la probabilité d'être cité par une IA.
 4. **C4. Retirer Boulogne, le Paris 16e et les Hauts-de-Seine** (lignes 29, 135 et 182) : le studio travaille à distance depuis le 26/10.
    - Remplacer aussi « nous avons accompagné plusieurs établissements de la région ». C'est une affirmation à prouver par un projet réel, ou à retirer.
+   - **Fait en partie le 08/12** (page Boulogne reformulée) : la phrase de la ligne 182 est remplacée par « le studio travaille à distance, partout en France ». Les requêtes d'exemple (« brasserie Boulogne-Billancourt », « déjeuner d'affaires Paris 16 ») restent : ce sont des exemples, pas une implantation.
 5. **C5. Les mots « restaurateur » et « site vitrine ».**
    - Les placer dans l'introduction et dans un H2.
    - Exemple : « Site vitrine de restaurant : ce qu'il doit contenir ».

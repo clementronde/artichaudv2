@@ -105,6 +105,7 @@ privée avant d'écrire.
 - « Facturer 20 à 30 % plus cher » (l. 37) : sans source, à retirer.
 
 **C7. Mentions de Boulogne et de la région parisienne** (dépend de votre décision sur la page Boulogne)
+- **Fait le 08/12** (décision : reformuler la page Boulogne) : « Le cas pratique » devient « Exemple », la phrase « nous avons accompagné plusieurs artisans de la région parisienne » est retirée, la conclusion ne cible plus « les Hauts-de-Seine ou Paris ». Les villes citées en exemple de recherche restent. Le remplacement de l'exemple par Destiny Carnets (C3) attend l'entretien.
 - Concernées : l. 25, 59, 72, 148-156, 184 (« Hauts-de-Seine ou à Paris »).
 - Elles contredisent le positionnement à distance depuis le 26/10. Garder des villes en exemple (« plombier à
   Lyon ») sans dire que le studio y est implanté.

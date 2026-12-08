@@ -410,6 +410,7 @@ export default function ParisClient() {
                 <Link href="/services/creation-site-internet" className="hover:text-white transition-colors">Service Création de site</Link>
                 <Link href="/creation-site-vitrine-wordpress-webflow-wix" className="hover:text-white transition-colors">WordPress & Webflow</Link>
                 <Link href="/refonte-site-internet" className="hover:text-white transition-colors">Refonte de site internet</Link>
+                <Link href="/creation-site-internet-boulogne-billancourt" className="hover:text-white transition-colors">Création de site à Boulogne-Billancourt</Link>
                 <Link href="/services/seo-referencement-naturel" className="hover:text-white transition-colors">SEO & Référencement</Link>
                 <Link href="/tarifs" className="hover:text-white transition-colors">Nos tarifs</Link>
                 <Link href="/blog" className="hover:text-white transition-colors">Blog & Conseils</Link>

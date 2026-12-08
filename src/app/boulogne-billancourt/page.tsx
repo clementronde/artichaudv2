@@ -96,7 +96,7 @@ const sections = [
     title: "Les quartiers clés pour les entreprises et indépendants.",
     content: [
       "Le centre-ville historique, autour de la mairie et de la rue de Silly, concentre le commerce de proximité et de nombreux professions libérales (médecins, avocats, architectes, consultants). C'est également là que se trouvent beaucoup d'agences, studios et petites structures.",
-      "Le quartier Marcel Sembat, autour de la station de métro, est particulièrement animé en termes de services, restaurants et petits commerces. C'est dans ce secteur qu'Artichaud Studio est installé (18 rue d'Aguesseau).",
+      "Le quartier Marcel Sembat, autour de la station de métro, est particulièrement animé en termes de services, restaurants et petits commerces.",
       "Le quartier de la Manufacture, au nord de la ville, accueille le Campus Bouygues et plusieurs entreprises de taille importante. Il est en développement continu.",
       "Les berges de Seine offrent un cadre de travail atypique avec des espaces de coworking, des startups et des acteurs culturels attirés par la qualité de l'environnement et la proximité de Paris.",
     ],
@@ -199,30 +199,29 @@ export default function BoulognePage() {
         <section className="px-6 md:px-10 py-16 md:py-20 bg-[#F6F6F3] border-t border-gray-100">
           <div className="grid grid-cols-1 md:grid-cols-8 gap-x-5 gap-y-10">
             <div className="hidden md:block md:col-span-1 pt-1">
-              <span className="text-sm font-medium text-gray-400">Studio local</span>
+              <span className="text-sm font-medium text-gray-400">Artichaud</span>
             </div>
             <div className="md:col-span-3 md:col-start-2">
               <h2 className="text-[28px] md:text-[40px] leading-[1.1] font-normal tracking-tight text-black">
-                Artichaud Studio, agence web et branding à Boulogne-Billancourt.
+                Artichaud Studio et les entreprises de Boulogne-Billancourt.
               </h2>
             </div>
             <div className="md:col-span-4 space-y-5 text-lg leading-relaxed text-gray-600">
               <p>
-                Installé au 18 rue d'Aguesseau (quartier Marcel Sembat), Artichaud Studio accompagne les entreprises de Boulogne-Billancourt et du 92 dans leur création de site internet, leur identité visuelle et leur référencement local.
+                Artichaud Studio a été installé à Boulogne-Billancourt, rue d'Aguesseau. Le studio est aujourd'hui à La Baule-Escoublac, en Loire-Atlantique, et travaille à distance : il crée les sites internet, les identités visuelles et le référencement local des entreprises de Boulogne et du 92 en visio, à prix fixe, en ligne en 7 jours ouvrés.
               </p>
               <p>
-                Studio indépendant réunissant un développeur-stratège digital et une directrice artistique, Artichaud travaille avec des commerces, cabinets, PME, startups et professions libérales de la ville et des communes voisines (Issy-les-Moulineaux, Saint-Cloud, Sèvres, Neuilly-sur-Seine, Paris 16e).
+                Studio indépendant réunissant un développeur-stratège digital et une directrice artistique, Artichaud accompagne commerces, cabinets, PME, startups et professions libérales, à Boulogne comme partout en France.
               </p>
               <div className="pt-2 text-base text-gray-500">
-                <p>18 rue d'Aguesseau, 92100 Boulogne-Billancourt</p>
-                <p>Métro Marcel Sembat (ligne 9) · hello@artichaud-studio.com · 07 66 48 99 82</p>
+                <p>hello@artichaud-studio.com · 07 66 48 99 82</p>
               </div>
               <div className="flex flex-wrap gap-4 pt-2">
                 <Link
                   href="/creation-site-internet-boulogne-billancourt"
                   className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-medium text-white hover:bg-[#F70046] transition-colors"
                 >
-                  Création site web à Boulogne →
+                  Création de site à Boulogne →
                 </Link>
                 <Link
                   href="/contact"
