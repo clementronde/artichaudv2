@@ -1,6 +1,6 @@
 ---
-tags: [accueil, motion, integration, vault]
-maj: 2026-12-01
+tags: [accueil, motion, integration, seo, vault]
+maj: 2026-12-08
 ---
 
 # Vault Motion — Artichaud
@@ -8,6 +8,8 @@ maj: 2026-12-01
 Base de références pour un exercice précis : **transformer une maquette ou un site en vidéo animée** (réseaux sociaux, showreel du studio). On y range des exemples de vidéos, des sites dont le motion design est remarquable, les outils pour produire ces vidéos, et la méthode qu'on applique.
 
 Il sert aussi au second métier du studio : **intégrer au pixel près une maquette Figma en site** sur WordPress, Shopify, Webflow, Wix ou Next.js (audit, animations, SEO, comparaison chiffrée avec Figma), avec la commande `/artichaud-maquette`.
+
+Et au **référencement** des sites du studio et des clients : données Search Console, priorités S → D, pièges connus, outils évalués, avec la commande `/artichaud-seo`.
 
 S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comme coffre » → `artichaud/`), mais tout est en Markdown simple, lisible partout.
 
@@ -34,17 +36,24 @@ S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comm
 | Vérifier un site contre Figma, le mettre en ligne | [[Comparaison pixel avec Figma]], [[Aperçu en ligne d'un site]] |
 | Savoir ce qu'on a appris en intégration | [[Compétences — intégration pixel perfect]] |
 | Voir un site intégré de référence | [[Chez Sophie — site gîte]] |
+| Faire le point SEO d'un site avec Search Console (commande `/artichaud-seo`) | [[Skill artichaud-seo]] |
+| Savoir quoi faire en premier en SEO (S → D) | [[Playbook SEO par priorité]] |
+| Trancher vite : cannibalisation, CTR, titres, maillage, preuves | [[Règles chiffrées SEO]] |
+| Mesurer si les IA (ChatGPT, Perplexity…) recommandent un site | [[Suivi de la visibilité IA]] |
+| Brancher Search Console, choisir un outil SEO | [[Google Search Console (mcp-gsc)]], [[Outils SEO]] |
+| Savoir ce qu'on a appris en SEO (pièges, solutions) | [[Compétences — SEO]] |
+| Voir le suivi SEO du site Artichaud | [[Site Artichaud — SEO]] |
 
 ## Arborescence
 
 ```
 artichaud/
 ├── README.md                  ← cette page
-├── 01-Methode/                ← principes, formats, checklist, audit, animations, SEO, plateformes
-├── 02-Outils/                 ← Remotion, HyperFrames, capture, comparaison Figma, aperçu…
+├── 01-Methode/                ← principes, formats, checklist, audit, animations, plateformes, SEO (playbook, seuils, IA)
+├── 02-Outils/                 ← Remotion, HyperFrames, capture, comparaison Figma, aperçu, Search Console, outils SEO…
 ├── 03-References-sites/       ← galeries, studios, sites remarquables
 ├── 04-References-videos/      ← exemples de vidéos de maquette / showreels
-├── 05-Projets/                ← une fiche par vidéo ou site produit
+├── 05-Projets/                ← une fiche par vidéo, site produit ou suivi SEO
 ├── 06-Competences/            ← savoir-faire acquis, projet après projet
 ├── 07-Skills/                 ← commandes Claude Code et prompts prêts à l'emploi
 ├── _modeles/                  ← modèles de fiches (référence, projet vidéo, audit de maquette)

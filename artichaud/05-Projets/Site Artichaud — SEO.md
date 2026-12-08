@@ -1,0 +1,96 @@
+---
+tags: [projet, seo, artichaud, a-reproduire]
+client: Artichaud Studio (site du studio)
+statut: en cours
+maj: 2026-12-08
+---
+
+# Site Artichaud — SEO
+
+Référencement du site du studio, **artichaud-studio.fr** : Next.js 16 sur Vercel, branche `main` du dépôt
+`artichaudv2`, blog en MDX. Propriété Search Console : `sc-domain:artichaud-studio.fr`, lue avec
+[[Google Search Console (mcp-gsc)]]. Méthode : [[Playbook SEO par priorité]] · commande : [[Skill artichaud-seo]].
+
+Fichiers dans le dépôt du site :
+- `SEO-TRACKING.md` : indicateurs et journal des actions ;
+- `artichaud-studio.fr-audit/FULL-AUDIT-REPORT.md` et `ACTION-PLAN.md` : audit du 17/10/2026, avec `findings/` ;
+- `artichaud-studio.fr-audit/PLAN-SEO-2026-12-08.md` : plan S → D, avec qui fait quoi.
+
+## Positionnement et offre (à respecter dans tous les contenus)
+
+- Depuis le **26/10/2026**, studio **à distance** : Boulogne-Billancourt est retirée du site. La page Boulogne existe
+  encore mais n'est plus liée.
+- Prix fixes, source `src/data/offers.ts` : site 1 500 €, identité graphique 1 000 €, pack complet 2 000 €, en ligne en
+  7 jours. Les mêmes formules existent pour artisan, restaurant et « site en 7 jours ».
+- Landings : restaurant (22/10), artisan (23/10), site en 7 jours (26/10), villes de Loire-Atlantique (10/11).
+- Pas de contenu sur l'hébergement, les VPS ou les registrars.
+
+## Historique
+
+| Date | Étape | Chiffres |
+|---|---|---|
+| 06/08/2026 | Audit complet claude-seo, phase technique corrigée | score ~65/100, E-E-A-T 35 |
+| 07/08/2026 | Search Console et GA4 branchés, suivi des leads `generate_lead` | 3 170 impressions, 19 clics, position 41,5 (3 mois) |
+| 17/10/2026 | 2ᵉ audit (sans données Search Console) | 71/100, E-E-A-T 46 ; frein = confiance et preuves |
+| 26/10/2026 | Passage au positionnement à distance, Boulogne retirée | — |
+| 08/12/2026 | Search Console via mcp-gsc, playbook S → D appliqué | 12 380 impressions, 74 clics, CTR 0,6 %, position 35,2 (07/09 → 06/12) |
+
+## Relevé du 8 décembre 2026 (07/09 → 06/12)
+
+| Groupe de requêtes (hors marque) | Impressions | Clics | Position | Page montrée |
+|---|---|---|---|---|
+| Artisan (+ menuisier, plombier…) | 5 193 | 0 | 55,7 | guide blog artisan |
+| Boulogne / 92 | 1 792 | 0 | 11,8 | page Boulogne (plus liée) |
+| Restaurant | 1 138 | 0 | 41,6 | guide blog restaurant |
+| Webflow | 363 | 0 | 16,0 | article Webflow (position 2 à 8 sur les 2 requêtes principales) |
+| Délai | 250 | 1 | 22,1 | article délai |
+
+- Plus de 90 % des impressions hors marque sont des requêtes d'achat : **la demande existe, la position manque**.
+- Les 28 landings et pages villes inspectées sont indexées (crawl du 11/11 au 04/12).
+- « création site internet artisan » : surtout des guides et comparatifs dans Google (La Fabrique du Net ×2, Codeur,
+  WP Marmite, Obat, independant.io). C'est donc le guide qu'il faut faire monter ; la landing vise « clé en main »,
+  « tout compris ».
+- CTR sous le plancher : « création site vitrine » en position 1,0 avec 145 impressions et 0 clic (guide « créer un
+  site internet ») ; « webflow pour pme » en position 2,5, 94 impressions, 0 clic. Possible aperçu IA : à vérifier
+  dans la page de résultats.
+- Requêtes émergentes : « création sites web artisan » (8 → 262 impressions), « création site internet menuisier »
+  (19 → 112), « combien de temps pour créer un site internet » (23 → 106), « agence web boulogne » (35 → 223).
+- Cannibalisation : « site internet clé en main artisan », le guide (position 67) passe devant la landing (56). Sur
+  « création site internet pornic », la page La Plaine-sur-Mer (25) passe devant la page Pornic (46).
+- Longue traîne (5 mots ou plus) : 202 couples requête/page, 2 439 impressions ; « quel site internet choisir pour un
+  restaurant ? » en position 6,6.
+
+## Actions du 8 décembre 2026 (non commitées sur `main` à cette date)
+
+- **S** :
+  - prix fixes et lien vers la landing dans la section prix des guides artisan et restaurant (ils annonçaient « 3 000
+    à 6 000 € en studio ») ;
+  - liens vers les landings restaurant, artisan et 7 jours depuis 4 articles et depuis le footer (aucun lien entrant
+    avant) ;
+  - guide général relié aux guides artisan et restaurant ;
+  - titres Google réécrits sur les articles délai et Webflow.
+- **D** :
+  - image de partage par défaut dans le layout et dans chaque `openGraph` de page ;
+  - sitemap sans fausses dates ;
+  - JSON-LD `WebSite`, `Service` (`ServiceJsonLd`), fil d'Ariane séparé de `BlogPosting` ;
+  - titres trop longs sans suffixe (`pageTitle()`).
+
+## Décisions et points ouverts
+
+- **Page Boulogne** (groupe le plus proche de la page 1) : la reformuler en « studio à distance qui travaille avec
+  des entreprises de Boulogne » et la relier, ou la laisser s'éteindre. **Décision de Clément.**
+- Gain d'information sur les guides artisan puis restaurant : entretien de 30 min (projet Destiny Carnets, questions
+  des artisans, délais et prix réels, erreurs vues). Une section par métier recherché (menuisier).
+- Demander une place dans les comparatifs qui rankent (La Fabrique du Net : relation existante ; Codeur).
+- Proposer le `/simulateur` aux articles « prix d'un site internet ».
+- Liens « réalisé par Artichaud » sur les sites clients en ligne.
+- Images de partage `.avif` des articles et projets à convertir en JPG.
+- Suivi de la visibilité IA avec une liste fixe de prompts ([[Suivi de la visibilité IA]]).
+
+## Prochain relevé
+
+**Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,
+les clics des articles délai et Webflow, les impressions des landings, la cannibalisation « clé en main artisan ».
+Ajouter une ligne au tableau d'historique ci-dessus.
+
+Liens : [[Compétences — SEO]] · [[Règles chiffrées SEO]] · [[Outils SEO]]

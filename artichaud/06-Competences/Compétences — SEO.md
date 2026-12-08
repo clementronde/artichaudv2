@@ -1,0 +1,56 @@
+---
+tags: [competences, seo, nextjs, search-console, a-reproduire]
+maj: 2026-12-08
+source: travail SEO du site Artichaud (audits du 2026-08-06 et du 2026-10-17, session du 2026-12-08) — [[Site Artichaud — SEO]]
+---
+
+# Compétences acquises — SEO
+
+Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant** de chercher ailleurs. Base de
+[[Skill artichaud-seo]] ; compléter à chaque nouveau problème résolu.
+
+## 1. Priorités
+- **Le D tier ne fait pas remonter un site.** Balises, données structurées et images de partage sont de l'hygiène.
+  Ce qui compte d'abord : les requêtes d'achat, la page qui leur répond, les liens et prix au bon endroit
+  ([[Playbook SEO par priorité]]).
+- **Regarder le format des résultats Google avant de choisir la page à pousser.** « création site internet artisan »
+  montre surtout des guides et comparatifs : pousser le guide, pas la landing.
+- **Vérifier la cohérence des prix entre articles et offre.** Les guides annonçaient « 3 000 à 6 000 € en studio »
+  alors que l'offre Artichaud est à 1 500 € : le lecteur concluait qu'on était trop cher.
+- **Une landing sans aucun lien entrant ne ressort pas**, même indexée. Footer + liens depuis les articles du sujet.
+
+## 2. Next.js (App Router)
+- **`openGraph` d'une page remplace entièrement celui du layout** (fusion superficielle). Une page qui déclare
+  `openGraph` sans `images` n'a plus d'image de partage. Mettre une image par défaut dans le layout racine **et**
+  dans chaque `openGraph` de page.
+- Gabarit de titre `"%s | Marque"` : au-delà de 70 caractères, passer `{ absolute: titre }`. Helper `pageTitle()`
+  dans `src/lib/seo.ts`.
+- **`breadcrumb` n'est pas une propriété de `BlogPosting`** : un `BreadcrumbList` imbriqué dans l'article est ignoré.
+  Le déclarer comme objet JSON-LD à part (tableau `[article, fil d'Ariane]` dans le même `<script>`).
+- Image JSON-LD en URL absolue ; auteur relié par `@id` au fondateur déclaré dans le JSON-LD de l'organisation.
+- `WebSite` (nom + `alternateName`) sur l'accueil : c'est ce que Google lit pour afficher le nom du site.
+- **Sitemap : pas de `lastmod` fictif.** Une même date figée sur toutes les pages (29/05/2026, y compris des pages
+  créées en novembre) fait ignorer toutes les dates du sitemap. Ne dater que ce qui a une vraie date (articles :
+  `modifiedDate`). `priority` et `changefreq` sont ignorés par Google.
+- Les images de partage `.avif` ne s'affichent ni sur Facebook, ni sur LinkedIn, ni sur WhatsApp : prévoir un JPG.
+
+## 3. Search Console et Google Cloud
+- Identifiant OAuth **Application de bureau**, pas Application Web (sinon *redirect_uri_mismatch*).
+- Application OAuth « en test » → *Erreur 403 access_denied* pour tout compte non listé. La publier (sans logo).
+- Requêtes anonymisées : ne pas additionner les requêtes pour retrouver le total de la propriété.
+- La version `www.` peut garder des impressions des mois après la redirection 301 (1 093 → 313 en trois mois).
+
+## 4. Poste Windows (Git Bash)
+- Git Bash réécrit les arguments qui commencent par `/` (`/creation-site-internet` → `C:/Program Files/Git/…`).
+  Préfixer par `MSYS_NO_PATHCONV=1`.
+- Python sous Windows écrit en cp1252 : `python -X utf8` (avec `-I`, la variable `PYTHONIOENCODING` est ignorée).
+- `git ls-tree` masque les chemins accentués derrière des guillemets : `git -c core.quotepath=false ls-tree …`.
+- `uvx --from mcp-search-console python script.py` lance un script dans l'environnement de mcp-gsc sans rien
+  installer, avec le même jeton OAuth.
+
+## 5. Méthode de travail
+- Le `main` local peut avoir des dizaines de commits de retard (sessions cloud) : `git fetch` et comparer avec le
+  site en ligne **avant** d'auditer le code.
+- Crawler le site en ligne (sitemap) plutôt que le code seul : des pages n'existaient pas dans la copie locale.
+- Ne pas revenir sur une décision notée (ex. pages Boulogne non liées depuis le 26/10/2026) : apporter les données et
+  laisser décider.

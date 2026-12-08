@@ -63,4 +63,7 @@ Ne jamais inventer de volumes de recherche : sans outil de données, dire que le
 Fiche Google Business Profile, vrais avis, textes définitifs, photos réelles, pages complémentaires, nom de domaine,
 inscription aux annuaires du métier (Gîtes de France, Pages Jaunes…).
 
-Liens : [[Skill artichaud-maquette]] · [[Audit de maquette]]
+Pour un site déjà en ligne avec Search Console : [[Skill artichaud-seo]] et [[Playbook SEO par priorité]]
+(priorités), [[Règles chiffrées SEO]] (seuils), [[Compétences — SEO]] (pièges).
+
+Liens : [[Skill artichaud-maquette]] · [[Audit de maquette]] · [[Playbook SEO par priorité]]
