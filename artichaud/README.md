@@ -43,6 +43,7 @@ S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comm
 | Trancher vite : cannibalisation, CTR, titres, maillage, preuves | [[Règles chiffrées SEO]] |
 | Mettre à jour une page à partir de ses requêtes Google et Bing | [[Requêtes manquantes d'une page]] |
 | Choisir les sujets du blog, le rythme et le maillage vers les landings | [[Stratégie éditoriale d'un site vitrine]] |
+| Obtenir un deuxième avis de ChatGPT sur une stratégie | [[Demander un deuxième avis à ChatGPT]] |
 | Mesurer si les IA (ChatGPT, Perplexity…) recommandent un site | [[Suivi de la visibilité IA]] |
 | Brancher Search Console, choisir un outil SEO | [[Google Search Console (mcp-gsc)]], [[Outils SEO]] |
 | Savoir ce qu'on a appris en SEO (pièges, solutions) | [[Compétences — SEO]] |

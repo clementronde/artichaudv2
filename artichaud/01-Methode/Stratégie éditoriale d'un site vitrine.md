@@ -1,6 +1,6 @@
 ---
 tags: [methode, seo, geo, contenu, blog, maillage, a-reproduire]
-maj: 2026-12-08
+maj: 2026-12-09
 source: analyse du 2026-12-08 pour le site Artichaud (Search Console 3 mois, inventaire du blog, CRM, résultats de recherche sur 30 requêtes, benchmark de 12 concurrents, études sur les aperçus IA, consignes Google) — rapport complet dans le dépôt du site, `artichaud-studio.fr-audit/STRATEGIE-EDITORIALE-2026-12-08.md`
 ---
 
@@ -36,6 +36,15 @@ des pages bien placées disent encore que c'est impossible.
 
 ## 2. Choisir les niches
 
+Une absence de requêtes dans Search Console ne prouve pas l'absence de demande si le site n'a aucun contenu sur le
+secteur. Pour valider une niche, regarder :
+- les volumes de recherche ;
+- la nature du top 10 ;
+- le taux de signature au CRM ;
+- les réalisations à montrer.
+
+Un seul article test est un mauvais juge.
+
 Croiser trois sources et ne garder que ce qui revient au moins deux fois :
 - **la demande déjà reçue** : Search Console, par groupe de requêtes et par intention ;
 - **les secteurs prospectés à la main** : le CRM, en agrégats seulement ;
@@ -46,7 +55,12 @@ le même gabarit avec un autre nom : c'est le cas type de la règle de Google su
 
 ## 3. Ce qui relie l'article à l'offre (schéma des concurrents qui y arrivent)
 
-1. **Le prix et le délai dès le début**, dans un encadré : formule, prix, délai, lien vers la landing.
+1. **Le prix et le délai dans un encadré** (formule, prix, délai, lien vers la landing), placé selon le type
+   d'article :
+   - en tête pour un article prix ou un guide métier ;
+   - après la réponse courte pour un comparatif ;
+   - après le diagnostic pour un tuto visibilité ;
+   - après les résultats pour une étude de cas.
 2. **Une question d'acheteur** comme sujet, pas un sujet SEO.
 3. **Des données propres** que d'autres pourront citer : prix réels, délais réels, résultats d'un client.
 4. **Un récit de projet réel**, pas de cas inventé ni de prénom seul.
@@ -55,6 +69,11 @@ le même gabarit avec un autre nom : c'est le cas type de la règle de Google su
 6. **Un auteur nommé**, à la première personne.
 7. **Des liens vers les pages métier.**
 8. **Un aimant léger lié à la décision** : modèle de cahier des charges, simulateur de prix, audit du site.
+
+**Preuves à produire** (environ une action sur cinq) :
+- études de cas réelles (situation, objectif, réalisation, avant / après, résultats, avis, prix) ;
+- une étude propriétaire, par exemple 100 sites d'un secteur relevés selon une méthode publiée : ce sont des données
+  que les IA et la presse peuvent citer.
 
 Erreurs vues chez les concurrents :
 - volume sur gabarit (pages ville identiques, budgets en FCFA dans un article sur Toulouse) ;
@@ -65,8 +84,22 @@ Erreurs vues chez les concurrents :
 
 ## 4. Le rythme
 
-- **Une action de contenu par semaine**, en alternant un nouvel article et la mise à jour réelle d'un article qui a
-  déjà des impressions.
+- **Une action d'acquisition par semaine**, choisie d'après le dernier relevé, sans alternance imposée. Types d'action :
+  - nouvel article ;
+  - vraie mise à jour ;
+  - page métier ;
+  - étude de cas ;
+  - lien depuis un autre site : comparatifs, sites clients, partenaires.
+
+  Sur un site jeune dont les pages restent en position 40 et plus, la confiance du domaine (les liens) peut peser
+  autant que le texte.
+- Ordre de grandeur sur 12 semaines :
+  - 3 mises à jour ;
+  - 3 nouveaux articles ;
+  - 2 pages métier ;
+  - 1 étude de cas ;
+  - 1 action de liens ;
+  - 2 relevés.
 - Rien ne prouve qu'une fréquence plus élevée aide un petit site.
   - Google dit que la fréquence n'est pas un critère (John Mueller, 2023).
   - Le chiffre « 16 articles par mois = 3,5 fois plus de trafic » vient de HubSpot (2015) : une corrélation, publiée
@@ -93,7 +126,11 @@ Règles :
    tous les articles.
 3. **Pas d'article orphelin** : à la publication, au moins 2 liens depuis des articles du même groupe, dans le texte,
    avec une ancre qui décrit la page cible.
-4. **La landing renvoie au pilier** par un seul lien. Son menu réduit reste tel quel.
+4. **Les liens vont dans les deux sens.** La landing renvoie au pilier et aux articles qui lèvent les objections
+   (achat ou abonnement, étude de cas). Son menu réduit reste tel quel.
+5. **Mesurer la source** : question « Comment nous avez-vous connus ? » dans le formulaire (Google, IA, article,
+   bouche-à-oreille), clics du blog vers les landings dans GA4, source notée au CRM. Indicateur principal : les
+   projets signés, pas le trafic.
 
 ## 6. Écrire pour les IA (GEO)
 
@@ -122,4 +159,5 @@ Règles :
   https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
 - OpenAI, fiches entreprises : https://help.openai.com/fr-fr/articles/20001635
 
+Deuxième avis : [[Demander un deuxième avis à ChatGPT]].
 Application au site Artichaud : [[Site Artichaud — SEO]] · pièges : [[Compétences — SEO]].

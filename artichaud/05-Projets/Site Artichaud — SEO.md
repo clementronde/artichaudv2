@@ -309,6 +309,22 @@ Méthode : [[Stratégie éditoriale d'un site vitrine]]. Rapport complet dans le
   - un encadré prix et délai en tête d'article.
 - **Années dans les titres.** 12 articles sur 18 ont « 2026 » dans leur titre. Ne passer à 2027 que ceux qui sont
   vraiment mis à jour.
+- **Deuxième avis de ChatGPT (09/12, GPT-6.2 Medium, compte de Clément)** ([[Demander un deuxième avis à ChatGPT]]).
+  Sur nos données, ChatGPT a gardé nos 7 axes. Ajouts retenus :
+  - une action d'acquisition par semaine sans alternance imposée, avec une semaine « liens » (comparatifs, sites
+    clients) ;
+  - études de cas, une action sur cinq ;
+  - étude propriétaire « 100 sites d'artisans », mesurée avec l'outil d'audit (PR #40) ;
+  - sujets refonte (prix, récupérer son site) ;
+  - encadré prix placé selon le type d'article ;
+  - question « Comment nous avez-vous connus ? » ;
+  - liens dans les deux sens entre landing et articles.
+
+  L'article achat / abonnement existe déjà chez Traxo (25 € HT/mois) et Devantio. Pour s'en distinguer : reconnaître
+  quand l'abonnement est moins cher, comparer la propriété et la sortie, montrer de vrais devis, séparer le suivi à
+  350 €/mois. L'URL ne porte pas d'année.
+
+  Calendrier révisé sur 12 semaines (14/12 → 01/03), dans le rapport du dépôt, section 11.
 
 ## Outil d'analyse gratuite de site (8 décembre 2026)
 
