@@ -214,6 +214,8 @@ le CSV `requetes-guide-restaurant-bing-2026-12-08.csv`.
       « agence refonte seo », « expert refonte site wordpress » (position 9), « migration wix vers webflow » (19).
     - Retiré : prix périmés, délai « 4 à 8 semaines », études de cas invérifiables (« +40 % de demandes »),
       rendez-vous à Paris. `LocalBusiness` sans adresse remplacé par `Service`.
+    - En ligne le 08/12 (commit `24ad376`) : formulaire et `Service` vérifiés sur le site en ligne, IndexNow HTTP 200
+      pour 78 URL. `/boulogne-billancourt` renvoie bien vers la landing (308).
   - Reste hors gabarit : `/creation-site-vitrine-wordpress-webflow-wix`, qui est un comparatif (article), pas une
     landing.
 - Gain d'information sur les guides artisan puis restaurant : entretien de 30 min (projet Destiny Carnets, questions
