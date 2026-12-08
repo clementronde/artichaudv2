@@ -11,7 +11,7 @@ Il sert aussi au second métier du studio : **intégrer au pixel près une maque
 
 Et au **référencement** des sites du studio et des clients : données Search Console, priorités S → D, pièges connus, outils évalués, avec la commande `/artichaud-seo`.
 
-Et à la **la direction artistique**, avec une charte graphique complète pour chaque client, dupliquée d'un modèle à partir de ses logos, couleurs et polices (commande `/artichaud-charte`).
+Et à la **direction artistique** : une charte graphique complète pour chaque client, dupliquée d'un modèle à partir de ses logos, couleurs et polices, avec la commande `/artichaud-charte`.
 
 S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comme coffre » → `artichaud/`), mais tout est en Markdown simple, lisible partout.
 
