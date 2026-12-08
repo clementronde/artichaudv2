@@ -2,17 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BreadcrumbsJsonLd from "@/components/seo/BreadcrumbsJsonLd";
 import { SECTEURS, villesBySecteur, type Secteur } from "@/data/villes";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { OG_IMAGE_URL, SITE_NAME, SITE_URL, pageTitle } from "@/lib/seo";
 
 // Hub des landings locales : relie toutes les villes entre elles et vers les offres, pour que Google les découvre et les rattache au même service
 const title = "Création de site internet en Loire-Atlantique, en 7 jours";
 const description = "Création de sites internet pour artisans et TPE à Saint-Nazaire, La Baule, Pornic, Guérande, Nantes et toute la Loire-Atlantique. Sur mesure dès 1 500 €, en ligne en 7 jours.";
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle(title),
   description,
   alternates: { canonical: `${SITE_URL}/creation-site-internet` },
-  openGraph: { title, description, url: `${SITE_URL}/creation-site-internet`, siteName: SITE_NAME, locale: "fr_FR", type: "website" },
+  openGraph: {
+    title,
+    description,
+    url: `${SITE_URL}/creation-site-internet`,
+    siteName: SITE_NAME,
+    locale: "fr_FR",
+    type: "website",
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: title }],
+  },
 };
 
 const ORDRE: Secteur[] = ["estuaire", "presquile", "jade", "briere", "nantes"];

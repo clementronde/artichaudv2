@@ -169,55 +169,51 @@ export default async function BlogPost(
   const hasToc = headings.length >= 3;
 
   // --- DONNÉES STRUCTURÉES (JSON-LD) ---
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `${BASE_URL}/blog/${post.slug}`,
-    },
-    headline: post.meta.title,
-    description: post.meta.excerpt,
-    image: post.meta.image,
-    datePublished: post.meta.date,
-    dateModified: post.meta.modifiedDate,
-    author: {
-      '@type': 'Person',
-      name: 'Clément Rondepierre',
-      jobTitle: 'CEO & Co-fondateur',
-      url: `${BASE_URL}/about`,
-      worksFor: {
+  const postUrl = `${BASE_URL}/blog/${post.slug}`;
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': postUrl,
+      },
+      headline: post.meta.title,
+      description: post.meta.excerpt,
+      image: post.meta.image.startsWith('http') ? post.meta.image : `${BASE_URL}${post.meta.image}`,
+      datePublished: post.meta.date,
+      dateModified: post.meta.modifiedDate,
+      inLanguage: 'fr-FR',
+      // Même @id que le fondateur déclaré dans JsonLD.tsx : Google relie l'auteur à l'organisation
+      author: {
+        '@type': 'Person',
+        '@id': `${BASE_URL}/#clement-rondepierre`,
+        name: 'Clément Rondepierre',
+        jobTitle: 'CEO & Co-fondateur',
+        url: `${BASE_URL}/about`,
+        worksFor: { '@id': `${BASE_URL}/#organization` },
+      },
+      publisher: {
         '@type': 'Organization',
+        '@id': `${BASE_URL}/#organization`,
         name: 'Artichaud Studio',
-        url: BASE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${BASE_URL}/icon.png`,
+        },
       },
     },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Artichaud Studio',
-      logo: {
-        '@type': 'ImageObject',
-        url: `${BASE_URL}/icon.png`,
-      },
-    },
-    breadcrumb: {
+    // Fil d'Ariane en objet séparé : « breadcrumb » n'est pas une propriété de BlogPosting
+    {
+      '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Blog',
-          item: `${BASE_URL}/blog`
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: post.meta.title,
-          item: `${BASE_URL}/blog/${post.slug}`
-        }
-      ]
-    }
-  };
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: BASE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE_URL}/blog` },
+        { '@type': 'ListItem', position: 3, name: post.meta.title, item: postUrl },
+      ],
+    },
+  ];
 
   const endCta = getEndCta(post.meta.tags);
 

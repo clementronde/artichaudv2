@@ -15,7 +15,7 @@ import CustomCursor from "@/components/CustomCursor";
 import JsonLd from "@/components/seo/JsonLD";
 import { LocaleProvider } from "@/context/LocaleContext";
 import type { Locale } from "@/lib/i18n/translations";
-import { SITE_URL } from "@/lib/seo";
+import { OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
 import { consentDefaultsScript } from "@/lib/consent";
 
 // CHARGEMENT DES POLICES - Optimisé pour mobile
@@ -44,6 +44,17 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   description: "Artichaud Studio transforme votre marque avec du branding percutant et des sites web sur mesure. Agence créative en remote, partout en France, spécialisée en identité visuelle, webdesign et stratégie digitale.",
+  // Image de partage par défaut, reprise par les pages qui ne déclarent pas leur propre openGraph
+  openGraph: {
+    siteName: 'Artichaud Studio',
+    locale: 'fr_FR',
+    type: 'website',
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, alt: 'Artichaud Studio' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: [OG_IMAGE_URL],
+  },
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,

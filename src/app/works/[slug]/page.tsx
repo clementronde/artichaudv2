@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import ProjectClient from '@/components/Project/ProjectClient';
 import RelatedLinks from '@/components/seo/RelatedLinks';
+import BreadcrumbsJsonLd from '@/components/seo/BreadcrumbsJsonLd';
 import { relatedLinkGroups } from '@/components/seo/relatedLinksData';
 import { SITE_NAME, SITE_URL, truncateSeoDescription } from '@/lib/seo';
 
@@ -123,6 +124,13 @@ export default async function ProjectPage(
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <BreadcrumbsJsonLd
+        items={[
+          { name: 'Accueil', url: BASE_URL },
+          { name: 'Projets', url: `${BASE_URL}/works` },
+          { name: project.client, url: `${BASE_URL}/works/${project.slug}` },
+        ]}
       />
       <ProjectClient project={project} posts={posts} />
       <RelatedLinks

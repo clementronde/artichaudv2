@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CreationSiteInternetClient from "./CreationSiteInternetClient";
 import RelatedLinks from "@/components/seo/RelatedLinks";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 import { relatedLinkGroups } from "@/components/seo/relatedLinksData";
 import { OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
 
@@ -43,6 +44,12 @@ export const metadata: Metadata = {
 export default function CreationSiteInternetPage() {
   return (
     <>
+      <ServiceJsonLd
+        path="/services/creation-site-internet"
+        name="Création de site internet"
+        serviceType="Création de site internet"
+        description="Sites vitrines, e-commerce et applications web sur mesure : stratégie, UX/UI, développement, SEO technique et contenus pensés pour convertir."
+      />
       <CreationSiteInternetClient />
       <RelatedLinks
         title="Relier la création du site aux bonnes décisions"

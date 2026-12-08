@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SeoReferencementNaturelClient from "./SeoReferencementNaturelClient";
 import RelatedLinks from "@/components/seo/RelatedLinks";
+import ServiceJsonLd from "@/components/seo/ServiceJsonLd";
 import { relatedLinkGroups } from "@/components/seo/relatedLinksData";
 import { OG_IMAGE_URL, SITE_URL } from "@/lib/seo";
 
@@ -46,6 +47,12 @@ export const metadata: Metadata = {
 export default function SeoReferencementNaturelPage() {
   return (
     <>
+      <ServiceJsonLd
+        path="/services/seo-referencement-naturel"
+        name="SEO et référencement naturel"
+        serviceType="Référencement naturel (SEO)"
+        description="Audit SEO, optimisations techniques, stratégie de contenu et netlinking pour gagner en visibilité sur Google et les moteurs IA."
+      />
       <SeoReferencementNaturelClient />
       <RelatedLinks
         title="Relier SEO, contenu et structure du site"

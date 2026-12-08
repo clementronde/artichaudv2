@@ -141,6 +141,21 @@ const Footer: React.FC = () => {
             >
               Création de site en Loire-Atlantique
             </Link>
+            {/* Landings offre : liées depuis toutes les pages pour que Google les rattache aux requêtes « site internet artisan / restaurant » */}
+            {[
+              { href: '/creation-site-internet-artisan', label: 'Site internet pour artisan' },
+              { href: '/creation-site-internet-restaurant', label: 'Site internet pour restaurant' },
+              { href: '/creation-site-internet-7-jours', label: 'Site internet en 7 jours' },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                suppressHydrationWarning={true}
+                className="text-white/60 hover:text-white transition-colors text-sm"
+              >
+                {item.label}
+              </Link>
+            ))}
 
             {/* --- MENTIONS LÉGALES --- */}
             <Link

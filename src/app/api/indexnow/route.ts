@@ -1,44 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { projects } from '@/data/project'
-import { getAllPosts } from '@/lib/mdx'
+import sitemap from '@/app/sitemap'
 import { SITE_URL } from '@/lib/seo'
 
 const INDEXNOW_KEY = 'daa1ac92d4f2446e8ee6d20663173b0f'
 const INDEXNOW_HOST = 'artichaud-studio.fr'
 const INDEXNOW_KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`
 
+// Même liste que le sitemap : une page ajoutée au sitemap est aussi envoyée à IndexNow.
 function getAllUrls(): string[] {
-  const staticUrls = [
-    '',
-    '/services',
-    '/tarifs',
-    '/works',
-    '/works/all',
-    '/contact',
-    '/about',
-    '/blog',
-    '/faq',
-    '/simulateur',
-    '/mentions-legales',
-    '/artichaud-studio-orthographe',
-    '/services/creation-site-internet',
-    '/services/branding-identite-visuelle',
-    '/services/seo-referencement-naturel',
-    '/creation-site-internet-paris',
-    '/creation-site-vitrine-wordpress-webflow-wix',
-    '/refonte-site-internet',
-  ].map((route) => `${SITE_URL}${route}`)
-
-  const projectUrls = projects.map((p) =>
-    p.slug.startsWith('/') ? `${SITE_URL}${p.slug}` : `${SITE_URL}/works/${p.slug}`
-  )
-
-  const posts = getAllPosts()
-  const blogUrls = posts
-    .filter((post) => post.meta.noindex !== true)
-    .map((post) => `${SITE_URL}/blog/${post.slug}`)
-
-  return [...staticUrls, ...projectUrls, ...blogUrls]
+  return sitemap().map((entry) => entry.url)
 }
 
 export async function POST(request: NextRequest) {

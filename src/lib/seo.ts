@@ -2,6 +2,12 @@ export const SITE_URL = "https://artichaud-studio.fr";
 export const SITE_NAME = "Artichaud Studio";
 export const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
 
+// Le gabarit de layout.tsx ajoute « | Artichaud Studio » : on le retire quand le titre complet dépasserait 70 caractères
+const TITLE_SUFFIX = ` | ${SITE_NAME}`;
+export function pageTitle(title: string): string | { absolute: string } {
+  return title.length + TITLE_SUFFIX.length > 70 ? { absolute: title } : title;
+}
+
 export function cleanSeoText(text: string): string {
   return text
     .replace(/\s+/g, " ")
