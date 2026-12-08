@@ -11,6 +11,22 @@ import { relatedLinkGroups } from '@/components/seo/relatedLinksData'
 // --- DONNÉES PROJETS ---
 const allProjects = [
   {
+    id: 13,
+    client: "Chez Sophie",
+    slogan: "Le site d'un gîte de charme dans le Perche",
+    category: "Brand Identity, Webdesign, Développement",
+    image: "/projects/chezsophie/chezsophieprojet1.webp",
+    slug: "/works/chez-sophie"
+  },
+  {
+    id: 14,
+    client: "Fuego",
+    slogan: "Un restaurant au feu de bois, de la carte à la réservation",
+    category: "Webdesign, Développement, Animations",
+    image: "/projects/fuego/fuegoprojet1.webp",
+    slug: "/works/fuego"
+  },
+  {
     id: 12,
     client: "Destiny Carnets",
     slogan: "Des carnets faits main, de l'atelier au colis",
