@@ -427,7 +427,7 @@ Branche `claude/analyse-site-design`, commit `ee2f39a`, **PR #42 fusionnée dans
 
 Retour de Clément : bilan « pas pro », on s'y perd, « trop de chiffres, des chiffres dans tous les sens » ; et le texte
 du constat qui s'allume au scroll « buggé » (plein, puis un filet qui s'éteint et se rallume). Commits `37b8757` et
-`4be7726` sur `claude/analyse-site-design`, **PR #43 ouverte, pas encore fusionnée**.
+`4be7726` sur `claude/analyse-site-design`, **PR #43 fusionnée dans `main` le 09/12** (commit de fusion `497133b`).
 
 - **Bilan, dans le langage des sections de Charlotte.** Titre à gauche, contenu à droite, lignes dépliables comme la
   FAQ, cartes grises, bloc bordeaux. Un seul chiffre visible d'emblée : la note globale.
@@ -447,8 +447,29 @@ du constat qui s'allume au scroll « buggé » (plein, puis un filet qui s'étei
   - texte qui s'allume au scroll : animer la couleur, jamais l'opacité de mots en ligne ; ne pas déclencher une
     animation sur un élément sticky ; poser l'état de départ en CSS ; recalculer les déclencheurs (ScrollTrigger)
     dès qu'un contenu au-dessus change de hauteur.
-- **Reste à faire.** Clément : regarder l'aperçu Vercel de la PR #43 (analyse, lignes dépliées, puis le constat, et
-  le constat d'une autre landing), puis fusionner.
+- **Reste à faire.** Clément : vérifier en ligne (analyse, lignes dépliées, puis le constat, et le constat d'une
+  autre landing).
+
+### Deux notes, Design et Technique (9 décembre 2026)
+
+Retour de Clément : draxintegrations.fr, site « horrible », sortait à **68 sur 100** ; le design doit peser dans la
+note, pas seulement Google. Commit `4e3487d` sur `claude/analyse-deux-notes`, **PR #44 ouverte, pas encore
+fusionnée**.
+
+- **Deux notes sur 100 au lieu d'une**, côte à côte en haut du bilan :
+  - **Design** : ce que voit un visiteur (60 % avis de Claude, 40 % finition) ;
+  - **Technique** : ce que mesure Google (rapidité 30, Google 25, prise de contact 25, mobile 20).
+- **Le verdict suit la plus faible** : les deux notes ne se compensent plus. Son texte nomme le côté qui pèche quand
+  une note a au moins 15 points de retard sur l'autre.
+- **Consigne de l'IA durcie** : un site aux codes d'il y a cinq ans ou plus (carrousel plein écran, petites polices,
+  texte serré, dégradés et boutons en relief, photos de banque d'images datées) ne dépasse pas 4 sur 10 en
+  modernité ni en finition.
+- **Drax avec le nouveau calcul** (vitesse estimée, quota Google atteint en local) : technique 82, design 28 à 46
+  selon l'avis de Claude, verdict « Pas vraiment » ou « Pas assez », formule Refresh.
+- **À retenir** (a-reproduire) : dans un bilan, ne pas fondre dans une même moyenne ce qui se compense mal ; un site
+  rapide mais daté fait fuir autant qu'un beau site lent. Deux notes, et le verdict sur la plus faible.
+- **Reste à faire.** Clément : vérifier l'aperçu de la PR #44 sur draxintegrations.fr avec la clé Anthropic, et dire
+  si l'avis de l'IA reste trop indulgent.
 
 ## Maillage du blog (9 décembre 2026)
 
