@@ -123,19 +123,19 @@ export default function AnalyseForm({ busy, onSubmit, inputRef }: Props) {
         <button
           type="submit"
           disabled={busy || waiting}
-          className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#f70046] px-7 font-[family-name:var(--font-dm-sans)] text-[17px] text-white transition-colors duration-300 hover:bg-[#d4003c] disabled:cursor-wait disabled:opacity-70"
+          className="inline-flex min-h-[52px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#f70046] px-7 font-[family-name:var(--font-dm-sans)] text-[18px] text-white transition-colors duration-300 hover:bg-[#d4003c] disabled:cursor-wait disabled:opacity-70"
         >
           <span aria-hidden>→</span>
           {busy ? 'Analyse en cours…' : waiting ? 'Vérification…' : 'Analyser mon site'}
         </button>
       </div>
       {hint && (
-        <p id="analyse-url-hint" role="alert" className="text-[15px] text-white">
+        <p id="analyse-url-hint" role="alert" className="text-[16px] text-white">
           {hint}
         </p>
       )}
       {turnstileFailed && pending && (
-        <p role="alert" className="text-[15px] text-white">
+        <p role="alert" className="text-[16px] text-white">
           La vérification anti-robot n’aboutit pas. Rechargez la page, ou appelez-nous au{' '}
           <a href={OFFER_PHONE.href} className="underline underline-offset-4">{OFFER_PHONE.label}</a>.
         </p>
