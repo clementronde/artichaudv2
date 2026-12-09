@@ -383,7 +383,9 @@ Next.js de 16.4.3 à 16.4.6 (failles de sécurité). Calcul des notes et du verd
 
 Demande de Clément après un test sur draxintegrations.fr (site de 2015, très daté) : le bilan ne proposait qu'une
 refonte « pour la vitesse » et ne disait rien de l'apparence, qui est pourtant ce qui fait partir un client.
-Branche `claude/analyse-site-design`, commit `ee2f39a`, **PR #42 ouverte, pas encore fusionnée**.
+Branche `claude/analyse-site-design`, commit `ee2f39a`, **PR #42 fusionnée dans `main` le 09/12** (commit de fusion
+`df69dfa`) : l'avis design est en ligne. Le bilan refait et la correction du constat suivent dans la PR #43
+(section suivante).
 
 - **Choix de Clément.** Design jugé par une IA, **Claude Sonnet 5.5**, payée par une clé API Anthropic
   (`ANTHROPIC_API_KEY`). Coût estimé : environ 2 centimes par analyse, au tarif de 2 $ / 10 $ le million de jetons
@@ -415,11 +417,38 @@ Branche `claude/analyse-site-design`, commit `ee2f39a`, **PR #42 ouverte, pas en
   donner une grille et une échelle fixes, et compléter son avis par des vérifications mesurables qui tiennent seules
   si l'IA n'est pas disponible. Borner la dépense (limite par jour dans le code et limite mensuelle dans la console).
 - **Reste à faire.**
-  - Clément : ajouter `ANTHROPIC_API_KEY` dans Vercel (Production et Preview), puis tester l'aperçu de la PR #42 sur
-    draxintegrations.fr. Aucun vrai appel à Claude n'a encore été testé.
+  - Clément : ajouter `ANTHROPIC_API_KEY` dans Vercel (Production et Preview), puis tester sur draxintegrations.fr.
+    Sans la clé, l'outil en ligne marche sans l'avis design et le dit. Aucun vrai appel à Claude n'a encore été testé.
   - Clément : fixer une limite de dépense mensuelle dans la console Anthropic.
   - Mentions légales du site : dire aussi que les captures sont transmises à Anthropic.
   - Chaque analyse lance deux tests PageSpeed au lieu d'un : surveiller le quota dans Google Cloud.
+
+### Bilan refait et texte du constat (9 décembre 2026)
+
+Retour de Clément : bilan « pas pro », on s'y perd, « trop de chiffres, des chiffres dans tous les sens » ; et le texte
+du constat qui s'allume au scroll « buggé » (plein, puis un filet qui s'éteint et se rallume). Commits `37b8757` et
+`4be7726` sur `claude/analyse-site-design`, **PR #43 ouverte, pas encore fusionnée**.
+
+- **Bilan, dans le langage des sections de Charlotte.** Titre à gauche, contenu à droite, lignes dépliables comme la
+  FAQ, cartes grises, bloc bordeaux. Un seul chiffre visible d'emblée : la note globale.
+  1. Verdict : réponse, note en grand, captures ordinateur et téléphone réunies, appel et formule conseillée.
+  2. « En bref » : les cinq piliers posés comme les cinq questions de la page, statut en mots (bon, à améliorer,
+     faible) et le problème principal en une phrase ; vérifications et mesures de vitesse dépliables.
+  3. « L'avis sur le design » : première impression, problèmes en cartes, points forts ; critères en mots, repliés.
+  4. « Vos priorités » : bloc bordeaux au style des étapes, trois points d'abord.
+  5. Pistes techniques pour le prestataire, repliées.
+- **Texte du constat (toutes les landings `MetierLanding`, hook `useStatsStack`).** Trois causes : l'opacité animée
+  sur des mots en ligne (filets au chevauchement des lettres), un déclencheur mesuré dans le bloc collé (sticky), et
+  pas d'état de départ en CSS. Corrigé : couleur animée, déclencheur sur la section, état de départ `motion-safe`.
+  Sur la page d'analyse, les positions des animations sont recalculées quand le bilan change de hauteur. L'intro de
+  la home, d'« À propos » et des projets n'a pas ce défaut (mots en `inline-block`, état de départ en CSS).
+- **À retenir** (a-reproduire) :
+  - un bilan pour un prospect : une seule note visible, des mots plutôt que des scores, le détail chiffré replié ;
+  - texte qui s'allume au scroll : animer la couleur, jamais l'opacité de mots en ligne ; ne pas déclencher une
+    animation sur un élément sticky ; poser l'état de départ en CSS ; recalculer les déclencheurs (ScrollTrigger)
+    dès qu'un contenu au-dessus change de hauteur.
+- **Reste à faire.** Clément : regarder l'aperçu Vercel de la PR #43 (analyse, lignes dépliées, puis le constat, et
+  le constat d'une autre landing), puis fusionner.
 
 ## Maillage du blog (9 décembre 2026)
 
