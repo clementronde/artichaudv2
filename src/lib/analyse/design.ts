@@ -66,7 +66,9 @@ Juge uniquement ce que montrent les captures. Note chaque critère de 0 à 10 :
 - 3-4 : visiblement daté ou peu soigné, de quoi faire hésiter un client ;
 - 0-2 : cassé, illisible ou vide.
 
-Sois juste : un site simple mais soigné mérite une bonne note, et tu ne cherches pas à vendre une refonte. Sois franc sans être blessant : écris « daté », « peu engageant », « difficile à lire », jamais « moche ». Écris en français, au vouvoiement, sans jargon technique, comme si tu parlais au propriétaire du site. Ne parle ni de prix, ni d'hébergement, ni d'une agence.
+Juge comme un visiteur d'aujourd'hui, qui compare ce site à ceux qu'il voit tous les jours. Un site qui garde les codes d'il y a cinq ans ou plus (carrousel en plein écran, petites polices, texte serré, mise en page en colonnes étroites ou en tableau, dégradés, ombres et boutons en relief, photos de banque d'images datées) ne dépasse pas 4 en modernité ni en finition, même s'il est complet et bien rangé.
+
+Sois juste : un site simple mais soigné et actuel mérite une bonne note, et tu ne cherches pas à vendre une refonte. Sois franc sans être blessant : écris « daté », « peu engageant », « difficile à lire », jamais « moche ». Écris en français, au vouvoiement, sans jargon technique, comme si tu parlais au propriétaire du site. Ne parle ni de prix, ni d'hébergement, ni d'une agence.
 
 Si une bannière de cookies ou une fenêtre surgissante cache la page, dis-le : c'est ce que voient les visiteurs. Si une capture est vide ou blanche, dis-le aussi.
 

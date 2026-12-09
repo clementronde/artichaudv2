@@ -98,9 +98,13 @@ export default function AnalyseLanding({ children }: { children?: React.ReactNod
   const prefill = useMemo(() => {
     if (state.status === 'done') {
       const { report } = state
+      const notes = report.scores
+        .filter((score) => score.score !== null)
+        .map((score) => `${score.label.toLowerCase()} ${score.score}/100`)
+        .join(', ')
       return {
         second: report.url,
-        message: `Bonjour, je viens d’analyser mon site ${report.url} avec votre outil${report.score !== null ? ` (note ${report.score}/100)` : ''}. J’aimerais être rappelé pour en parler.`,
+        message: `Bonjour, je viens d’analyser mon site ${report.url} avec votre outil${notes ? ` (${notes})` : ''}. J’aimerais être rappelé pour en parler.`,
       }
     }
     if (state.status === 'error' && state.error.code === 'SITE_UNREACHABLE') {

@@ -1,7 +1,7 @@
 import type { HtmlSignals } from './html'
 import type { LinkReport } from './links'
 import type { FieldCategory, LabMetric, PageSpeedData } from './pagespeed'
-import type { AnalyseReport, Band, Check, CheckStatus, DesignReview, Metric, OfferChoice, Pillar, PillarId, Recommendation } from './types'
+import type { AnalyseReport, Band, Check, CheckStatus, DesignReview, Metric, OfferChoice, Pillar, PillarId, Recommendation, Score } from './types'
 
 // Calcul du bilan : cinq piliers notés sur 100, une note globale, un verdict et des recommandations reliées aux
 // formules. Règles détaillées dans docs/analyse-site-scores.md : toute modification ici doit y être reportée.
@@ -20,8 +20,10 @@ export type ReportInput = {
   notes: string[]
 }
 
-// Poids des piliers dans la note globale
-const PILLAR_WEIGHTS: Record<PillarId, number> = { design: 25, speed: 20, seo: 20, contact: 20, mobile: 15 }
+// Ordre d'affichage des piliers
+const PILLAR_ORDER: PillarId[] = ['design', 'speed', 'seo', 'contact', 'mobile']
+// Poids des piliers dans la note technique ; le pilier design fait à lui seul la note de design
+const TECH_WEIGHTS: Record<Exclude<PillarId, 'design'>, number> = { speed: 30, seo: 25, contact: 25, mobile: 20 }
 const PILLAR_LABELS: Record<PillarId, string> = {
   design: 'Design et finition',
   speed: 'Rapidité',
@@ -359,19 +361,48 @@ function buildRecommendations(input: ReportInput, checks: WeightedCheck[], speed
   return recos.sort((a, b) => a.priority - b.priority)
 }
 
-function buildVerdict(score: number | null, blocked: boolean, poorDesign: boolean): AnalyseReport['verdict'] {
-  let level: 1 | 2 | 3 | 4 = score === null ? 3 : score >= 80 ? 1 : score >= 60 ? 2 : score >= 40 ? 3 : 4
+const VERDICT_ANSWERS = {
+  1: 'Oui, il fait bien son travail',
+  2: 'En partie : il vous fait perdre des contacts',
+  3: 'Pas assez : il freine votre activité',
+  4: 'Pas vraiment : en l’état, il joue contre vous',
+} as const
+
+// Texte du verdict selon le côté qui pèche : l'apparence, la technique, ou les deux
+const VERDICT_GOOD = 'Il donne envie, il est rapide, lisible sur mobile et invite vos visiteurs à vous contacter. Les points ci-dessous sont des réglages, pas des urgences.'
+const VERDICT_TEXTS = {
+  1: { both: VERDICT_GOOD, design: VERDICT_GOOD, technique: VERDICT_GOOD },
+  2: {
+    both: 'Les bases sont là, mais certains points freinent vos visiteurs ou Google. Commencez par les priorités ci-dessous.',
+    design: 'La technique tient la route, mais l’apparence de votre site ne met pas votre travail en valeur : des visiteurs partent avant de vous contacter.',
+    technique: 'Votre site présente bien, mais des points techniques freinent vos visiteurs ou Google. Commencez par les priorités ci-dessous.',
+  },
+  3: {
+    both: 'Apparence et technique : plusieurs points font partir des visiteurs avant qu’ils vous contactent. Votre site a besoin d’une vraie remise à niveau.',
+    design: 'Son apparence joue contre vous : c’est la première chose que voit un client, et elle peut le faire douter avant même qu’il lise vos textes. Une refonte lui rendrait une image à la hauteur de votre travail.',
+    technique: 'Plusieurs points techniques font partir des visiteurs avant qu’ils vous contactent. Votre site a besoin d’une vraie remise à niveau.',
+  },
+  4: {
+    both: 'Apparence, lenteur, affichage sur mobile ou prise de contact : trop de points bloquent vos visiteurs. Une refonte en réglera la plupart d’un coup.',
+    design: 'Son apparence donne l’image d’un site laissé de côté, et les visiteurs partent avant de lire vos textes, même si la technique suit. Une refonte réglera ce point et les autres d’un coup.',
+    technique: 'Lenteur, affichage sur mobile ou prise de contact : trop de points bloquent vos visiteurs. Une refonte en réglera la plupart d’un coup.',
+  },
+} as const
+
+const levelOf = (score: number): 1 | 2 | 3 | 4 => (score >= 80 ? 1 : score >= 60 ? 2 : score >= 40 ? 3 : 4)
+
+function buildVerdict(design: number | null, technique: number | null, blocked: boolean, poorDesign: boolean): AnalyseReport['verdict'] {
+  // Le verdict suit la plus faible des deux notes : un site rapide mais daté fait fuir autant qu'un beau site trop lent
+  const measured = [design, technique].filter((score): score is number => score !== null)
+  let level: 1 | 2 | 3 | 4 = measured.length ? levelOf(Math.min(...measured)) : 3
   // Un bloquant (Google exclu, pas de HTTPS, pas d'affichage mobile, aucun moyen de contact) interdit le meilleur verdict
   if (blocked && level === 1) level = 2
-  // Un design jugé très daté ou peu soigné fait fuir avant tout le reste : au mieux « Pas assez »
+  // Un design jugé très daté ou peu soigné par l'IA fait fuir avant tout le reste : au mieux « Pas assez »
   if (poorDesign && level < 3) level = 3
-  const verdicts = {
-    1: { answer: 'Oui, il fait bien son travail', text: 'Il est rapide, lisible sur mobile et invite vos visiteurs à vous contacter. Les points ci-dessous sont des réglages, pas des urgences.' },
-    2: { answer: 'En partie : il vous fait perdre des contacts', text: 'Les bases sont là, mais certains points freinent vos visiteurs ou Google. Commencez par les priorités ci-dessous.' },
-    3: { answer: 'Pas assez : il freine votre activité', text: 'Plusieurs points font partir des visiteurs avant qu’ils vous contactent. Votre site a besoin d’une vraie remise à niveau.' },
-    4: { answer: 'Pas vraiment : en l’état, il joue contre vous', text: 'Apparence, lenteur, affichage sur mobile ou prise de contact : trop de points bloquent vos visiteurs. Une refonte en réglera la plupart d’un coup.' },
-  } as const
-  return { level, ...verdicts[level] }
+  // Le côté qui pèche : celui dont la note est la plus basse, s'il a au moins 15 points de retard sur l'autre
+  const weak = design === null || technique === null || Math.abs(design - technique) < 15 ? 'both'
+    : design < technique ? 'design' : 'technique'
+  return { level, answer: VERDICT_ANSWERS[level], text: VERDICT_TEXTS[level][poorDesign && weak === 'technique' ? 'both' : weak] }
 }
 
 export function buildReport(input: ReportInput): AnalyseReport {
@@ -391,19 +422,23 @@ export function buildReport(input: ReportInput): AnalyseReport {
     contact: pillarScore(byPillar('contact'), null, 0),
     mobile: pillarScore(byPillar('mobile'), psi?.scores.accessibility ?? null, LIGHTHOUSE_SHARE.mobile ?? 0),
   }
-  const pillars: Pillar[] = (Object.keys(PILLAR_WEIGHTS) as PillarId[]).map((id) => ({
+  const pillars: Pillar[] = PILLAR_ORDER.map((id) => ({
     id, label: PILLAR_LABELS[id], score: scores[id], band: bandOf(scores[id]),
   }))
 
-  // Note globale : moyenne pondérée des piliers mesurés
-  const measured = pillars.filter((pillar) => pillar.score !== null)
-  const weight = measured.reduce((sum, pillar) => sum + PILLAR_WEIGHTS[pillar.id], 0)
-  const score = weight ? Math.round(measured.reduce((sum, pillar) => sum + (pillar.score as number) * PILLAR_WEIGHTS[pillar.id], 0) / weight) : null
+  // Note technique : moyenne pondérée des piliers techniques mesurés (poids renormalisés s'il en manque)
+  const techPillars = (Object.keys(TECH_WEIGHTS) as (keyof typeof TECH_WEIGHTS)[]).filter((id) => scores[id] !== null)
+  const techWeight = techPillars.reduce((sum, id) => sum + TECH_WEIGHTS[id], 0)
+  const techScore = techWeight ? Math.round(techPillars.reduce((sum, id) => sum + (scores[id] as number) * TECH_WEIGHTS[id], 0) / techWeight) : null
+  const reportScores: Score[] = [
+    { id: 'design', label: 'Design', hint: 'Ce que voit un visiteur : apparence, finition, liens', score: designScore, band: bandOf(designScore) },
+    { id: 'technique', label: 'Technique', hint: 'Ce que mesure Google : rapidité, référencement, mobile, contact', score: techScore, band: bandOf(techScore) },
+  ]
 
   const status = (id: string) => checks.find((check) => check.id === id)?.status
   const blocked = status('indexable') === 'ko' || status('https') === 'ko' || status('viewport') === 'ko'
     || (scores.contact !== null && scores.contact < 40)
-  const verdict = buildVerdict(score, blocked, input.design !== null && input.design.score < 40)
+  const verdict = buildVerdict(designScore, techScore, blocked, input.design !== null && input.design.score < 40)
   const recommendations = buildRecommendations(input, checks, scores.speed)
 
   // Formule conseillée : le suivi mensuel quand le site tient la route, la refonte sinon
@@ -442,8 +477,7 @@ export function buildReport(input: ReportInput): AnalyseReport {
     url: input.url,
     host,
     analysedAt: new Date().toISOString(),
-    score,
-    band: bandOf(score),
+    scores: reportScores,
     verdict,
     offerId,
     pillars,

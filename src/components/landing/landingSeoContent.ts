@@ -254,8 +254,9 @@ export const analyseSeo: LandingSeoBlock[] = [
     label: "La note",
     title: "Comment lire votre bilan",
     paragraphs: [
-      "Votre site reçoit une note sur 100, et chacune des cinq questions un statut : bon, à améliorer ou faible. Les paliers sont ceux de Lighthouse, l'outil de Google : de 90 à 100 c'est bon, de 50 à 89 c'est à améliorer, sous 50 c'est faible.",
-      "La note globale combine les cinq : le design et la finition comptent pour 25 %, la rapidité, la visibilité sur Google et la prise de contact pour 20 % chacune, le confort sur mobile pour 15 %. Un point bloquant (page exclue de Google, site sans HTTPS, page non adaptée aux téléphones, aucun moyen de vous contacter, design jugé très daté) empêche le meilleur verdict, même avec une bonne note.",
+      "Votre site reçoit deux notes sur 100. La note de design dit ce que voit un visiteur en arrivant : l'avis de l'IA, complété par la finition (site tenu à jour, liens, mentions légales, images). La note technique dit ce que mesure Google : la rapidité compte pour 30 %, la visibilité sur Google et la prise de contact pour 25 % chacune, le confort sur mobile pour 20 %.",
+      "Les deux notes ne se compensent pas : le verdict suit la plus faible. Un site rapide mais daté fait fuir autant qu'un beau site trop lent. Un point bloquant (page exclue de Google, site sans HTTPS, page non adaptée aux téléphones, aucun moyen de vous contacter, design jugé très daté) empêche aussi le meilleur verdict.",
+      "Chacune des cinq questions reçoit un statut : bon, à améliorer ou faible. Les paliers sont ceux de Lighthouse, l'outil de Google : de 90 à 100 c'est bon, de 50 à 89 c'est à améliorer, sous 50 c'est faible.",
       "Les recommandations sont classées par priorité, et chacune indique la formule qui la règle.",
     ],
   },

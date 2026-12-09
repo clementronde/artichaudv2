@@ -11,6 +11,9 @@ export type Check = { id: string; pillar: PillarId; label: string; status: Check
 export type Pillar = { id: PillarId; label: string; score: number | null; band: Band | null }
 export type Recommendation = { id: string; priority: 1 | 2 | 3; title: string; text: string; offerId: OfferChoice }
 export type Metric = { id: string; label: string; value: string; band: Band | null }
+// Deux notes séparées : ce que voit le visiteur (design) et ce que mesure Google (technique)
+export type ScoreId = 'design' | 'technique'
+export type Score = { id: ScoreId; label: string; hint: string; score: number | null; band: Band | null }
 
 // Avis de Claude sur le premier écran (mobile et ordinateur), notes de 0 à 10 par critère, note sur 100
 export type DesignReview = {
@@ -26,8 +29,8 @@ export type AnalyseReport = {
   url: string
   host: string
   analysedAt: string
-  score: number | null
-  band: Band | null
+  // Note de design et note technique, sur 100 ; le verdict suit la plus faible
+  scores: Score[]
   verdict: { level: 1 | 2 | 3 | 4; answer: string; text: string }
   offerId: OfferChoice
   pillars: Pillar[]
