@@ -144,6 +144,10 @@ Règles :
   page, liste générique) ne compte pas : il faut des liens dans le texte.
 - **Vérifier** : après le build, lire le HTML généré de chaque article et lister la destination du bandeau et les
   liens du bloc. On repère tout de suite un sujet mal rattaché.
+- **Encadré de l'offre** : un composant (`<OffreArtichaud />`) que l'article place, et dont le contenu vient du même
+  fichier, selon le sujet (formule, prix fixe, délai, bouton vers la landing, lien secondaire vers l'appel). Il
+  remplace l'encadré de contact générique : un seul encadré par article, sinon on empile les appels. Ne mettre un prix
+  que s'il est le même partout sur le site.
 - **Sens retour** : sur chaque landing, un bloc « Nos guides » de 3 articles (le pilier, puis ceux qui lèvent
   l'objection prix ou délai), placé après la FAQ et avant le formulaire. Les libellés viennent du même fichier que le
   maillage du blog, pour ne pas les écrire deux fois. Le visiteur qui part lire un guide revient par le bandeau de fin.

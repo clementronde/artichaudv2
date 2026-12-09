@@ -471,8 +471,14 @@ Sens retour codé le 09/12, poussé sur `main` (commit `17dd792`) : bloc « Nos 
 après la FAQ et avant le formulaire, 3 articles chacune (pilier + prix ou délai). Aucune landing ne renvoyait au
 blog avant.
 
+Encadré Artichaud codé le 09/12 (build validé, non commité à cette date) : composant `<OffreArtichaud />`, contenu par
+sujet dans `blogLinks.ts` (formule, prix fixe, 7 jours ouvrés, bouton vers la landing, lien « réserver un appel »). Il
+remplace l'encadré de contact générique vers `/contact` : un seul encadré par article. En tête pour l'article prix et
+les guides artisan et restaurant ; ailleurs, à la place de l'ancien encadré. Branding sans prix : la page service
+annonce un logo dès 1 500 € et une identité complète dès 3 500 €, les landings une identité graphique à 1 000 €.
+**À trancher par Clément.**
+
 Reste :
-- encadré Artichaud placé selon le type d'article ;
 - question « Comment nous avez-vous connus ? » dans les formulaires.
 
 ## Prochain relevé
