@@ -279,7 +279,7 @@ function PillarRow({ pillar, checks, report }: { pillar: Pillar; checks: Check[]
     return <div className="flex items-start gap-6 border-b border-[#30041b]/20 py-6 pr-[38px]">{head}</div>
   }
   return (
-    <details className="group/row border-b border-[#30041b]/20 py-6 [&_summary::-webkit-details-marker]:hidden">
+    <details data-fold className="group/row border-b border-[#30041b]/20 py-6 [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex cursor-pointer list-none items-start gap-6">
         {head}
         <Plus group="row" />
@@ -337,7 +337,7 @@ function DesignSection({ design }: { design: DesignReview }) {
           </div>
         )}
         {design.criteria.length > 0 && (
-          <details className="group/more border-y border-[#30041b]/20 py-5 [&_summary::-webkit-details-marker]:hidden">
+          <details data-fold className="group/more border-y border-[#30041b]/20 py-5 [&_summary::-webkit-details-marker]:hidden">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] md:text-[22px]">
               Le détail, critère par critère
               <Plus group="more" />
@@ -509,7 +509,7 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
 
       <div className="flex flex-col gap-6">
         {report.technical.length > 0 && (
-          <details className="group/more border-y border-[#30041b]/20 py-6 [&_summary::-webkit-details-marker]:hidden">
+          <details data-fold className="group/more border-y border-[#30041b]/20 py-6 [&_summary::-webkit-details-marker]:hidden">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] md:text-[22px]">
               Pistes techniques de Google, pour votre prestataire
               <Plus group="more" />
