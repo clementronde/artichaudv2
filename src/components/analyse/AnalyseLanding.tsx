@@ -65,11 +65,23 @@ export default function AnalyseLanding({ children }: { children?: React.ReactNod
     if (loading && resultRef.current) scrollTo(resultRef.current, RESULT_OFFSET)
   }, [loading, scrollTo])
 
-  // La page change de hauteur : les animations au scroll de la suite de la page recalculent leurs positions
+  // Le bilan change de hauteur (chargement, résultat, détails dépliés) : les animations au scroll de la suite de la page
+  // recalculent leurs positions, sinon le constat et les cartes s'animent au mauvais moment
+  const shown = state.status !== 'idle'
   useEffect(() => {
-    const frame = requestAnimationFrame(() => ScrollTrigger.refresh())
-    return () => cancelAnimationFrame(frame)
-  }, [state.status])
+    const element = resultRef.current
+    if (!shown || !element) return
+    let timer: number | undefined
+    const observer = new ResizeObserver(() => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => ScrollTrigger.refresh(), 150)
+    })
+    observer.observe(element)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(timer)
+    }
+  }, [shown])
 
   const chooseOffer = (id: OfferChoice) => {
     setFormuleId(id)
