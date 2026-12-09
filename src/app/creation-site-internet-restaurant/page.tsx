@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import MetierLanding from "@/components/landing/MetierLanding";
+import LandingSeo from "@/components/landing/LandingSeo";
+import { restaurantSeo } from "@/components/landing/landingSeoContent";
 import { restaurant } from "@/components/landing/metiers";
 import BreadcrumbsJsonLd from "@/components/seo/BreadcrumbsJsonLd";
 import { OG_IMAGE_URL, SITE_NAME, SITE_URL, pageTitle } from "@/lib/seo";
@@ -35,7 +37,9 @@ export default function RestaurantPage() {
           { name: "Création de site internet pour restaurant", url },
         ]}
       />
-      <MetierLanding content={restaurant} />
+      <MetierLanding content={restaurant}>
+        <LandingSeo blocks={restaurantSeo} />
+      </MetierLanding>
     </div>
   );
 }

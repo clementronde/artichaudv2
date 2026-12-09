@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import MetierLanding from "@/components/landing/MetierLanding";
+import LandingSeo from "@/components/landing/LandingSeo";
+import { expressSeo } from "@/components/landing/landingSeoContent";
 import { express } from "@/components/landing/metiers";
 import BreadcrumbsJsonLd from "@/components/seo/BreadcrumbsJsonLd";
 import { OG_IMAGE_URL, SITE_NAME, SITE_URL, pageTitle } from "@/lib/seo";
@@ -35,7 +37,9 @@ export default function SiteSeptJoursPage() {
           { name: "Site internet en 7 jours", url },
         ]}
       />
-      <MetierLanding content={express} />
+      <MetierLanding content={express}>
+        <LandingSeo blocks={expressSeo} />
+      </MetierLanding>
     </div>
   );
 }

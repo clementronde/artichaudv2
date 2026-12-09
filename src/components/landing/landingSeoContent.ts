@@ -1,4 +1,5 @@
 import type { LandingSeoBlock } from "./LandingSeo";
+import { landingGuides } from "@/lib/blogLinks";
 
 // Textes des blocs propres aux landings, rendus par LandingSeo sous les avis.
 // Le studio est à La Baule-Escoublac et travaille à distance : aucune adresse sur place à Boulogne ou à Paris.
@@ -78,6 +79,7 @@ export const boulogneSeo: LandingSeoBlock[] = [
       faqAbonnement,
     ],
   },
+  landingGuides("/creation-site-internet-boulogne-billancourt"),
 ];
 
 export const parisSeo: LandingSeoBlock[] = [
@@ -130,6 +132,7 @@ export const parisSeo: LandingSeoBlock[] = [
       faqAbonnement,
     ],
   },
+  landingGuides("/creation-site-internet-paris"),
 ];
 
 export const refonteSeo: LandingSeoBlock[] = [
@@ -213,6 +216,7 @@ export const refonteSeo: LandingSeoBlock[] = [
       },
     ],
   },
+  landingGuides("/refonte-site-internet"),
 ];
 
 // Landing de l'outil d'analyse (/analyse-site-internet-gratuite) : ce qui est mesuré, comment lire la note, les limites.
@@ -301,3 +305,8 @@ export const analyseSeo: LandingSeoBlock[] = [
     ],
   },
 ];
+
+// Landings sans autre bloc : seulement les guides
+export const artisanSeo: LandingSeoBlock[] = [landingGuides("/creation-site-internet-artisan")];
+export const restaurantSeo: LandingSeoBlock[] = [landingGuides("/creation-site-internet-restaurant")];
+export const expressSeo: LandingSeoBlock[] = [landingGuides("/creation-site-internet-7-jours")];

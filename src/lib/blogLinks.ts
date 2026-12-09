@@ -251,3 +251,37 @@ export function getBlogLinks(slug: string) {
     ],
   };
 }
+
+// Sens retour : chaque landing renvoie à son guide pilier et aux articles qui lèvent les objections (prix, délai).
+// Rendu par le bloc « links » de LandingSeo.
+const guidesByLanding: Record<string, { title: string; slugs: string[] }> = {
+  '/creation-site-internet-artisan': {
+    title: 'Tout savoir sur le site d’un artisan',
+    slugs: ['site-internet-artisan-guide-complet', 'prix-site-vitrine-iledefrance-2025', 'cahier-des-charges-site-internet'],
+  },
+  '/creation-site-internet-restaurant': {
+    title: 'Tout savoir sur le site d’un restaurant',
+    slugs: ['site-internet-restaurant-guide', 'prix-site-vitrine-iledefrance-2025', 'delai-creation-site-internet'],
+  },
+  '/creation-site-internet-7-jours': {
+    title: 'Préparer votre projet de site',
+    slugs: ['creer-site-internet-entreprise', 'delai-creation-site-internet', 'prix-site-vitrine-iledefrance-2025'],
+  },
+  '/refonte-site-internet': {
+    title: 'Préparer votre refonte',
+    slugs: ['refonte-site-internet-quand-et-comment', 'erreurs-site-vitrine-professionnel', 'impact-ui-confiance'],
+  },
+  '/creation-site-internet-boulogne-billancourt': {
+    title: 'Préparer votre projet de site',
+    slugs: ['agence-web-boulogne-billancourt-comment-choisir', 'creer-site-internet-entreprise', 'prix-site-vitrine-iledefrance-2025'],
+  },
+  '/creation-site-internet-paris': {
+    title: 'Préparer votre projet de site',
+    slugs: ['creation-site-internet-paris-erreur', 'prix-site-vitrine-iledefrance-2025', 'creer-site-internet-entreprise'],
+  },
+};
+
+export function landingGuides(path: string) {
+  const { title, slugs } = guidesByLanding[path];
+  return { type: 'links' as const, label: 'Nos guides', title, items: slugs.map(articleLink) };
+}

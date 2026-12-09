@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import MetierLanding from "@/components/landing/MetierLanding";
+import LandingSeo from "@/components/landing/LandingSeo";
+import { artisanSeo } from "@/components/landing/landingSeoContent";
 import { artisan } from "@/components/landing/metiers";
 import BreadcrumbsJsonLd from "@/components/seo/BreadcrumbsJsonLd";
 import { OG_IMAGE_URL, SITE_NAME, SITE_URL, pageTitle } from "@/lib/seo";
@@ -35,7 +37,9 @@ export default function ArtisanPage() {
           { name: "Création de site internet pour artisan", url },
         ]}
       />
-      <MetierLanding content={artisan} />
+      <MetierLanding content={artisan}>
+        <LandingSeo blocks={artisanSeo} />
+      </MetierLanding>
     </div>
   );
 }
