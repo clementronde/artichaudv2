@@ -153,7 +153,7 @@ function ErrorPanel({ url, error, onCallback, onEditUrl }: { url: string; error:
 // --- BILAN ---
 // Même langage que les sections de MetierLanding : titre à gauche sur quatre colonnes, contenu à droite,
 // lignes dépliables comme la FAQ, cartes grises, bloc bordeaux pour les priorités.
-// Un seul chiffre visible d'emblée, la note globale : le détail des mesures se déplie à la demande.
+// Deux chiffres visibles d'emblée, la note de design et la note technique : le détail des mesures se déplie à la demande.
 
 const DM = 'font-[family-name:var(--font-dm-sans)]'
 
@@ -431,11 +431,10 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
   const formuleOf = (id: OfferChoice) => formules.find((f) => f.offerId === id)
   const advised = formuleOf(report.offerId)
   const date = new Date(report.analysedAt).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
-  const scoreColor = report.band ? BAND_COLOR[report.band] : undefined
 
   return (
     <div className="flex flex-col gap-20 md:gap-[110px]">
-      {/* VERDICT : la réponse, la note, les captures */}
+      {/* VERDICT : les deux notes, la réponse, les captures */}
       <div className="flex flex-col gap-[5px]">
         <div className="grid grid-cols-1 gap-12 bg-[#f2f2f2] px-[22px] py-[32px] md:grid-cols-12 md:gap-5 md:px-[38px] md:py-[56px]">
           <div className="flex flex-col gap-10 md:col-span-6">
@@ -443,16 +442,23 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
               <p className="text-[16px]">Le bilan de {report.host}</p>
               <p className={`${DM} text-[14px] text-[#30041b]/60`}>Analysé le {date}{report.cms ? ` · Site fait avec ${report.cms}` : ''}</p>
             </div>
-            <div className="flex flex-wrap items-end gap-x-6 gap-y-3" role="img" aria-label={report.score === null ? 'Note non calculée' : `Note globale : ${report.score} sur 100`}>
-              <p aria-hidden className="flex items-baseline gap-2 leading-[0.85]">
-                <span className="text-[88px] md:text-[120px]" style={{ color: scoreColor }}>{report.score ?? '–'}</span>
-                <span className="text-[20px] text-[#30041b]/50 md:text-[24px]">/ 100</span>
-              </p>
-              <div aria-hidden className="flex flex-col gap-1 pb-2">
-                <span className="text-[14px] text-[#30041b]/60">Note globale</span>
-                <BandChip band={report.band} />
-              </div>
-            </div>
+            <ul className="grid grid-cols-2 gap-[5px]">
+              {report.scores.map((score) => (
+                <li
+                  key={score.id}
+                  className="flex flex-col gap-3 bg-white px-[18px] py-[20px] md:px-[26px] md:py-[24px]"
+                  aria-label={score.score === null ? `${score.label} : non noté` : `${score.label} : ${score.score} sur 100`}
+                >
+                  <p aria-hidden className="text-[18px] font-medium md:text-[22px]">{score.label}</p>
+                  <p aria-hidden className="flex items-baseline gap-1 leading-[0.9]">
+                    <span className="text-[56px] md:text-[80px]" style={{ color: score.band ? BAND_COLOR[score.band] : undefined }}>{score.score ?? '–'}</span>
+                    <span className="text-[16px] text-[#30041b]/50 md:text-[20px]">/ 100</span>
+                  </p>
+                  <BandChip band={score.band} />
+                  <p className={`${DM} text-[13px] leading-[1.4] text-[#30041b]/60 md:text-[14px]`}>{score.hint}</p>
+                </li>
+              ))}
+            </ul>
             <div className="flex flex-col gap-4">
               <h2 className="text-[30px] leading-[1.2] md:text-[45px]">{report.verdict.answer}</h2>
               <p className="max-w-[600px] text-[18px] leading-[1.4] md:text-[22px]">{report.verdict.text}</p>
