@@ -80,7 +80,6 @@ const BlogCard = ({ post, index, isDragging, pixelWidth }: BlogCardProps) => {
         draggable={false}
       >
         <div
-          data-hide-custom-cursor
           className={`w-full ${currentHeight} mb-6 overflow-hidden bg-gray-100 relative
                         rounded-none transition-all duration-500 ease-out 
                         group-hover:rounded-[250px]`}
@@ -206,7 +205,7 @@ export default function BlogSection({ posts }: { posts: any[] }) {
 
       {/* ZONE SLIDER */}
       <div className="w-full px-6 md:px-[40px] mb-6 md:mb-0">
-        <div ref={containerRef} data-hide-custom-cursor className="relative w-full !cursor-none">
+        <div ref={containerRef} className="relative w-full !cursor-none">
           <DragCursor containerRef={containerRef} />
 
           <motion.div 

@@ -11,7 +11,6 @@ import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import ConsentScripts from "@/components/consent/ConsentScripts";
 import CookieBanner from "@/components/consent/CookieBanner";
 import ContactClickTracker from "@/components/ContactClickTracker";
-import CustomCursor from "@/components/CustomCursor";
 import JsonLd from "@/components/seo/JsonLD";
 import { LocaleProvider } from "@/context/LocaleContext";
 import type { Locale } from "@/lib/i18n/translations";
@@ -93,7 +92,6 @@ export default async function RootLayout({
         </Script>
         <LocaleProvider locale={locale}>
           <ConsentProvider>
-          <CustomCursor />
           <JsonLd />
           <ScrollToTop />
           <Navbar2 />

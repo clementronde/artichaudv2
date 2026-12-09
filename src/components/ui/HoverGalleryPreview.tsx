@@ -7,7 +7,7 @@ import { useGSAP } from '@gsap/react'
 // Aperçu au survol, retiré du bloc Highlight et mis de côté pour plus tard.
 // Une carte suit la souris dans le conteneur et fait défiler la galerie du projet.
 // Utilisation : placer <HoverGalleryPreview containerRef={ref} gallery={[...]} alt="..." />
-// dans un conteneur `relative overflow-hidden` (ajouter data-hide-custom-cursor sur le conteneur)
+// dans un conteneur `relative overflow-hidden`
 
 // Dimensions exactes de la carte flottante
 const CARD_WIDTH = 280
