@@ -467,7 +467,7 @@ Maillage codé (section 9 de la stratégie), build validé, poussé sur `main` l
   - « Rebranding » ← design et confiance, nom de domaine.
 - Simulateur lié depuis l'article prix ; outil d'analyse depuis l'article « 10 erreurs ».
 
-Sens retour codé le 09/12 (build validé, non commité à cette date) : bloc « Nos guides » sur les 6 landings,
+Sens retour codé le 09/12, poussé sur `main` (commit `17dd792`) : bloc « Nos guides » sur les 6 landings,
 après la FAQ et avant le formulaire, 3 articles chacune (pilier + prix ou délai). Aucune landing ne renvoyait au
 blog avant.
 
