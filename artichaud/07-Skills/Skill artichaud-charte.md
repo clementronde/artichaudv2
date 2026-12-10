@@ -12,7 +12,10 @@ ne fait pas les mockups (enseigne, mug, sac, goodies, print) : ces diapos resten
 [[Charte graphique — méthode]].
 
 - Fichier du skill : `.claude/skills/artichaud-charte/SKILL.md` (branche du vault `claude/serene-hopper-oo0762` du
-  dépôt `artichaudv2`, copie sur la branche de travail du site)
+  dépôt `artichaudv2`, copie sur la branche de travail du site). Depuis le 2026-12-10, il est aussi copié dans
+  `.claude/skills/` du dépôt du site (`artichaudv2`, à côté de `artichaud-maquette`), pour que la commande soit
+  proposée dans les sessions ouvertes sur le site. Les deux copies doivent rester identiques : après chaque
+  modification du skill, recopier le dossier.
 - À côté : `figma-snippets.md` (scripts Figma de remplacement des couleurs, polices, logos, et contrôle final),
   `scripts/planches.py` (planches de captures pour comparer au modèle)
 - Savoir-faire : [[Compétences — charte graphique]]

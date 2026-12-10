@@ -74,7 +74,7 @@ Pour chaque problème rencontré, la solution retenue. Détail du projet : [[Dra
 
 - **Skill introuvable.**
   - Problème : `artichaud-charte` n'existe que sur la branche du vault (`claude/serene-hopper-oo0762`, worktree `artichaudv2-vault`) et en copie sur `claude/zealous-bell-6oha5v`. Une session ouverte sur `main` du dépôt ne le voit pas dans ses commandes.
-  - Solution : ouvrir la session sur le worktree du vault, ou lire `artichaudv2-vault/.claude/skills/artichaud-charte/SKILL.md` et le suivre à la main. Avec `git show` dans Git Bash, préfixer avec `MSYS_NO_PATHCONV=1`, sinon le chemin est altéré.
+  - Solution : le dossier du skill a été copié dans `.claude/skills/` du dépôt du site (2026-12-10). Il faut recopier ce dossier à chaque modification du skill. Sans cette copie, il faut ouvrir la session sur le worktree du vault. Avec `git show` dans Git Bash, préfixer avec `MSYS_NO_PATHCONV=1`, sinon le chemin est altéré.
 - **Police installée en local, invisible aux scripts.**
   - Problème : Bomstad Display n'apparaît pas dans `listAvailableFontsAsync`.
   - Solution :
@@ -114,5 +114,14 @@ Pour chaque problème rencontré, la solution retenue. Détail du projet : [[Dra
 - **Anneau du ratio.**
   - Problème : les arcs doivent suivre les valeurs saisies par le client.
   - Solution : arcs de `startingAngle = −π/2`, dans le sens horaire, chaque part valant `2π × pct / 100`. Garder les valeurs du client plutôt qu'une proposition, et mettre à jour la phrase de description. Un segment de la couleur du fond reste lisible grâce à son contour.
+- **Bandes derrière les exemples de texte** (diapos 28, 30, 32).
+  - Problème : ce sont des repères de lignes du modèle (rectangles Cool White à 5 %), une bande par ligne du texte d'exemple. Après le changement de texte, elles ne tombaient plus sous les lignes, et il y en avait trop. Le client les a prises pour un défaut.
+  - Solution :
+    - nombre de lignes = hauteur du texte ÷ interligne en px ;
+    - une bande par ligne, haute de 65 % de l'interligne, centrée sur la ligne, aussi large que le texte, placée derrière lui (`insertChild(0, …)`, puis `layoutPositioning = 'ABSOLUTE'` dans un cadre en mise en page automatique) ;
+    - supprimer les bandes en trop.
+- **Pastille bleue illisible** (diapo 28).
+  - Problème : le texte était en Charcoal sur l'Ocean Blue.
+  - Solution : écrire les textes posés sur l'accent en Cool White, comme sur les diapos 30 et 32.
 
 Liens : [[Charte graphique — méthode]] · [[Skill artichaud-charte]]
