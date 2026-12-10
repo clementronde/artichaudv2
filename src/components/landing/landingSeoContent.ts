@@ -226,6 +226,7 @@ export const analyseSeo: LandingSeoBlock[] = [
     type: "cards",
     label: "Ce que l'analyse mesure",
     title: "Cinq questions sur votre site",
+    cta: { label: "Analyser mon site", href: "#analyser", variant: "pink", text: "Gratuit et sans inscription." },
     items: [
       {
         title: "Donne-t-il envie ?",
@@ -264,6 +265,7 @@ export const analyseSeo: LandingSeoBlock[] = [
     type: "text",
     label: "Les limites",
     title: "Ce que l'outil ne fait pas",
+    cta: { label: "Appel découverte gratuit", href: "#commander", text: "Un regard sur l'ensemble de votre site : 30 minutes avec nous, gratuitement." },
     paragraphs: [
       "L'avis sur le design est celui d'une IA, à partir du premier écran : un regard extérieur et argumenté, pas un verdict définitif. On le reprend volontiers avec vous, de vive voix.",
       "Il vérifie un échantillon des liens de la page (25 vers votre site, 10 vers d'autres sites), pas l'ensemble de votre site.",
@@ -274,6 +276,7 @@ export const analyseSeo: LandingSeoBlock[] = [
     type: "faq",
     label: "Questions fréquentes",
     title: "L'analyse en questions",
+    cta: { label: "Poser ma question", href: "#commander", text: "Une autre question ? Posez-la-nous, on vous rappelle." },
     items: [
       {
         q: "L'analyse est-elle vraiment gratuite ?",
