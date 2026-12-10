@@ -51,7 +51,7 @@ S'ouvre tel quel dans [Obsidian](https://obsidian.md) (« Ouvrir un dossier comm
 | Créer la charte graphique complète d'un client à partir de ses 3 logos (commande `/artichaud-charte`) | [[Skill artichaud-charte]] |
 | Savoir ce que contient une charte et ce qu'on remplace | [[Charte graphique — méthode]], [[Modèle de charte — KillCal]] |
 | Savoir ce qu'on a appris en charte graphique | [[Compétences — charte graphique]] |
-| Voir une charte faite avec le modèle | [[Chez Sophie — charte graphique]] |
+| Voir une charte faite avec le modèle | [[Chez Sophie — charte graphique]], [[Drax — charte graphique]] |
 
 ## Arborescence
 

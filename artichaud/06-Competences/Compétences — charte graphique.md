@@ -1,6 +1,6 @@
 ---
 tags: [competences, direction-artistique, charte-graphique, figma]
-maj: 2026-12-08
+maj: 2026-12-10
 ---
 
 # Compétences — charte graphique
@@ -67,5 +67,52 @@ Problème rencontré → solution. Détail du projet : [[Chez Sophie — charte 
   « Titre · <police> <graisse> » et les passer tous d'un coup quand la police arrive.
 - **Diapo cachée dans le modèle** (61, `visible = false`) : invisible sur la capture de page. → Le contrôle liste
   les diapos cachées.
+
+## Leçons de la deuxième charte (Drax, 2026-12-10)
+
+Pour chaque problème rencontré, la solution retenue. Détail du projet : [[Drax — charte graphique]].
+
+- **Skill introuvable.**
+  - Problème : `artichaud-charte` n'existe que sur la branche du vault (`claude/serene-hopper-oo0762`, worktree `artichaudv2-vault`) et en copie sur `claude/zealous-bell-6oha5v`. Une session ouverte sur `main` du dépôt ne le voit pas dans ses commandes.
+  - Solution : ouvrir la session sur le worktree du vault, ou lire `artichaudv2-vault/.claude/skills/artichaud-charte/SKILL.md` et le suivre à la main. Avec `git show` dans Git Bash, préfixer avec `MSYS_NO_PATHCONV=1`, sinon le chemin est altéré.
+- **Police installée en local, invisible aux scripts.**
+  - Problème : Bomstad Display n'apparaît pas dans `listAvailableFontsAsync`.
+  - Solution :
+    1. choisir une police d'attente de même largeur, en mesurant un titre de la maquette (Syne, ratio ≈ 1,00) ;
+    2. créer des variables STRING « Polices/Titres », « Polices/Titres graisse », etc. ;
+    3. relier `fontFamily` et `fontStyle` de chaque texte à ces variables.
+
+    Le client passe ensuite tout en vraie police en changeant deux valeurs dans Figma desktop.
+- **Police plus large que celle du modèle.**
+  - Problème :
+    - les spécimens à 200 px sortent de la diapo (27, 29, 31) ;
+    - un titre en largeur automatique est tronqué (29) ;
+    - les numéros « ( 0X ) » chevauchent la fin du titre (26, 44, 56) ;
+    - « Couleurs » dépasse à droite (21).
+  - Solution :
+    - spécimens en `textAutoResize = 'HEIGHT'` et largeur `FILL` ;
+    - bloc entre y = 124 et y = 1029 (espacement 157) ;
+    - numéro à 19 px du bout du titre, comme dans l'intercalaire 2 ;
+    - titre aligné à droite sur son numéro.
+
+    Après le passage d'une police à une autre, comparer toujours chaque largeur de texte avec celle de son cadre.
+- **Cadre en hauteur ajustée qui rétrécit autour de son centre.**
+  - Problème : en réduisant `itemSpacing`, le bloc a bougé (y = 124 → 274).
+  - Solution : changer l'espacement **d'abord**, la position **ensuite**.
+- **Texte de la couleur de son panneau.**
+  - Problème : le remappage Blanc → Cool White a rendu invisible la description de la diapo 31 (Cool White sur un panneau Cool White).
+  - Solution : après le remappage, contrôler le contraste de chaque texte avec le fond qu'il recouvre.
+- **Chapitres retirés par le client.**
+  - Problème : les diapos ont été supprimées, mais le sommaire les cite encore.
+  - Solution : retirer les entrées du composant et de toutes ses variantes et instances, puis renuméroter les chapitres et les en-têtes « ( 0X ) ».
+- **Logo avec une mention en petites lettres** (« INFORMATIQUE »).
+  - Problème : aux tailles minimum du modèle, la mention devient illisible.
+  - Solution : calculer la taille minimum sur la mention (complet 150 px, moyen 120 px).
+- **Zone de sécurité.**
+  - Problème : un pourcentage de la hauteur du logo ne correspond à rien dans le dessin.
+  - Solution : partir d'un élément du logo (ici x = 2 épaisseurs de crochet). C'est plus parlant.
+- **Anneau du ratio.**
+  - Problème : les arcs doivent suivre les valeurs saisies par le client.
+  - Solution : arcs de `startingAngle = −π/2`, dans le sens horaire, chaque part valant `2π × pct / 100`. Garder les valeurs du client plutôt qu'une proposition, et mettre à jour la phrase de description. Un segment de la couleur du fond reste lisible grâce à son contour.
 
 Liens : [[Charte graphique — méthode]] · [[Skill artichaud-charte]]
