@@ -502,6 +502,36 @@ annonce un logo dès 1 500 € et une identité complète dès 3 500 €, les la
 Reste :
 - question « Comment nous avez-vous connus ? » dans les formulaires.
 
+## Audit complet avec le skill seo-audit (12 décembre 2026)
+
+Rapport, tableur, document et prompt de correction dans `artichaud-studio.fr-audit/seo-audit-artichaud-studio.fr/`
+du dépôt du site (fichiers non commités). Notes : **santé SEO 89** (Bon), **préparation aux IA 80** (Bon).
+Données : exploration de 92 adresses, 81 inspections d'URL Search Console, performances sur 28 jours et 6 mois,
+10 robots testés sur 4 pages, 2 recherches web sur la marque.
+
+Constats, dans l'ordre des tâches :
+- **J01, adresse** : les mentions légales donnent La Baule-Escoublac, mais le lien Google Maps du `sameAs`
+  (coordonnées 48.837, 2.243), PagesJaunes, Mappy et Sortlist placent le studio à Boulogne-Billancourt.
+  PagesJaunes indique artichaud-studio.com. Homonyme : Artichaut Studio, architecture d'intérieur à Arcueil.
+- **J02, indexation** : 12 pages du plan du site absentes de Google. 5 articles en ligne depuis 8 à 12 mois
+  (refonte-quand-et-comment, erreurs-site-vitrine, impact-ui-confiance, guide-rebranding, vitrine-ou-ecommerce),
+  `/simulateur`, `/contact`, `/faq` et 4 projets (`chez-sophie`, `fuego`, `comon`, `multiface`). 67 sur 79 indexées.
+- **J03** : `/refonte-site-internet` reçoit 10 liens internes contre 92 pour les autres offres. Elle manque au
+  pied de page (`Footer.tsx`, liste des offres). Elle est en position 42,5 sur 164 impressions en 28 jours.
+- **J04** : pages orphelines `/faq` (inconnue de Google), `/artichaud-studio-orthographe`, `/works/cherico`.
+- **J05** : présence tierce limitée à 4 annuaires (Sortlist, La Fabrique du Net, PagesJaunes, Mappy) et 2 avis.
+- **J06** : l'ancien sitemap en www est encore déclaré dans Search Console (lu le 3 juin), à supprimer à la main.
+
+Ce qui va bien :
+- les 10 robots (Google, Bing, OpenAI, Anthropic, Perplexity, Apple) reçoivent les pages en entier ;
+- 0 lien cassé, 0 redirection interne ;
+- serveur à 293 ms en médiane ;
+- pages de villes à 54 % de texte commun, toutes indexées.
+
+Non vérifié : vitesse réelle des visiteurs (quota PageSpeed sans clé épuisé), rendu navigateur, Bing, trafic venu
+des IA. Écart de prix à trancher : `/tarifs` annonce « à partir de 1 000 € », les offres en 7 jours 1 500 €.
+`/offre/presence-en-ligne` est en noindex volontaire (page publicitaire).
+
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,

@@ -151,3 +151,11 @@ Pack gratuit `jakezward/seo-audit-skill` (GitHub, commit `3e237f2`), 18 skills c
 - **Ce que l'audit apporte** : un crawl complet, deux notes (santé SEO et préparation aux IA), des « jobs » classés
   par impact avec preuves, un tableur page par page et un prompt de correction pour un agent. Sans Onsite, il marque
   « non vérifié » ce qui demande Search Console ; on peut lui donner nos exports GSC (mcp-gsc) à la place.
+
+Retour d'usage de `seo-audit` (premier audit, 12/12/2026) :
+- Lancer `crawl.py` avec `python -P` (et non `-I`) pour les scripts qui ont besoin d'`openpyxl`, installé en `--user`.
+- `batch_url_inspection` du serveur mcp-gsc accepte 10 URL par appel. Pour un site de moins de 200 pages, inspecter
+  tout le sitemap. L'état « inconnue » du lot peut devenir « découverte » à l'inspection seule : citer les deux.
+- L'API PageSpeed sans clé tombe vite en quota : prévoir une clé CrUX, sinon la vitesse reste « non mesurée ».
+- Le gabarit du rapport garde ses libellés en anglais (« The short version », boutons). Le contenu peut être en français.
+- Chercher la marque sur le web avant de noter l'identité : les annuaires révèlent les anciennes adresses.
