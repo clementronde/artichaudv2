@@ -532,6 +532,17 @@ Non vérifié : vitesse réelle des visiteurs (quota PageSpeed sans clé épuis�
 des IA. Écart de prix à trancher : `/tarifs` annonce « à partir de 1 000 € », les offres en 7 jours 1 500 €.
 `/offre/presence-en-ligne` est en noindex volontaire (page publicitaire).
 
+Corrections faites le 12/12 (non commitées à cette date) :
+- J03 : « Refonte de site internet » ajoutée à la liste des offres du pied de page (`Footer.tsx`).
+- J04 : « Questions fréquentes » vers `/faq` dans le pied de page, Cherico dans la liste codée en dur de
+  `src/app/works/all/page.tsx`, lien vers `/artichaud-studio-orthographe` dans `AboutIntro.tsx`.
+
+Le reste revient au studio : fiches et adresse (J01), indexation demandée dans Search Console (J02), avis (J05),
+ancien sitemap www (J06).
+
+À retenir : la liste `/works/all` est codée en dur, séparée de `src/data/project.ts`. Un projet ajouté aux données
+sans être ajouté à cette liste devient orphelin.
+
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,
