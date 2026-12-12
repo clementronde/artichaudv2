@@ -159,3 +159,21 @@ Retour d'usage de `seo-audit` (premier audit, 12/12/2026) :
 - L'API PageSpeed sans clé tombe vite en quota : prévoir une clé CrUX, sinon la vitesse reste « non mesurée ».
 - Le gabarit du rapport garde ses libellés en anglais (« The short version », boutons). Le contenu peut être en français.
 - Chercher la marque sur le web avant de noter l'identité : les annuaires révèlent les anciennes adresses.
+
+## 7. Liste de conseils SEO reçue : ce qui s'applique (12/12/2026)
+
+Liste type « steal this » circulant sur les réseaux, passée au crible sur artichaud-studio.fr :
+
+| Conseil | Verdict | Comment le faire ici |
+|---|---|---|
+| Requêtes en question dans Search Console, une par H2 | Utile | Regex en français sur Requête, « Personnalisée » : `^(comment\|pourquoi\|quel\|quelle\|quels\|quelles\|combien\|quand\|où\|est-ce\|peut-on\|faut-il\|qu)\b`. Chaque question réelle devient un H2 avec sa réponse en 2 à 4 phrases |
+| Requêtes de 7 mots et plus (`^(\S+\s){6,}\S+$`) | Utile | Ce sont des recherches tapées comme à une IA : y répondre dans la page existante la plus proche avant de créer une page |
+| Positions 5 à 15 : requête exacte en H2 | Utile | Skill `striking-distance`. Ne changer que le H2 et le paragraphe dessous, jamais l'URL |
+| Être dans les listes « alternatives à [concurrent] » | À adapter | Pour une agence : classements « meilleures agences web [ville] » (La Fabrique du Net, Sortlist, annuaires locaux). Travail hors site |
+| Lier les nouvelles pages depuis les 5 pages les plus fortes | Utile | Pages fortes = clics et impressions Search Console. Lien dans le texte, pas seulement menu ou pied de page |
+| Un prix sur chaque page SEO | Utile | Contrôle : chercher « € » dans le contenu principal du HTML exploré |
+| IndexNow pour Bing | Déjà en place | Workflow GitHub après chaque mise en production |
+| Copie Markdown de chaque page et llms.txt | Peu utile | llms.txt existe. Aucun effet prouvé ; les robots IA lisent déjà tout le texte dans le HTML brut |
+
+Piège : les mises en ligne GitHub Pages déclenchent des passages IndexNow « skipped ». Pour savoir si Vercel a mis
+en production, attendre un déploiement d'environnement `Production` au statut `success`, pas le premier passage IndexNow.
