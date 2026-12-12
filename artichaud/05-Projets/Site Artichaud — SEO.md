@@ -572,13 +572,23 @@ Autres constats :
 - L'accueil en www ressort encore sur des requêtes Boulogne (position 11 à 14). L'ancien sitemap www est à
   supprimer (J06 de l'audit).
 
-Liens ajoutés le même jour depuis les pages fortes vers les pages non indexées (non commités à cette date) :
+Liens ajoutés le même jour depuis les pages fortes vers les pages non indexées (poussés sur `main`, `a65a211`) :
 - article délai → guide refonte, comparatif vitrine ou e-commerce ;
 - article « Créer un site » → guide rebranding, guide refonte ;
 - guide artisan → 10 erreurs ;
 - bloc « Nos guides » de la landing Boulogne → 10 erreurs (4e article).
 
 L'accueil n'a pas de lien ajouté : sa section blog affiche automatiquement les 3 derniers articles.
+
+Titres repris des recherches réelles (même commit) :
+- article délai : « Les délais moyens selon le type de site » devient « Combien de temps pour créer un site internet ? »,
+  et « Et pour une refonte de site : est-ce plus rapide ? » devient « Quel délai pour une refonte de site ? ». La
+  réponse commence par le chiffre (4 à 8 semaines, moyenne du marché) ;
+- landing Boulogne : « Votre site internet à Boulogne-Billancourt » devient « Votre agence web pour
+  Boulogne-Billancourt » (le texte dit que le studio travaille à distance), et « Être trouvé sur Google à Boulogne »
+  devient « Référencement de votre site à Boulogne ».
+
+À relever vers le 9 janvier : positions de ces 4 requêtes, et indexation des 5 articles liés.
 
 ## Prochain relevé
 
