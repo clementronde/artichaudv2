@@ -273,7 +273,7 @@ const guidesByLanding: Record<string, { title: string; slugs: string[] }> = {
   },
   '/creation-site-internet-boulogne-billancourt': {
     title: 'Préparer votre projet de site',
-    slugs: ['agence-web-boulogne-billancourt-comment-choisir', 'creer-site-internet-entreprise', 'prix-site-vitrine-iledefrance-2025'],
+    slugs: ['agence-web-boulogne-billancourt-comment-choisir', 'creer-site-internet-entreprise', 'prix-site-vitrine-iledefrance-2025', 'erreurs-site-vitrine-professionnel'],
   },
   '/creation-site-internet-paris': {
     title: 'Préparer votre projet de site',

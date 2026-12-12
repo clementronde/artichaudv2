@@ -34,7 +34,7 @@ export const boulogneSeo: LandingSeoBlock[] = [
   {
     type: "text",
     label: "Boulogne-Billancourt · 92",
-    title: "Votre site internet à Boulogne-Billancourt",
+    title: "Votre agence web pour Boulogne-Billancourt",
     paragraphs: [
       "Artichaud Studio a été installé à Boulogne-Billancourt. Il travaille aujourd'hui à distance : appel découverte, maquette et mise en ligne se font en visio, avec les mêmes interlocuteurs du début à la fin.",
       "Pour votre référencement, ça ne change rien : être trouvé à Boulogne dépend de votre site et de votre fiche Google, pas de l'adresse de votre prestataire.",
@@ -43,7 +43,7 @@ export const boulogneSeo: LandingSeoBlock[] = [
   {
     type: "cards",
     label: "Référencement local",
-    title: "Être trouvé sur Google à Boulogne",
+    title: "Référencement de votre site à Boulogne",
     items: [
       {
         title: "Votre fiche Google",
