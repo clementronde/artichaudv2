@@ -131,3 +131,23 @@ Chaque point a déjà coûté du temps ou du classement. Les vérifier **avant**
 - Avant d'optimiser un article, relire ses affirmations datées, juridiques ou chiffrées. Exemple : le guide
   restaurant datait l'obligation sur les allergènes de 2021, alors qu'elle date du 1er juillet 2015 (décret
   n° 2015-447). Une erreur de ce type coûte la confiance de Google et la citation par les IA.
+
+## 6. Pack de skills d'audit SEO (installé le 12/12/2026)
+
+Pack gratuit `jakezward/seo-audit-skill` (GitHub, commit `3e237f2`), 18 skills copiés dans `~/.claude/skills/` :
+`seo-audit`, `seo-setup`, `seo-report`, `html-report`, `ai-search-visibility`, `local-seo-audit`, `indexing-health`,
+`traffic-drop`, `content-decay`, `striking-distance`, `ctr-leak`, `cannibalization`, `titles-and-descriptions`,
+`rising-and-lost-queries`, `brand-vs-nonbrand`, `money-pages`, `change-impact`, `onsite`. Paquets Python ajoutés :
+`openpyxl` (tableur de l'audit) et `pillow` (logo).
+
+- **Relu avant installation** : les 5 scripts de `seo-audit` (crawl, logo, tableur, doc, prompt de correction) ne
+  font que lire le site audité, sur le même domaine, plus le service d'icônes de DuckDuckGo pour le logo. Pas de
+  commande système, pas d'envoi de données, aucun pisteur dans les rapports.
+- **Publicité dans les rapports** : par défaut, le rapport pousse Onsite (le produit de l'auteur, une connexion MCP
+  payante à Search Console, GA4 et Bing) et finit sur un bouton « Speak with Known », une autre agence web. Pour un
+  rapport remis à un prospect d'Artichaud, mettre `"cta": false` et `"miniCta": false` dans le JSON du rapport.
+- **Doublon de nom** : le plugin `claude-seo` a aussi un `seo-audit` (`claude-seo:seo-audit`). Le pack s'appelle
+  `seo-audit` tout court.
+- **Ce que l'audit apporte** : un crawl complet, deux notes (santé SEO et préparation aux IA), des « jobs » classés
+  par impact avec preuves, un tableur page par page et un prompt de correction pour un agent. Sans Onsite, il marque
+  « non vérifié » ce qui demande Search Console ; on peut lui donner nos exports GSC (mcp-gsc) à la place.
