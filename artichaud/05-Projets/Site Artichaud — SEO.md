@@ -543,6 +543,43 @@ ancien sitemap www (J06).
 À retenir : la liste `/works/all` est codée en dur, séparée de `src/data/project.ts`. Un projet ajouté aux données
 sans être ajouté à cette liste devient orphelin.
 
+## Relevé des requêtes : questions, 7 mots et plus, positions 5 à 15 (12 décembre 2026)
+
+Search Console, 12/09 → 10/12 (3 mois) : 77 clics, 13 031 impressions, 618 couples requête-page.
+
+Questions qui comptent :
+- « combien de temps pour créer un site internet » : 110 impressions, position 20,6 (article délai), plus ~60
+  impressions sur ses variantes ;
+- « quels sont les délais habituels pour une refonte de site… » : position 5,9 (article délai, partie refonte) ;
+- « comment créer un site internet pour une entreprise » : 36 impressions, position 10,1 ;
+- « quel site internet choisir pour un restaurant ? » : 23 impressions, position 6,5.
+
+Positions 5 à 15, surtout la landing Boulogne :
+- « création de site internet boulogne » : 273 impressions, position 7,7 ;
+- « agence web boulogne-billancourt » et « agence web boulogne » : 500 impressions, position 10 ;
+- « création de site web boulogne » : 216 impressions, position 8 ;
+- « référencement de site web boulogne » : 121 impressions, position 10 à 14 ;
+- e-commerce à Boulogne : 109 impressions, position 11 à 15.
+
+Autres constats :
+- « avantages webflow » : 158 impressions, position 7,6, 0 clic. Le H2 existe déjà : c'est le titre et la
+  description qui ne font pas cliquer.
+- Le guide artisan a déjà des H2 en question (pourquoi, comment, combien, quelle solution). Ses positions 45 à 58
+  ne viennent pas des titres de section.
+- Requêtes de 7 mots et plus : presque toutes sont des questions déjà listées. Quelques-unes sont des **prompts
+  d'agents IA** (« my main motivations: … combien de temps faut-il pour créer un site web ? »). Elles montrent que
+  des assistants IA interrogent Google et tombent sur l'article délai (position 3 à 5). À exclure des analyses.
+- L'accueil en www ressort encore sur des requêtes Boulogne (position 11 à 14). L'ancien sitemap www est à
+  supprimer (J06 de l'audit).
+
+Liens ajoutés le même jour depuis les pages fortes vers les pages non indexées (non commités à cette date) :
+- article délai → guide refonte, comparatif vitrine ou e-commerce ;
+- article « Créer un site » → guide rebranding, guide refonte ;
+- guide artisan → 10 erreurs ;
+- bloc « Nos guides » de la landing Boulogne → 10 erreurs (4e article).
+
+L'accueil n'a pas de lien ajouté : sa section blog affiche automatiquement les 3 derniers articles.
+
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,
