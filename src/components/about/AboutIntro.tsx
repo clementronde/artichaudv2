@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -114,6 +115,13 @@ export default function AboutIntro() {
                 </p>
                 <p className="para-block transition-colors">
                   Cette complémentarité n'est pas un hasard, c'est notre force. Chaque projet bénéficie d'une vision à la fois technique et créative, portée de bout en bout. Pas de brief perdu dans la traduction entre équipes. Deux expertises qui se parlent, pour un résultat cohérent, complet et vraiment à votre image.
+                </p>
+                <p className="para-block transition-colors">
+                  Et notre nom s’écrit avec un D :{' '}
+                  <Link href="/artichaud-studio-orthographe" className="underline underline-offset-4 hover:text-white">
+                    Artichaud, et pas Artichaut
+                  </Link>
+                  .
                 </p>
              </div>
           </div>

@@ -113,6 +113,14 @@ const allProjects = [
     category: "Brand Identity, Webdesign, Web Marketing",
     image: "/projects/rockstar/rockstarprojet1.avif",
     slug: "/works/rockstar"
+  },
+  {
+    id: 9,
+    client: "Cherico",
+    slogan: "Shooting produit sur fonds colorés",
+    category: "Photographie produit, Direction artistique",
+    image: "/projects/cherico/chericoprojet1.avif",
+    slug: "/works/cherico"
   }
 ]
 
