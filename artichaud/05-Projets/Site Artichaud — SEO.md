@@ -453,8 +453,8 @@ du constat qui s'allume au scroll « buggé » (plein, puis un filet qui s'étei
 ### Deux notes, Design et Technique (9 décembre 2026)
 
 Retour de Clément : draxintegrations.fr, site « horrible », sortait à **68 sur 100** ; le design doit peser dans la
-note, pas seulement Google. Commit `4e3487d` sur `claude/analyse-deux-notes`, **PR #44 ouverte, pas encore
-fusionnée**.
+note, pas seulement Google. Commit `4e3487d` sur `claude/analyse-deux-notes`, **PR #44 fusionnée** (merge
+`49113b9`).
 
 - **Deux notes sur 100 au lieu d'une**, côte à côte en haut du bilan :
   - **Design** : ce que voit un visiteur (60 % avis de Claude, 40 % finition) ;
@@ -470,6 +470,31 @@ fusionnée**.
   rapide mais daté fait fuir autant qu'un beau site lent. Deux notes, et le verdict sur la plus faible.
 - **Reste à faire.** Clément : vérifier l'aperçu de la PR #44 sur draxintegrations.fr avec la clé Anthropic, et dire
   si l'avis de l'IA reste trop indulgent.
+
+### Tailles de texte, animations, FAQ et boutons (10 décembre 2026)
+
+- **PR #45, tailles de texte** (commit `caf6906`, branche `claude/analyse-typo`, ouverte) : le bilan suit l'échelle
+  des landings de Charlotte. Chiffres 64 → 100, énoncé 32 → 45, titres de section 32 → 40, lignes dépliables
+  18 → 22, cartes 22 medium, texte courant 16, légendes 14. Les deux notes passent sur une rangée pleine largeur.
+- **PR #46** (commit `699eb7b`, branche `claude/analyse-animations-cta`, partie de celle de #45 ; ouverte,
+  à fusionner après #45). Retour de Clément sur le site en ligne : animations jouées deux fois, section des
+  questions moche, pas assez de boutons.
+  - **Cause du double** : le HTML statique arrive avec le hero déjà dessiné, bien avant le JavaScript. GSAP lançait
+    l'entrée à l'hydratation : il cachait le hero déjà vu puis le rejouait. Invisible en local, où le JavaScript
+    arrive presque avec le HTML.
+  - **Correction** : entrée du hero en CSS (`src/components/landing/landing.css`), jouée au premier affichage, sur
+    toutes les landings `MetierLanding`. GSAP garde la parallaxe et la sonnerie WhatsApp. Piège : GSAP 3.13 replie
+    les propriétés CSS `translate`, `scale` et `rotate` dans son transform, donc ces animations CSS vont sur des
+    éléments que GSAP ne touche pas.
+  - **FAQ** (`LandingSeo`, toutes les landings) : questions numérotées sur fond gris, question ouverte en bordeaux,
+    réponse qui se déplie en douceur (`::details-content`).
+  - **Cartes** : un nombre impair commence par une rangée de trois (« Cinq questions », « Référencement local » de
+    Boulogne et Paris).
+  - **Boutons** : chaque bloc de contenu peut porter un bouton sous son titre. Sur l'analyse : « Analyser mon site »
+    (remonte au champ), « Appel découverte gratuit », « Poser ma question ».
+- **À retenir** (a-reproduire) : une animation d'entrée lancée à l'hydratation rejoue un contenu déjà affiché sur une
+  page statique ; la faire partir du premier affichage, en CSS.
+- **Reste à faire.** Clément : fusionner #45 puis #46, et vérifier sur l'aperçu que l'entrée ne se joue qu'une fois.
 
 ## Maillage du blog (9 décembre 2026)
 
