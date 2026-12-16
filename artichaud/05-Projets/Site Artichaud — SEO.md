@@ -615,6 +615,38 @@ Titres repris des recherches réelles (même commit) :
 
 À relever vers le 9 janvier : positions de ces 4 requêtes, et indexation des 5 articles liés.
 
+## Article « Mode IA de Google » (16 décembre 2026)
+
+Sujet choisi au planificateur Google Ads (voir [[Trouver un sujet tendance (planificateur Google Ads)]]) :
+« mode ia » 110 000 recherches/mois en moyenne (+28 025 % sur un an), « désactiver mode ia google » 880 (+8 700 %).
+Article `/blog/mode-ia-google` (sujet `seo` dans `blogLinks.ts`, lien depuis l'article piliers SEO, ajouté à
+`llms.txt` et `llms-full.txt`). Titre Google : « Mode IA de Google : fonctionnement, désactivation et impact ».
+
+Contenu : définition (« divise votre question en sous-thèmes et effectue des recherches simultanées », aide Google),
+différence avec les Aperçus IA, 3 accès (google.com/ai, bouton Mode IA, appli Google), pas de réglage officiel pour
+le désactiver, parades (vue Web, moteur `udm=14`, raccourci Chrome), conditions de Google pour être cité (page
+indexée avec extrait, site inclus dans les fonctionnalités d'IA générative de la Search Console, pas de llms.txt
+requis, données structurées non obligatoires), 6 points à vérifier, FAQ.
+
+Différence avec les autres articles du sujet : données propres.
+- **5 questions de clients posées au Mode IA le 16/12/2026** (google.fr, sans compte) :
+  agence web à Boulogne (3 agences nommées avec adresse et note Google, puis Sortlist et PagesJaunes ; Artichaud
+  absent) ; restaurant italien à Boulogne (5 restaurants notés 4,5 et plus, avis, prix, horaires) ; plombier à
+  Boulogne le samedi (4 entreprises, sources PagesJaunes, annuaire de la ville, site d'un plombier) ; prix d'un
+  site vitrine pour artisan (fourchette, source France Num de 2021 citée en premier ; Artichaud absent) ; délai de
+  création (réponse complète sans besoin de cliquer). La réponse s'adapte au lieu de l'internaute.
+- **Vérifié** : la vue Web (`udm=14`) retire la réponse IA, l'onglet « Mode IA » reste.
+- **Search Console, portée IA générative, 22/07–13/12/2026** : 1 469 impressions et 10 clics (7 % et 10 % du
+  site) ; taux de clic 0,68 % contre 0,47 %. Landing Boulogne : 4 de ses 9 clics. Articles à question précise très
+  présents (créer un site d'entreprise 47 % des impressions, Webflow 34 %, délai 23 %), guides artisan et
+  restaurant à 1 %. Le rapport regroupe Aperçus IA et Mode IA, sans requêtes.
+
+Leçons pour les clients locaux : le Mode IA puise dans la fiche Google, les avis, les annuaires et le site ;
+une information non écrite (horaires du samedi, réservation en ligne) ne peut pas être reprise.
+
+Points ouverts : image de couverture réutilisée (`/blog/artichaud-seo-strategy.jpg`, libre jusque-là) ;
+relevé des impressions sur « mode ia » vers le 16/01/2027.
+
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,

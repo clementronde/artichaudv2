@@ -66,6 +66,12 @@ taux de clic IA 0,68 % contre 0,47 % au global. Page Boulogne : 44 % de ses clic
   5 400. Dans le métier local, mais très disputé.
 - Stables ou faibles : rgaa 8 100, european accessibility act 260, bannière cookies 140, créer un site avec l'IA 110.
 
+## Suite : article écrit le 16/12/2026
+
+Article `/blog/mode-ia-google`, détail dans [[Site Artichaud — SEO]]. Bon réflexe repris : **tester le sujet
+lui-même** (5 vraies questions de clients posées au Mode IA, refus des cookies non essentiels) et **ouvrir les
+chiffres du site** (Search Console, portée `generative_ai`) donne une matière qu'aucun concurrent n'a.
+
 ## Recommandation retenue pour Artichaud
 
 Un article sur le Mode IA qui couvre les deux publics : le grand public (ce que c'est, l'activer, le désactiver)
