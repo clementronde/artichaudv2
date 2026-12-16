@@ -17,6 +17,8 @@ import { offers, type OfferId } from "@/data/offers";
 import { trackEvent } from "@/lib/tracking";
 import { trackAdsLead, trackAdsWhatsApp } from "@/lib/googleAds";
 import type { BadgeIcon, Formule, MetierContent } from "./metiers";
+// Entrée du hero en CSS, dès le premier affichage (voir landing.css)
+import "./landing.css";
 
 // Landing métier (restaurant, artisan…) : la mise en page et les animations sont communes, le contenu vient de ./metiers
 
@@ -112,8 +114,11 @@ const BADGE_ICONS: Record<BadgeIcon, React.ReactNode> = {
   ),
 };
 
-const Badge = ({ label, dot, icon }: { label: string; dot: string; icon: BadgeIcon }) => (
-  <span data-hero-badge className={`${BADGE_CLASS} border-white bg-white/20`}>
+// Rang dans la cascade d'entrée du hero : chaque mot, chaque pastille arrive un peu après le précédent
+const heroOrder = (i: number) => ({ "--hero-i": i }) as React.CSSProperties;
+
+const Badge = ({ label, dot, icon, order }: { label: string; dot: string; icon: BadgeIcon; order: number }) => (
+  <span data-hero-badge style={heroOrder(order)} className={`${BADGE_CLASS} border-white bg-white/20`}>
     <span className={`${BADGE_DOT_CLASS} ${dot}`}>
       <svg aria-hidden viewBox="0 0 24 24" className="size-[16px] fill-none stroke-white stroke-2 [stroke-linecap:round] [stroke-linejoin:round]">
         {BADGE_ICONS[icon]}
@@ -341,7 +346,7 @@ export default function MetierLanding({ content, children, heroAction, afterHero
               {hero.title.split(" ").map((word, i) => (
                 <span key={i} aria-hidden="true">
                   <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
-                    <span data-hero-word className="inline-block origin-bottom-left">{word}</span>
+                    <span data-hero-word style={heroOrder(i)} className="inline-block origin-bottom-left">{word}</span>
                   </span>{" "}
                 </span>
               ))}
@@ -363,10 +368,10 @@ export default function MetierLanding({ content, children, heroAction, afterHero
           {/* VIGNETTES : celle du message ouvre une conversation WhatsApp */}
           <div className="flex flex-col items-start gap-[10px] md:absolute md:left-[51.3%] md:top-[628px]">
             <div className="flex flex-wrap gap-[8px]">
-              {badges[0].map((badge) => <Badge key={badge.label} {...badge} />)}
+              {badges[0].map((badge, i) => <Badge key={badge.label} {...badge} order={i} />)}
             </div>
             <div className="flex flex-wrap gap-[8px]">
-              <span data-hero-badge className="inline-flex">
+              <span data-hero-badge style={heroOrder(badges[0].length)} className="inline-flex">
                 <a
                   href={whatsappLink}
                   target="_blank"
@@ -381,7 +386,7 @@ export default function MetierLanding({ content, children, heroAction, afterHero
                   Envoyez-nous un message
                 </a>
               </span>
-              {badges[1].map((badge) => <Badge key={badge.label} {...badge} />)}
+              {badges[1].map((badge, i) => <Badge key={badge.label} {...badge} order={badges[0].length + 1 + i} />)}
             </div>
           </div>
         </div>

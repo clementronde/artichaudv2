@@ -89,10 +89,22 @@ export default function AnalyseLanding({ children }: { children?: React.ReactNod
     scrollTo(FORM_ANCHOR)
   }
 
-  const editUrl = () => {
+  const editUrl = useCallback(() => {
     scrollTo(0)
     window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 600)
-  }
+  }, [scrollTo])
+
+  // Les boutons « Analyser mon site » plus bas dans la page (liens #analyser des blocs de contenu) remontent au champ
+  // d'analyse et y placent le curseur. Aucun élément ne porte cet id : la gestion des ancres de Lenis n'y fait rien
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || !event.target.closest('a[href="#analyser"]')) return
+      event.preventDefault()
+      editUrl()
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [editUrl])
 
   // Formulaire de rappel : l'adresse analysée et un message qui situe la demande, modifiables par le visiteur
   const prefill = useMemo(() => {
