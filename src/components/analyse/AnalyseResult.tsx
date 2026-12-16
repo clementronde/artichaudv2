@@ -32,7 +32,7 @@ const Pill = ({ onClick, children, variant = 'dark' }: { onClick: () => void; ch
   <button
     type="button"
     onClick={onClick}
-    className={`inline-flex items-center gap-2 rounded-full px-[28px] py-[16px] font-[family-name:var(--font-dm-sans)] text-[16px] leading-[1.44] transition-colors duration-300 ${
+    className={`inline-flex items-center gap-2 rounded-full px-[28px] py-[16px] font-[family-name:var(--font-dm-sans)] text-[16px] leading-[1.44] md:text-[18px] transition-colors duration-300 ${
       variant === 'pink' ? 'bg-[#f70046] text-white hover:bg-[#d4003c]'
         : variant === 'light' ? 'border border-[#30041b] bg-white text-[#30041b] hover:border-[#f70046] hover:text-[#f70046]'
           : 'bg-[#30041b] text-white hover:bg-[#f70046]'
@@ -71,7 +71,7 @@ const CheckRow = ({ check }: { check: Check }) => {
       </span>
       <div className="flex min-w-0 flex-col gap-[2px]">
         <span className="text-[16px] font-medium">{check.label}</span>
-        <span className="break-words text-[15px] leading-[1.4] text-[#30041b]/70">{check.detail}</span>
+        <span className="break-words text-[16px] leading-[1.5] text-[#30041b]/70">{check.detail}</span>
       </div>
     </li>
   )
@@ -99,12 +99,12 @@ function Loading({ url, startedAt }: { url: string; startedAt: number }) {
     <div className="flex flex-col gap-8 bg-[#f2f2f2] px-[22px] py-[32px] md:px-[38px] md:py-[48px]" role="status" aria-live="polite">
       <div className="flex flex-col gap-2">
         <p className="text-[16px]">Analyse en cours · {elapsed} s</p>
-        <h2 className="break-words text-[28px] leading-[1.2] md:text-[40px]">{url}</h2>
+        <h2 className="break-words text-[32px] leading-[1.2] md:text-[40px]">{url}</h2>
       </div>
       <div className="h-[4px] w-full overflow-hidden bg-white">
         <div className="h-full w-1/3 animate-[analyse-progress_1.6s_ease-in-out_infinite] bg-[#f70046]" />
       </div>
-      <ol className="flex flex-col gap-3 text-[17px]">
+      <ol className="flex flex-col gap-3 text-[16px] md:text-[18px]">
         {STEPS.map((step, i) => (
           <li key={step.label} className={`flex items-center gap-3 transition-opacity duration-500 ${i > current ? 'opacity-40' : ''}`}>
             <span
@@ -117,7 +117,7 @@ function Loading({ url, startedAt }: { url: string; startedAt: number }) {
           </li>
         ))}
       </ol>
-      <p className="max-w-[620px] font-[family-name:var(--font-dm-sans)] text-[15px] leading-[1.4] text-[#30041b]/70">
+      <p className="max-w-[620px] font-[family-name:var(--font-dm-sans)] text-[16px] leading-[1.5] text-[#30041b]/70">
         Comptez une à deux minutes : Google charge vraiment votre page sur un téléphone et un ordinateur simulés, puis une IA regarde le résultat.
       </p>
       <style>{`@keyframes analyse-progress { 0% { transform: translateX(-100%) } 100% { transform: translateX(300%) } }`}</style>
@@ -133,7 +133,7 @@ function ErrorPanel({ url, error, onCallback, onEditUrl }: { url: string; error:
     <div className={`flex flex-col gap-6 px-[22px] py-[32px] md:px-[38px] md:py-[48px] ${unreachable ? 'bg-[#30041b] text-white' : 'bg-[#f2f2f2]'}`} role="alert">
       <div className="flex flex-col gap-2">
         <p className="text-[16px]">{unreachable ? 'Votre site ne s’ouvre pas' : 'Analyse impossible'}</p>
-        <h2 className="break-words text-[28px] leading-[1.2] md:text-[40px]">{url}</h2>
+        <h2 className="break-words text-[32px] leading-[1.2] md:text-[40px]">{url}</h2>
       </div>
       <p className="max-w-[720px] text-[18px] leading-[1.4] md:text-[22px]">{error.error}</p>
       <div className="flex flex-wrap gap-[10px]">
@@ -151,6 +151,9 @@ function ErrorPanel({ url, error, onCallback, onEditUrl }: { url: string; error:
 }
 
 // --- BILAN ---
+// Échelle des textes, celle des pages de Charlotte (MetierLanding, LandingSeo) :
+// chiffres 64 → 100 · énoncé 32 → 45 · titre de section 32 → 40 · titre de ligne dépliable 18 → 22 ·
+// titre de carte 22 (medium) · texte d'accroche 18 → 22 · texte courant 16 · légende 14 · étiquette 13.
 // Même langage que les sections de MetierLanding : titre à gauche sur quatre colonnes, contenu à droite,
 // lignes dépliables comme la FAQ, cartes grises, bloc bordeaux pour les priorités.
 // Deux chiffres visibles d'emblée, la note de design et la note technique : le détail des mesures se déplie à la demande.
@@ -195,7 +198,7 @@ const SectionTitle = ({ label, title, text, dark = false }: { label: string; tit
   <div className="flex flex-col gap-[14px]">
     <p className={`text-[16px] ${dark ? 'text-white/60' : ''}`}>{label}</p>
     <h2 className="text-[32px] leading-[1.2] md:text-[40px]">{title}</h2>
-    {text && <p className={`${DM} max-w-[380px] text-[15px] leading-[1.45] ${dark ? 'text-white/60' : 'text-[#30041b]/60'}`}>{text}</p>}
+    {text && <p className={`${DM} max-w-[380px] text-[16px] leading-[1.5] ${dark ? 'text-white/60' : 'text-[#30041b]/60'}`}>{text}</p>}
   </div>
 )
 
@@ -237,7 +240,7 @@ const MetricList = ({ metrics }: { metrics: Metric[] }) => (
       <li key={metric.id} className="flex items-center justify-between gap-4 border-b border-[#30041b]/10 py-3 last:border-b-0">
         <span className="text-[16px]">{metric.label}</span>
         <span className="flex shrink-0 items-center gap-3">
-          <span className="text-[17px] font-medium">{metric.value}</span>
+          <span className="text-[16px] font-medium">{metric.value}</span>
           <BandChip band={metric.band} />
         </span>
       </li>
@@ -254,7 +257,7 @@ function SpeedDetail({ report }: { report: AnalyseReport }) {
   const metrics = report.field?.metrics ?? report.lab
   return (
     <div className="flex flex-col gap-2">
-      <p className={`${DM} text-[15px] leading-[1.45] text-[#30041b]/60`}>{intro}</p>
+      <p className={`${DM} text-[14px] leading-[1.5] text-[#30041b]/60`}>{intro}</p>
       {metrics.length > 0 && <MetricList metrics={metrics} />}
     </div>
   )
@@ -266,10 +269,10 @@ function PillarRow({ pillar, checks, report }: { pillar: Pillar; checks: Check[]
   const head = (
     <div className="flex min-w-0 flex-1 flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <h3 className="text-[20px] md:text-[22px]">{PILLAR_QUESTION[pillar.id]}</h3>
+        <h3 className="text-[18px] md:text-[22px]">{PILLAR_QUESTION[pillar.id]}</h3>
         <BandChip band={pillar.band} />
       </div>
-      <p className={`${DM} text-[16px] leading-[1.45] text-[#30041b]/70`}>{pillarSummary(pillar, checks)}</p>
+      <p className={`${DM} text-[16px] leading-[1.5] text-[#30041b]/70`}>{pillarSummary(pillar, checks)}</p>
     </div>
   )
   if (!hasDetail) {
@@ -305,7 +308,7 @@ function DesignSection({ design }: { design: DesignReview }) {
         />
       </div>
       <div className="flex flex-col gap-12 md:col-span-7 md:col-start-6">
-        <p className="text-[22px] leading-[1.4] md:text-[28px]">« {design.firstImpression} »</p>
+        <p className="text-[18px] leading-[1.4] md:text-[22px]">« {design.firstImpression} »</p>
         {design.problems.length > 0 && (
           <div className="flex flex-col gap-4">
             <h3 className="text-[16px]">Ce qui peut faire partir un client</h3>
@@ -313,8 +316,8 @@ function DesignSection({ design }: { design: DesignReview }) {
               {design.problems.map((problem, i) => (
                 <li key={i} className="flex flex-col gap-3 bg-[#f2f2f2] px-[26px] py-[24px]">
                   <span className={`self-start rounded-full px-3 py-[2px] text-[13px] ${SEVERITY_CLASS[problem.severity]}`}>{SEVERITY_LABEL[problem.severity]}</span>
-                  <h4 className="text-[18px] font-medium md:text-[20px]">{problem.title}</h4>
-                  <p className={`${DM} text-[15px] leading-[1.45] text-[#30041b]/70`}>{problem.detail}</p>
+                  <h4 className="text-[22px] font-medium leading-[1.25]">{problem.title}</h4>
+                  <p className={`${DM} text-[16px] leading-[1.5] text-[#30041b]/70`}>{problem.detail}</p>
                 </li>
               ))}
             </ul>
@@ -325,7 +328,7 @@ function DesignSection({ design }: { design: DesignReview }) {
             <h3 className="text-[16px]">Ce qui fonctionne</h3>
             <ul className="flex flex-col gap-2">
               {design.strengths.map((strength, i) => (
-                <li key={i} className="flex gap-3 text-[17px] leading-[1.4]">
+                <li key={i} className="flex gap-3 text-[16px] leading-[1.5]">
                   <span aria-hidden style={{ color: BAND_COLOR.good }}>✓</span>
                   {strength}
                 </li>
@@ -335,7 +338,7 @@ function DesignSection({ design }: { design: DesignReview }) {
         )}
         {design.criteria.length > 0 && (
           <details className="group/more border-y border-[#30041b]/20 py-5 [&_summary::-webkit-details-marker]:hidden">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] md:text-[22px]">
               Le détail, critère par critère
               <Plus group="more" />
             </summary>
@@ -346,7 +349,7 @@ function DesignSection({ design }: { design: DesignReview }) {
                     <span className="text-[16px] font-medium">{criterion.label}</span>
                     <BandChip band={criterionBand(criterion.score)} labels={CRITERION_LABEL} />
                   </div>
-                  <p className={`${DM} text-[15px] leading-[1.45] text-[#30041b]/70`}>{criterion.comment}</p>
+                  <p className={`${DM} text-[16px] leading-[1.5] text-[#30041b]/70`}>{criterion.comment}</p>
                 </li>
               ))}
             </ul>
@@ -401,7 +404,7 @@ function Priorities({ recommendations, formuleOf, onChooseOffer }: {
                       <button
                         type="button"
                         onClick={() => onChooseOffer(formule.offerId as OfferChoice)}
-                        className={`group/btn inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white px-[20px] py-[12px] ${DM} text-[15px] transition-colors duration-300 hover:border-[#f70046] hover:bg-[#f70046]`}
+                        className={`group/btn inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white px-[20px] py-[12px] ${DM} text-[16px] transition-colors duration-300 hover:border-[#f70046] hover:bg-[#f70046]`}
                       >
                         Choisir cette formule
                         <span aria-hidden className="transition-transform duration-300 group-hover/btn:translate-x-1">→</span>
@@ -436,48 +439,53 @@ function Report({ report, formules, onChooseOffer, onCallback }: { report: Analy
     <div className="flex flex-col gap-20 md:gap-[110px]">
       {/* VERDICT : les deux notes, la réponse, les captures */}
       <div className="flex flex-col gap-[5px]">
-        <div className="grid grid-cols-1 gap-12 bg-[#f2f2f2] px-[22px] py-[32px] md:grid-cols-12 md:gap-5 md:px-[38px] md:py-[56px]">
-          <div className="flex flex-col gap-10 md:col-span-6">
-            <div className="flex flex-col gap-1">
-              <p className="text-[16px]">Le bilan de {report.host}</p>
-              <p className={`${DM} text-[14px] text-[#30041b]/60`}>Analysé le {date}{report.cms ? ` · Site fait avec ${report.cms}` : ''}</p>
-            </div>
-            <ul className="grid grid-cols-2 gap-[5px]">
-              {report.scores.map((score) => (
-                <li
-                  key={score.id}
-                  className="flex flex-col gap-3 bg-white px-[18px] py-[20px] md:px-[26px] md:py-[24px]"
-                  aria-label={score.score === null ? `${score.label} : non noté` : `${score.label} : ${score.score} sur 100`}
-                >
-                  <p aria-hidden className="text-[18px] font-medium md:text-[22px]">{score.label}</p>
-                  <p aria-hidden className="flex items-baseline gap-1 leading-[0.9]">
-                    <span className="text-[56px] md:text-[80px]" style={{ color: score.band ? BAND_COLOR[score.band] : undefined }}>{score.score ?? '–'}</span>
-                    <span className="text-[16px] text-[#30041b]/50 md:text-[20px]">/ 100</span>
-                  </p>
-                  <BandChip band={score.band} />
-                  <p className={`${DM} text-[13px] leading-[1.4] text-[#30041b]/60 md:text-[14px]`}>{score.hint}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-col gap-4">
-              <h2 className="text-[30px] leading-[1.2] md:text-[45px]">{report.verdict.answer}</h2>
-              <p className="max-w-[600px] text-[18px] leading-[1.4] md:text-[22px]">{report.verdict.text}</p>
-            </div>
-            <div className="flex flex-wrap gap-[10px]">
-              <Pill variant="pink" onClick={onCallback}>→ Être rappelé pour en parler</Pill>
-              {advised && (
-                <Pill variant="light" onClick={() => onChooseOffer(advised.offerId as OfferChoice)}>
-                  Formule conseillée : {advised.name} · {advised.price}
-                </Pill>
-              )}
-            </div>
+        <div className="flex flex-col gap-10 bg-[#f2f2f2] px-[22px] py-[32px] md:gap-12 md:px-[38px] md:py-[56px]">
+          <div className="flex flex-col gap-1">
+            <p className="text-[16px]">Le bilan de {report.host}</p>
+            <p className={`${DM} text-[14px] text-[#30041b]/60`}>Analysé le {date}{report.cms ? ` · Site fait avec ${report.cms}` : ''}</p>
           </div>
-          <div className="self-center md:col-span-5 md:col-start-8">
-            <Screens host={report.host} mobile={report.screenshot} desktop={report.desktopScreenshot} />
+          {/* Les deux notes, en grand comme les chiffres du constat, sur toute la largeur */}
+          <ul className="grid grid-cols-1 gap-[5px] sm:grid-cols-2">
+            {report.scores.map((score) => (
+              <li
+                key={score.id}
+                className="flex flex-col gap-4 bg-white px-[22px] py-[24px] md:px-[34px] md:py-[30px]"
+                aria-label={score.score === null ? `${score.label} : non noté` : `${score.label} : ${score.score} sur 100`}
+              >
+                <div aria-hidden className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <p className="text-[22px] font-medium">{score.label}</p>
+                  <BandChip band={score.band} />
+                </div>
+                <p aria-hidden className="flex items-baseline gap-2 leading-none">
+                  <span className="text-[64px] md:text-[100px]" style={{ color: score.band ? BAND_COLOR[score.band] : undefined }}>{score.score ?? '–'}</span>
+                  <span className="text-[16px] text-[#30041b]/50 md:text-[22px]">/ 100</span>
+                </p>
+                <p aria-hidden className={`${DM} text-[14px] leading-[1.5] text-[#30041b]/60`}>{score.hint}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-5">
+            <div className="flex flex-col gap-10 md:col-span-6">
+              <div className="flex flex-col gap-4">
+                <h2 className="text-[32px] leading-[1.2] md:text-[45px]">{report.verdict.answer}</h2>
+                <p className="max-w-[600px] text-[18px] leading-[1.4] md:text-[22px]">{report.verdict.text}</p>
+              </div>
+              <div className="flex flex-wrap gap-[10px]">
+                <Pill variant="pink" onClick={onCallback}>→ Être rappelé pour en parler</Pill>
+                {advised && (
+                  <Pill variant="light" onClick={() => onChooseOffer(advised.offerId as OfferChoice)}>
+                    Formule conseillée : {advised.name} · {advised.price}
+                  </Pill>
+                )}
+              </div>
+            </div>
+            <div className="self-center md:col-span-5 md:col-start-8">
+              <Screens host={report.host} mobile={report.screenshot} desktop={report.desktopScreenshot} />
+            </div>
           </div>
         </div>
         {report.notes.length > 0 && (
-          <ul className={`${DM} flex flex-col gap-2 border-l-[3px] border-[#f70046] bg-white px-[22px] py-4 text-[15px] leading-[1.45] md:px-[30px]`}>
+          <ul className={`${DM} flex flex-col gap-2 border-l-[3px] border-[#f70046] bg-white px-[22px] py-4 text-[16px] leading-[1.5] md:px-[30px]`}>
             {report.notes.map((note) => <li key={note}>{note}</li>)}
           </ul>
         )}
