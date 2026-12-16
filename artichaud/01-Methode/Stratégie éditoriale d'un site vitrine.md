@@ -120,8 +120,10 @@ Pour chaque niche, trois niveaux reliés entre eux :
 - en dessous, les articles satellites.
 
 Règles :
-1. **Chaque article a une destination principale : la landing de son sujet.** Le bandeau de fin et l'encadré du début
-   y renvoient.
+1. **Chaque article est fait pour convertir, pas pour la notoriété** (décision du client, 16/12/2026). Le lecteur doit
+   pouvoir demander un devis ou appeler à tout moment : sous le résumé, à côté du sommaire, dans l'encadré de l'offre
+   et dans le bandeau de fin. L'encadré renvoie vers la landing du sujet (qui a son formulaire) ; le bandeau de fin
+   renvoie vers le formulaire de contact avec l'offre pré-remplie, plus un bouton pour appeler.
 2. **Le bloc « à lire aussi » est propre au groupe** : le pilier, un satellite, la landing. Jamais la même liste sur
    tous les articles.
 3. **Pas d'article orphelin** : à la publication, au moins 2 liens depuis des articles du même groupe, dans le texte,
@@ -145,9 +147,15 @@ Règles :
 - **Vérifier** : après le build, lire le HTML généré de chaque article et lister la destination du bandeau et les
   liens du bloc. On repère tout de suite un sujet mal rattaché.
 - **Encadré de l'offre** : un composant (`<OffreArtichaud />`) que l'article place, et dont le contenu vient du même
-  fichier, selon le sujet (formule, prix fixe, délai, bouton vers la landing, lien secondaire vers l'appel). Il
+  fichier, selon le sujet (formule, prix fixe, délai, bouton vers la landing, numéro de téléphone dessous). Il
   remplace l'encadré de contact générique : un seul encadré par article, sinon on empile les appels. Ne mettre un prix
   que s'il est le même partout sur le site.
+- **Devis et appel dans le gabarit** (16/12/2026), donc présents dans tout nouvel article sans rien ajouter au MDX :
+  ligne « Un projet ? Demandez un devis gratuit ou appelez-nous » en bas de l'« En bref », carte sombre sous le
+  sommaire (ordinateur), bandeau de fin « Demander mon devis gratuit » + « Appeler le … ». Le lien de devis est
+  `/contact?offre=<id>` quand une offre du formulaire correspond au sujet (artisan, resto, refonte, presence) ; pas
+  de pré-remplissage quand le libellé de l'offre ne colle pas aux prix des articles (site, branding). Numéro dans un
+  seul fichier (`src/data/contact.ts`) ; les clics `tel:` sont déjà suivis (`contact_click`, méthode phone).
 - **Sens retour** : sur chaque landing, un bloc « Nos guides » de 3 articles (le pilier, puis ceux qui lèvent
   l'objection prix ou délai), placé après la FAQ et avant le formulaire. Les libellés viennent du même fichier que le
   maillage du blog, pour ne pas les écrire deux fois. Le visiteur qui part lire un guide revient par le bandeau de fin.

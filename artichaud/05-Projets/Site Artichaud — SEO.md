@@ -647,6 +647,16 @@ une information non écrite (horaires du samedi, réservation en ligne) ne peut 
 Points ouverts : image de couverture réutilisée (`/blog/artichaud-seo-strategy.jpg`, libre jusque-là) ;
 relevé des impressions sur « mode ia » vers le 16/01/2027.
 
+## Articles orientés conversion et encadré publié (16 décembre 2026)
+
+Demande du client : « des articles à but de conversion et non des petits abus de notoriété ». Commit `9f4769a` :
+- encadré Artichaud publié dans les 19 articles (y compris Mode IA), avec le numéro du studio sous le bouton ;
+- devis et appel à 4 endroits de chaque article (ligne sous « En bref », carte sous le sommaire, encadré, bandeau de
+  fin) ; bandeau de fin vers `/contact` avec l'offre pré-remplie (`artisan`, `resto`, `refonte`, `presence`) ;
+- le bandeau de fin ne renvoie plus vers les landings : l'encadré et le bloc du bas gardent ce lien.
+Numéro utilisé : celui du site (pied de page, contact, données structurées), pas celui des pages offre des campagnes
+(`OFFER_PHONE`). Mesure vers le 16/01/2027 : demandes du formulaire contact et `contact_click` phone depuis `/blog`.
+
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,
