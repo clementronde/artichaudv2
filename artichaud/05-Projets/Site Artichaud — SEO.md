@@ -657,6 +657,17 @@ Demande du client : « des articles à but de conversion et non des petits abus 
 Numéro utilisé : celui du site (pied de page, contact, données structurées), pas celui des pages offre des campagnes
 (`OFFER_PHONE`). Mesure vers le 16/01/2027 : demandes du formulaire contact et `contact_click` phone depuis `/blog`.
 
+## Retours sur l'article Mode IA : FAQ et offre plus haut (16 décembre 2026)
+
+Retour du client après lecture : FAQ à ouvrir et fermer, offre trop basse (82 % du texte), carte de gauche trop
+générique (« Un projet en tête ? » dans un article sur le Mode IA). Fait :
+- FAQ en accordéon dans les 11 articles qui en ont une (`src/components/blog/rehypeFaqAccordion.ts`) ;
+- carte de gauche et bloc sous « En bref » (mobile) = offre du sujet avec prix, ajustée pour 9 articles
+  (`sides` et `sideBySlug` dans `src/lib/blogLinks.ts`) ; titre de l'encadré propre à l'article Mode IA ;
+- encadré de l'article Mode IA remonté après l'introduction.
+Encadrés encore bas : cahier des charges (fin d'article, mais juste après « Et si vous n'avez pas le temps de le
+rédiger ? »), refonte et délai vers 55 % ; la carte et le bloc du haut couvrent le début de lecture.
+
 ## Prochain relevé
 
 **Vers le 8 janvier 2027** : `/artichaud-seo sc-domain:artichaud-studio.fr`. Comparer la position du groupe artisan,

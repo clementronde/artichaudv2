@@ -156,6 +156,14 @@ Règles :
   `/contact?offre=<id>` quand une offre du formulaire correspond au sujet (artisan, resto, refonte, presence) ; pas
   de pré-remplissage quand le libellé de l'offre ne colle pas aux prix des articles (site, branding). Numéro dans un
   seul fichier (`src/data/contact.ts`) ; les clics `tel:` sont déjà suivis (`contact_click`, méthode phone).
+- **L'offre visible dès le début de la lecture** (retour client du 16/12/2026 : « on doit lire tout l'article pour voir
+  l'offre ») : la carte du sommaire (grand écran) et un bloc sous « En bref » (mobile) montrent l'offre du sujet, courte
+  et avec son prix, jamais un « Un projet en tête ? » générique. Titre ajusté à l'article quand le sujet est trop large
+  (ex. Mode IA : « Soignez ce que le Mode IA lit de vous » ; cahier des charges : « Pas le temps de le rédiger ? »).
+  Pour un article d'actualité ou grand public, l'encadré va juste après l'introduction, avec une phrase de transition
+  qui s'adresse aux entreprises.
+- **FAQ en accordéon** : la section « FAQ » ou « Questions fréquentes » est repliée question par question par un plugin
+  rehype (`<details>`), sans rien changer au MDX. Le texte reste dans le HTML : Google et les robots des IA le lisent.
 - **Sens retour** : sur chaque landing, un bloc « Nos guides » de 3 articles (le pilier, puis ceux qui lèvent
   l'objection prix ou délai), placé après la FAQ et avant le formulaire. Les libellés viennent du même fichier que le
   maillage du blog, pour ne pas les écrire deux fois. Le visiteur qui part lire un guide revient par le bandeau de fin.
