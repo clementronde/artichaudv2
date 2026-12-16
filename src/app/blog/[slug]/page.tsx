@@ -6,6 +6,7 @@ import { Metadata } from 'next';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import CalloutBox from '@/components/mdx/CalloutBox';
 import ContactCTA from '@/components/mdx/ContactCTA';
+import OffreArtichaud from '@/components/mdx/OffreArtichaud';
 import remarkGfm from 'remark-gfm';
 import RelatedLinks from '@/components/seo/RelatedLinks';
 import { getBlogLinks } from '@/lib/blogLinks';
@@ -13,6 +14,7 @@ import { SITE_URL as BASE_URL } from '@/lib/seo';
 import TableOfContents from '@/components/blog/TableOfContents';
 import { getHeadings, slugifyHeading } from '@/lib/toc';
 import ReadingProgress from '@/components/blog/ReadingProgress';
+import { STUDIO_PHONE } from '@/data/contact';
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 
 // Texte brut d'un titre MDX, même quand il contient du gras ou un lien
@@ -191,11 +193,12 @@ export default async function BlogPost(
     },
   ];
 
-  const { endCta, related } = getBlogLinks(post.slug);
+  const { endCta, related, offre } = getBlogLinks(post.slug);
 
   const mdxComponents = {
     CalloutBox,
     ContactCTA,
+    OffreArtichaud: () => <OffreArtichaud {...offre} />,
     // Ancre sur chaque H2 pour le sommaire ; scroll-mt laisse la place à la barre de navigation
     h2: (props: any) => <h2 {...props} id={slugifyHeading(textOf(props.children))} className="scroll-mt-32" />,
     // Petit repère rose devant les sous-titres pour les distinguer des titres de section
@@ -254,8 +257,28 @@ export default async function BlogPost(
         {/* Sommaire à gauche, qui suit la lecture (grands écrans) */}
         {hasToc && (
           <aside className="hidden lg:block">
-            <div className="sticky top-32 max-h-[calc(100vh-10rem)] overflow-y-auto pt-1" data-lenis-prevent>
-              <TableOfContents headings={headings} />
+            <div className="sticky top-32 flex max-h-[calc(100vh-10rem)] flex-col gap-8 pt-1">
+              <div className="min-h-0 overflow-y-auto" data-lenis-prevent>
+                <TableOfContents headings={headings} />
+              </div>
+              {/* Prise de contact toujours visible pendant la lecture */}
+              <div className="shrink-0 rounded-2xl bg-[#411120] p-5 text-white">
+                <p className="mb-1 text-base font-medium leading-snug">Un projet en tête ?</p>
+                <p className="mb-4 text-sm leading-relaxed text-white/70">Devis gratuit, réponse sous 24 h.</p>
+                <Link
+                  href={endCta.href}
+                  suppressHydrationWarning
+                  className="block rounded-full bg-white px-4 py-3 text-center text-sm font-bold text-black transition-colors duration-300 hover:bg-[#F70046] hover:text-white"
+                >
+                  Demander un devis
+                </Link>
+                <a
+                  href={STUDIO_PHONE.href}
+                  className="mt-3 block text-center text-sm text-white/80 underline underline-offset-4 hover:text-white"
+                >
+                  {STUDIO_PHONE.label}
+                </a>
+              </div>
             </div>
           </aside>
         )}
@@ -344,6 +367,17 @@ export default async function BlogPost(
                 </li>
               ))}
             </ul>
+            <p className="mt-5 border-t border-black/10 pt-4 text-sm leading-relaxed text-arti-black/70">
+              Un projet ?{' '}
+              <Link href={endCta.href} suppressHydrationWarning className="font-semibold text-[#F70046] underline underline-offset-4">
+                Demandez un devis gratuit
+              </Link>
+              {' '}ou appelez-nous au{' '}
+              <a href={STUDIO_PHONE.href} className="whitespace-nowrap font-semibold text-[#F70046] underline underline-offset-4">
+                {STUDIO_PHONE.label}
+              </a>
+              .
+            </p>
           </aside>
         )}
 
@@ -383,19 +417,27 @@ export default async function BlogPost(
           />
         </div>
 
-        {/* CTA Fin, adapté au sujet de l'article */}
+        {/* CTA de fin : devis (offre pré-remplie selon le sujet) ou appel */}
         <div className="mt-24 bg-[#411120] text-white rounded-3xl p-8 md:p-12 flex flex-col gap-8">
           <div>
             <h3 className="text-2xl md:text-3xl font-normal mb-3">{endCta.title}</h3>
             <p className="text-white/70 leading-relaxed">{endCta.text}</p>
           </div>
-          <Link
-            href={endCta.href}
-            suppressHydrationWarning
-            className="self-start inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-full font-bold hover:bg-[#F70046] hover:text-white transition-all duration-300"
-          >
-            {endCta.cta} <span>→</span>
-          </Link>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            <Link
+              href={endCta.href}
+              suppressHydrationWarning
+              className="inline-flex items-center justify-center gap-2 bg-white text-black px-8 py-4 rounded-full font-bold hover:bg-[#F70046] hover:text-white transition-all duration-300"
+            >
+              {endCta.cta} <span>→</span>
+            </Link>
+            <a
+              href={STUDIO_PHONE.href}
+              className="inline-flex items-center justify-center gap-2 border border-white/40 text-white px-8 py-4 rounded-full font-bold hover:border-white hover:bg-white/10 transition-all duration-300"
+            >
+              Appeler le {STUDIO_PHONE.label}
+            </a>
+          </div>
         </div>
         </div>
 

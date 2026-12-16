@@ -203,6 +203,10 @@ Analyse objective de Webflow pour les PME : performances, autonomie, coût, limi
 URL : https://artichaud-studio.fr/blog/piliers-seo-2026
 Guide sur les fondamentaux du référencement naturel : technique, contenu, autorité, expérience utilisateur, SEO local.
 
+### Mode IA de Google : comment ça marche, comment le désactiver et ce que ça change pour votre entreprise
+URL : https://artichaud-studio.fr/blog/mode-ia-google
+Le Mode IA de Google, disponible en France depuis le 22 juillet 2026 : fonctionnement, accès, parades pour l'éviter, tests de questions de clients et chiffres Search Console d'Artichaud Studio sur les réponses IA.
+
 ### Créer un site internet pour artisan en 2026
 URL : https://artichaud-studio.fr/blog/site-internet-artisan-guide-complet
 Guide complet pour les artisans : contenu indispensable, CMS recommandé, budget réaliste, optimisation SEO locale pour les recherches de proximité.

@@ -1,4 +1,5 @@
 import type { RelatedLink } from '@/components/seo/relatedLinksData';
+import type { Offre } from '@/components/mdx/OffreArtichaud';
 
 // Maillage du blog (stratégie éditoriale du 08/12/2026, section 9).
 // Chaque article appartient à un sujet. Le sujet fixe la page vers laquelle l'article envoie
@@ -7,6 +8,8 @@ import type { RelatedLink } from '@/components/seo/relatedLinksData';
 
 type Topic = 'site' | 'artisan' | 'restaurant' | 'refonte' | 'seo' | 'branding';
 
+// Bandeau de fin de chaque article : toujours une prise de contact (devis, offre pré-remplie quand elle existe) ;
+// le numéro de téléphone est ajouté par la page article (STUDIO_PHONE).
 type EndCta = { title: string; text: string; cta: string; href: string };
 
 const articles: Record<string, Omit<RelatedLink, 'href'>> = {
@@ -82,6 +85,10 @@ const articles: Record<string, Omit<RelatedLink, 'href'>> = {
     label: 'Réussir son rebranding',
     description: 'Studio créatif ou grande agence : comment choisir pour sa marque.',
   },
+  'mode-ia-google': {
+    label: 'Le Mode IA de Google',
+    description: 'Comment il fonctionne, et ce qu’il change pour être trouvé par vos clients.',
+  },
 };
 
 const simulateur: RelatedLink = {
@@ -107,9 +114,9 @@ const topics: Record<Topic, { landing: RelatedLink; tool?: RelatedLink; endCta: 
     tool: simulateur,
     endCta: {
       title: 'Un projet de site internet ?',
-      text: 'Un site vitrine sur mesure, en ligne en 1 à 2 semaines, entre 1 000 et 2 000 €. Formules, étapes et réalisations : tout est détaillé sur notre offre.',
-      cta: 'Découvrir l’offre',
-      href: '/creation-site-internet-7-jours',
+      text: 'Décrivez-nous votre activité : on vous répond sous 24 h avec un devis clair, sans engagement. Vous préférez en parler de vive voix ? Appelez-nous.',
+      cta: 'Demander mon devis gratuit',
+      href: '/contact',
     },
     articles: [
       'creer-site-internet-entreprise',
@@ -133,10 +140,10 @@ const topics: Record<Topic, { landing: RelatedLink; tool?: RelatedLink; endCta: 
     },
     tool: simulateur,
     endCta: {
-      title: 'Le site de votre entreprise artisanale',
-      text: 'Galerie de réalisations, demande de devis en ligne, visibilité sur Google : votre site en ligne en 1 à 2 semaines, entre 1 000 et 2 000 €.',
-      cta: 'Voir l’offre pour artisans',
-      href: '/creation-site-internet-artisan',
+      title: 'Un site pour votre entreprise artisanale ?',
+      text: 'Galerie de réalisations, demande de devis en ligne, visibilité sur Google : décrivez-nous votre activité, on vous répond sous 24 h avec un devis clair, sans engagement.',
+      cta: 'Demander mon devis gratuit',
+      href: '/contact?offre=artisan',
     },
     articles: ['site-internet-artisan-guide-complet', 'prix-site-vitrine-iledefrance-2025', 'cahier-des-charges-site-internet'],
   },
@@ -148,10 +155,10 @@ const topics: Record<Topic, { landing: RelatedLink; tool?: RelatedLink; endCta: 
     },
     tool: simulateur,
     endCta: {
-      title: 'Le site de votre restaurant',
-      text: 'Menu, réservation, photos qui donnent faim et visibilité sur Google : votre site en ligne en 1 à 2 semaines, entre 1 000 et 2 000 €.',
-      cta: 'Voir l’offre pour restaurants',
-      href: '/creation-site-internet-restaurant',
+      title: 'Un site pour votre restaurant ?',
+      text: 'Menu, réservation, photos qui donnent faim et visibilité sur Google : parlez-nous de votre restaurant, on vous répond sous 24 h avec un devis clair, sans engagement.',
+      cta: 'Demander mon devis gratuit',
+      href: '/contact?offre=resto',
     },
     articles: ['site-internet-restaurant-guide', 'prix-site-vitrine-iledefrance-2025', 'delai-creation-site-internet'],
   },
@@ -164,9 +171,9 @@ const topics: Record<Topic, { landing: RelatedLink; tool?: RelatedLink; endCta: 
     tool: analyse,
     endCta: {
       title: 'Votre site a besoin d’une refonte ?',
-      text: 'On remet votre site à neuf en conservant votre référencement. Formules, étapes et délais sont détaillés sur notre offre de refonte.',
-      cta: 'Voir l’offre de refonte',
-      href: '/refonte-site-internet',
+      text: 'Envoyez-nous l’adresse de votre site : on vous répond sous 24 h avec un devis clair pour le remettre à neuf, en conservant votre référencement. Sans engagement.',
+      cta: 'Demander mon devis gratuit',
+      href: '/contact?offre=refonte',
     },
     articles: [
       'refonte-site-internet-quand-et-comment',
@@ -184,11 +191,11 @@ const topics: Record<Topic, { landing: RelatedLink; tool?: RelatedLink; endCta: 
     tool: analyse,
     endCta: {
       title: 'Envie d’être mieux trouvé sur Google ?',
-      text: 'Vitesse, référencement, mobile : notre outil analyse votre site gratuitement et vous donne des conseils concrets, en français clair.',
-      cta: 'Analyser mon site gratuitement',
-      href: '/analyse-site-internet-gratuite',
+      text: 'Parlez-nous de votre activité : on regarde votre site et votre fiche Google, puis on vous dit ce qui freine votre visibilité. Premier échange gratuit, sans engagement.',
+      cta: 'Parler de ma visibilité',
+      href: '/contact?offre=presence',
     },
-    articles: ['piliers-seo-2026', 'refonte-site-internet-quand-et-comment', 'erreurs-site-vitrine-professionnel'],
+    articles: ['piliers-seo-2026', 'mode-ia-google', 'refonte-site-internet-quand-et-comment', 'erreurs-site-vitrine-professionnel'],
   },
   branding: {
     landing: {
@@ -198,11 +205,78 @@ const topics: Record<Topic, { landing: RelatedLink; tool?: RelatedLink; endCta: 
     },
     endCta: {
       title: 'Votre marque mérite une identité à sa hauteur',
-      text: 'Logo, couleurs, typographies, guide de marque : on construit avec vous une identité cohérente sur tous vos supports. Premier échange gratuit de 30 minutes.',
+      text: 'Logo, couleurs, typographies, guide de marque : on construit avec vous une identité cohérente sur tous vos supports. Premier échange gratuit de 30 minutes, sans engagement.',
       cta: 'Parler de mon identité',
       href: '/contact',
     },
     articles: ['guide-rebranding-2025', 'impact-ui-confiance', 'choisir-nom-de-domaine'],
+  },
+};
+
+// Encadré Artichaud de chaque sujet (<OffreArtichaud /> dans l'article). Prix et délais : ceux des formules des landings
+// (src/components/landing/metiers.ts) et de l'offre visibilité (src/data/offerPages.ts), rien de plus.
+// Branding : pas de prix, la page service et les landings n'annoncent pas les mêmes.
+const prixFixe = 'L’offre Artichaud · Prix fixe';
+const offres: Record<Topic, Omit<Offre, 'href'>> = {
+  site: {
+    eyebrow: prixFixe,
+    title: 'Votre site vitrine sur mesure, en ligne en 7 jours ouvrés',
+    facts: [
+      'Site web : 1 500 €',
+      'Pack complet avec logo et mini-charte : 2 000 €',
+      'Optimisé mobile et Google, modifiable sans coder',
+    ],
+    cta: 'Voir l’offre',
+  },
+  artisan: {
+    eyebrow: prixFixe,
+    title: 'Le site de votre entreprise artisanale, en ligne en 7 jours ouvrés',
+    facts: [
+      'Site web : 1 500 €',
+      'Pack complet avec logo et mini-charte : 2 000 €',
+      'Galerie de réalisations et demande de devis en ligne',
+    ],
+    cta: 'Voir l’offre pour artisans',
+  },
+  restaurant: {
+    eyebrow: prixFixe,
+    title: 'Le site de votre restaurant, en ligne en 7 jours ouvrés',
+    facts: [
+      'Site web : 1 500 €',
+      'Pack complet avec logo et mini-charte : 2 000 €',
+      'Menu, réservation et visibilité sur Google',
+    ],
+    cta: 'Voir l’offre pour restaurants',
+  },
+  refonte: {
+    eyebrow: prixFixe,
+    title: 'La refonte de votre site, en ligne en 7 jours ouvrés',
+    facts: [
+      'Refonte du site : 1 500 €',
+      'Anciens liens redirigés pour garder votre référencement',
+      'Ou un suivi mensuel à 350 €/mois, si votre site tient encore la route',
+    ],
+    cta: 'Voir l’offre de refonte',
+  },
+  seo: {
+    eyebrow: 'L’offre Artichaud · Sans engagement',
+    title: 'On s’occupe de votre visibilité sur Google',
+    facts: [
+      'Fiche Google Business Profile optimisée',
+      'Suivi du référencement local chaque mois',
+      '350 €/mois, sans engagement',
+    ],
+    cta: 'Voir l’offre visibilité',
+  },
+  branding: {
+    eyebrow: 'L’offre Artichaud',
+    title: 'Une identité visuelle à la hauteur de votre marque',
+    facts: [
+      'Logo, couleurs, typographies et guide de marque',
+      'Une identité cohérente sur tous vos supports',
+      'Premier échange gratuit de 30 minutes',
+    ],
+    cta: 'Voir notre approche',
   },
 };
 
@@ -214,10 +288,11 @@ const topicBySlug: Record<string, Topic> = {
   'erreurs-site-vitrine-professionnel': 'refonte',
   'impact-ui-confiance': 'refonte',
   'piliers-seo-2026': 'seo',
+  'mode-ia-google': 'seo',
   'guide-rebranding-2025': 'branding',
 };
 
-// Articles locaux : la landing de la ville remplace celle du sujet
+// Articles locaux : la landing de la ville remplace celle du sujet (encadré Artichaud et liens du bas)
 const localLanding: Record<string, RelatedLink> = {
   'agence-web-boulogne-billancourt-comment-choisir': {
     href: '/creation-site-internet-boulogne-billancourt',
@@ -240,10 +315,13 @@ export function getBlogLinks(slug: string) {
   // Le pilier, puis l'article qui suit celui-ci dans la liste : chaque article du sujet reçoit ainsi un lien
   const picks = i > 0 ? [list[0], list[i + 1] ?? list[1]] : list.filter((s) => s !== slug).slice(0, 2);
   const landing = localLanding[slug];
-  const endCta = landing ? { ...topic.endCta, href: landing.href } : topic.endCta;
+  const endCta = topic.endCta;
+
+  const offre: Offre = { ...offres[topicBySlug[slug] ?? 'site'], href: (landing ?? topic.landing).href };
 
   return {
     endCta,
+    offre,
     related: [
       ...picks.filter((s) => s !== slug && articles[s]).map(articleLink),
       landing ?? topic.landing,
